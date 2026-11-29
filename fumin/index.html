@@ -19,7 +19,11 @@
   #title{position:fixed;left:20px;top:16px;z-index:10;pointer-events:none;text-shadow:0 1px 8px #000;}
   #title h1{margin:0;font-size:20px;font-weight:300;letter-spacing:.2em;}
   #title p{margin:4px 0 0;font-size:11px;letter-spacing:.12em;color:var(--dim);}
-  #panel{position:fixed;left:16px;top:76px;z-index:10;width:248px;box-sizing:border-box;
+  #title a.home{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+    margin:8px 0 0;font-size:12px;letter-spacing:.12em;color:var(--fg);text-decoration:none;}
+  #title a.home:hover{color:var(--accent);}
+  #title a.home svg{width:12px;height:12px;display:block;flex:none;filter:drop-shadow(0 1px 2px #000);}
+  #panel{position:fixed;left:16px;top:102px;z-index:10;width:248px;box-sizing:border-box;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:12px 14px;font-size:13px;max-height:calc(100vh - 100px);overflow:auto;}
   #panel.collapsed .body{display:none;}
@@ -54,7 +58,7 @@
     background:var(--bg);letter-spacing:.3em;font-weight:300;transition:opacity .8s;}
   #loading.done{opacity:0;pointer-events:none;}
   @media (max-width:640px){
-    #title h1{font-size:16px;} #panel{left:10px;top:64px;width:200px;font-size:12px;} #hint{display:none;}
+    #title h1{font-size:16px;} #panel{left:10px;top:90px;width:200px;font-size:12px;} #hint{display:none;}
     #stats{right:10px;bottom:10px;} #walkhint{font-size:12px;white-space:normal;width:78vw;text-align:center;border-radius:14px;bottom:170px;}
   }
 </style>
@@ -79,6 +83,7 @@
 <div id="title">
   <h1>民生社區 富民生態公園施工前</h1>
   <p>LiDAR POINT CLOUD</p>
+  <a class="home" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 7.1 8 2.4l5.8 4.7"/><path d="M3.6 6.6V13.4h8.8V6.6"/><path d="M6.6 13.4V9.3h2.8v4.1"/></svg>回到首頁</a>
 </div>
 
 <div id="panel">
