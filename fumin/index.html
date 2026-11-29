@@ -70,6 +70,7 @@
 <script src="libs/openlayers3/ol.js"></script>
 <script src="libs/i18next/i18next.js"></script>
 <script src="libs/jstree/jstree.js"></script>
+<script src="libs/pointcloud-fetch.js"></script>
 <script src="build/potree/potree.js"></script>
 <script src="libs/plasio/js/laslaz.js"></script>
 
@@ -488,10 +489,23 @@
     buildGroundMesh();
     if(groundMesh && groundTex && groundMesh.material.uniforms) groundMesh.material.uniforms.map.value = groundTex;
     setMode("walk");
-    setTimeout(() => $("loading").classList.add("done"), 600);
+    const hideLoading = () => {
+      const n = pc && pc.numVisiblePoints || 0;
+      // 整檔回退時下載很久；點出現前維持載入中，避免停在 0 點。
+      if(window.__pcBusy || (window.__pcUsedFull && n <= 0)){
+        setTimeout(hideLoading, 400);
+        return;
+      }
+      $("loading").classList.add("done");
+    };
+    setTimeout(hideLoading, 600);
   }
 
-  Potree.loadPointCloud("data/pointcloud/metadata.json", "park", e => {
+  const cloudParam = new URLSearchParams(location.search).get("cloud");
+  const cloudURL = cloudParam && cloudParam.indexOf("https://www.teddy4tpe.tw/fumin/data/pointcloud/") === 0
+    ? cloudParam
+    : "data/pointcloud/metadata.json";
+  Potree.loadPointCloud(cloudURL, "park", e => {
     pc = e.pointcloud;
     viewer.scene.addPointCloud(pc);
     applyMaterial();
@@ -546,6 +560,7 @@
   setInterval(() => {
     if(!pc) return;
     const n = pc.numVisiblePoints || 0;
+    if(n <= 0 && (window.__pcBusy || window.__pcUsedFull)) return;
     $("pts").textContent = "目前顯示 " + n.toLocaleString("en-US") + " ／ 共 " + TOTAL.toLocaleString("en-US") + " 點"
       + (_fps ? ("　" + Math.round(_fps) + " fps") : "");
   }, 500);
