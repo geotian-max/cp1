@@ -1,0 +1,45 @@
+{
+	"version": "2.0",
+	"name": "0706_color_dense_crop_v10",
+	"description": "",
+	"points": 28951488,
+	"projection": "",
+	"hierarchy": {
+		"firstChunkSize": 3058, 
+		"stepSize": 4, 
+		"depth": 9
+	},
+	"offset": [-57.120000000000005, -67.37, -3.63],
+	"scale": [0.01, 0.01, 0.01],
+	"spacing": 1.7769531250000001,
+	"boundingBox": {
+		"min": [-57.120000000000005, -67.37, -3.63], 
+		"max": [170.33, 160.08, 223.82000000000002]
+	},
+	"encoding": "BROTLI",
+	"attributes": [
+		{
+			"name": "position",
+			"description": "",
+			"size": 12,
+			"numElements": 3,
+			"elementSize": 4,
+			"type": "int32",
+			"min": [-57.120000000000005, -67.37, -3.63],
+			"max": [78.56, 160.08, 19.04],
+			"scale": [1, 1, 1],
+			"offset": [0, 0, 0]
+		},{
+			"name": "rgb",
+			"description": "",
+			"size": 6,
+			"numElements": 3,
+			"elementSize": 2,
+			"type": "uint16",
+			"min": [0, 0, 0],
+			"max": [65280, 65280, 65280],
+			"scale": [1, 1, 1],
+			"offset": [0, 0, 0]
+		}
+	]
+}
