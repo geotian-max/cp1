@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<script>try{if(localStorage.getItem("fumin-lang")==="en")document.documentElement.lang="en";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>民生社區 富民生態公園施工前</title>
 <meta name="description" content="樹木生態公園 3D 光達點雲，可用第一人稱走進公園，也能旋轉、縮放、平移。">
@@ -20,12 +22,14 @@
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:16px 20px;}
   #title h1{margin:0;font-size:40px;font-weight:300;letter-spacing:.2em;}
+  html[lang="en"] #title h1{letter-spacing:.08em;}
+  html[lang="en"] #walkhint{letter-spacing:.06em;}
   #title p{margin:4px 0 0;font-size:22px;letter-spacing:.12em;color:var(--dim);}
   #title a.home{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
     margin:8px 0 0;font-size:24px;letter-spacing:.12em;color:var(--fg);text-decoration:none;}
   #title a.home:hover{color:var(--accent);}
   #title a.home svg{width:24px;height:24px;display:block;flex:none;filter:drop-shadow(0 1px 2px #000);}
-  #panel{position:fixed;left:16px;top:180px;z-index:10;width:496px;box-sizing:border-box;
+  #panel{position:fixed;left:20px;top:180px;z-index:10;width:496px;box-sizing:border-box;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:12px 14px;font-size:26px;max-height:max(140px, calc(100vh - 370px));overflow:auto;}
   #panel.collapsed .body{display:none;}
@@ -61,10 +65,19 @@
   #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
     background:var(--bg);font-size:32px;letter-spacing:.3em;font-weight:300;transition:opacity .8s;}
   #loading.done{opacity:0;pointer-events:none;}
+  #lang{position:fixed;right:20px;top:16px;z-index:25;display:flex;
+    background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;overflow:hidden;font-size:16px;letter-spacing:.08em;}
+  #lang button{appearance:none;background:transparent;color:var(--dim);border:0;margin:0;
+    padding:8px 12px;font:inherit;letter-spacing:inherit;line-height:1;cursor:pointer;}
+  #lang button+button{border-left:1px solid var(--line);}
+  #lang button.on{color:var(--accent);background:rgba(184,146,95,.12);}
+  #lang button:hover{color:var(--fg);}
   @media (max-width:640px){
     #title{left:10px;top:10px;padding:14px 16px;}
     #title h1{font-size:min(32px, 5.2vw);white-space:nowrap;} #panel{left:10px;top:160px;width:min(496px, calc(100vw - 20px));font-size:24px;max-height:max(140px, calc(100vh - 510px));} #hint{display:none;}
     #stats{right:10px;bottom:10px;padding:6px 10px;} #walkhint{font-size:24px;white-space:normal;width:78vw;text-align:center;border-radius:14px;bottom:170px;}
+    #lang{right:10px;top:10px;}
   }
 </style>
 </head>
@@ -84,39 +97,43 @@
 <script src="libs/plasio/js/laslaz.js"></script>
 
 <div id="potree_render_area"></div>
+<div id="lang" role="group" aria-label="語言">
+  <button type="button" id="langZh" aria-pressed="true">中文</button>
+  <button type="button" id="langEn" aria-pressed="false">EN</button>
+</div>
 
 <div id="title">
   <h1>民生社區 富民生態公園施工前</h1>
   <p>LiDAR POINT CLOUD</p>
-  <a class="home" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 7.1 8 2.4l5.8 4.7"/><path d="M3.6 6.6V13.4h8.8V6.6"/><path d="M6.6 13.4V9.3h2.8v4.1"/></svg>回到首頁</a>
+  <a class="home" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 7.1 8 2.4l5.8 4.7"/><path d="M3.6 6.6V13.4h8.8V6.6"/><path d="M6.6 13.4V9.3h2.8v4.1"/></svg><span id="homeLabel">回到首頁</span></a>
 </div>
 
 <div id="panel">
-  <div class="head" id="phead"><span>顯示設定</span><span id="ptoggle">－</span></div>
+  <div class="head" id="phead"><span id="plabel">顯示設定</span><span id="ptoggle">－</span></div>
   <div class="body">
     <div class="row">
       <button id="mWalk" class="on">步行視角</button><button id="mOrbit">環繞視角</button>
       <button id="toStart">回到起點</button>
     </div>
     <div class="row">
-      <label><span>精細度</span></label>
+      <label><span id="lblQuality">精細度</span></label>
       <button id="pStd">標準</button><button id="pHigh" class="on">高</button><button id="pUltra">極高</button>
     </div>
     <div class="row">
-      <label><span>點大小</span><span id="vsize">0.9</span></label>
+      <label><span id="lblSize">點大小</span><span id="vsize">0.9</span></label>
       <input type="range" id="size" min="0.3" max="4" step="0.1" value="0.9">
     </div>
     <div class="row">
-      <label><span>點數上限</span><span id="vbud">—</span></label>
+      <label><span id="lblBudget">點數上限</span><span id="vbud">—</span></label>
       <input type="range" id="budget" min="0.3" max="12" step="0.1" value="10">
     </div>
     <div class="row">
-      <label><span>著色方式</span></label>
+      <label><span id="lblColor">著色方式</span></label>
       <select id="pal">
-        <option value="rgb" selected>真實顏色</option>
-        <option value="earth">依高度・大地色</option>
-        <option value="gray">依高度・灰階</option>
-        <option value="spectral">依高度・彩虹</option>
+        <option value="rgb" id="optRgb" selected>真實顏色</option>
+        <option value="earth" id="optEarth">依高度・大地色</option>
+        <option value="gray" id="optGray">依高度・灰階</option>
+        <option value="spectral" id="optSpectral">依高度・彩虹</option>
       </select>
     </div>
     <label class="chk"><input type="checkbox" id="edl" checked> 立體陰影（EDL）</label>
@@ -135,7 +152,7 @@
 <div id="cross"></div>
 <div id="walkhint">點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠</div>
 <div id="joy"><i></i></div>
-<div id="stats"><span id="pts">載入中…</span><br><span>光達點雲掃描・製作者／林柏勛辦公室</span></div>
+<div id="stats"><span id="pts">載入中…</span><br><span id="credit">光達點雲掃描・製作者／林柏勛辦公室</span></div>
 <div id="loading">載入中…</div>
 
 <script type="module">
@@ -148,6 +165,169 @@
   const touchDevice = matchMedia("(pointer:coarse)").matches;
   const isMobile = matchMedia("(max-width:900px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
   const $ = id => document.getElementById(id);
+
+  // 介面語系。預設繁體中文；只有使用者選過 English 才讀 localStorage。
+  let uiLang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
+  const EN = {
+    docTitle: "Fumin Eco Park Before Works",
+    description: "A 3D LiDAR point cloud of the woodland eco park. Walk through in first person, or orbit, zoom, and pan.",
+    h1: "Fumin Eco Park Before Works",
+    home: "Back to home",
+    settings: "Display settings",
+    mWalk: "Walk view",
+    mOrbit: "Orbit view",
+    toStart: "Back to start",
+    quality: "Detail",
+    pStd: "Standard",
+    pHigh: "High",
+    pUltra: "Ultra",
+    size: "Point size",
+    budget: "Point budget",
+    color: "Coloring",
+    optRgb: "True color",
+    optEarth: "By height · earth",
+    optGray: "By height · gray",
+    optSpectral: "By height · rainbow",
+    edl: "3D shading (EDL)",
+    floor: "Solid ground",
+    reset: "Reset orbit view",
+    top: "Top view",
+    hintWalk: "Walk view",
+    hintWalkBody: "Click to start, WASD to move, mouse to look, Shift to go faster, Esc to release the mouse",
+    hintOrbit: "Orbit view",
+    hintOrbitBody: "Left-drag to rotate · right-drag to pan · wheel to zoom",
+    hintPhone: "Phone: while walking, drag to look and use the lower-left joystick",
+    walkFull: "Click to start, WASD move, mouse look, Shift run, Esc release",
+    walkMin: "WASD move · Shift run · Esc release",
+    walkTouch: "Drag to look, joystick to move",
+    loading: "Loading…",
+    stats: (n, total, fps) => "Showing " + n + " / " + total + " points" + (fps ? "  " + fps + " fps" : ""),
+    langGroup: "Language"
+  };
+  const TEXT_IDS = ["homeLabel","plabel","mWalk","mOrbit","toStart","lblQuality","pStd","pHigh","pUltra","lblSize","lblBudget","lblColor","optRgb","optEarth","optGray","optSpectral","reset","top","loading"];
+  const LOAD_ZH = "載入中…";
+  function isLoadText(text){
+    return text.startsWith(LOAD_ZH) || text.startsWith(EN.loading);
+  }
+  // The fetch shim writes a Chinese progress label. Keep its suffix, swap the word.
+  function loadLabel(current){
+    const src = isLoadText(current) ? current : LOAD_ZH;
+    const suffix = src.startsWith(LOAD_ZH) ? src.slice(LOAD_ZH.length) : src.slice(EN.loading.length);
+    return (uiLang === "en" ? EN.loading : LOAD_ZH) + suffix;
+  }
+  function paintLoadEl(el){
+    if(!el) return;
+    const next = loadLabel(el.textContent);
+    if(el.textContent !== next) el.textContent = next;
+  }
+  const zhText = {};
+  for(const id of TEXT_IDS) zhText[id] = $(id).textContent;
+  zhText.h1 = document.querySelector("#title h1").textContent;
+  zhText.docTitle = document.title;
+  zhText.description = document.querySelector('meta[name="description"]').getAttribute("content");
+  zhText.hint = $("hint").innerHTML;
+  zhText.walkhint = $("walkhint").textContent;
+  function checkTextNode(input){
+    const label = input.parentNode;
+    for(let i = label.childNodes.length - 1; i >= 0; i--){
+      const n = label.childNodes[i];
+      if(n.nodeType === 3) return n;
+    }
+    return null;
+  }
+  zhText.edl = checkTextNode($("edl")).textContent;
+  zhText.floor = checkTextNode($("floor")).textContent;
+  zhText.credit = $("credit").textContent;
+  const creditName = zhText.credit.slice(zhText.credit.indexOf("／") + 1, zhText.credit.lastIndexOf("辦公室"));
+  const creditEn = "LiDAR point cloud scan · Creator / " + creditName + " Office";
+  function budgetText(v){
+    const n = (+v).toFixed(1);
+    return uiLang === "en" ? n + " million" : n + " 百萬";
+  }
+  function fillHint(){
+    const h = $("hint");
+    if(uiLang !== "en"){ h.innerHTML = zhText.hint; return; }
+    h.replaceChildren();
+    const add = (title, body) => {
+      const b = document.createElement("b");
+      b.textContent = title;
+      h.appendChild(b);
+      h.appendChild(document.createTextNode(": " + body));
+      h.appendChild(document.createElement("br"));
+    };
+    add(EN.hintWalk, EN.hintWalkBody);
+    add(EN.hintOrbit, EN.hintOrbitBody);
+    h.appendChild(document.createTextNode(EN.hintPhone));
+  }
+  function applyTexts(){
+    const en = uiLang === "en";
+    document.documentElement.lang = en ? "en" : "zh-Hant";
+    document.title = en ? EN.docTitle : zhText.docTitle;
+    document.querySelector('meta[name="description"]').setAttribute("content", en ? EN.description : zhText.description);
+    document.querySelector("#title h1").textContent = en ? EN.h1 : zhText.h1;
+    const map = {
+      homeLabel: "home", plabel: "settings", mWalk: "mWalk", mOrbit: "mOrbit", toStart: "toStart",
+      lblQuality: "quality", pStd: "pStd", pHigh: "pHigh", pUltra: "pUltra", lblSize: "size",
+      lblBudget: "budget", lblColor: "color", optRgb: "optRgb", optEarth: "optEarth",
+      optGray: "optGray", optSpectral: "optSpectral", reset: "reset", top: "top", loading: "loading"
+    };
+    for(const id of TEXT_IDS){
+      if(id === "loading"){ paintLoadEl($("loading")); continue; }
+      $(id).textContent = en ? EN[map[id]] : zhText[id];
+    }
+    checkTextNode($("edl")).textContent = en ? " " + EN.edl : zhText.edl;
+    checkTextNode($("floor")).textContent = en ? " " + EN.floor : zhText.floor;
+    $("credit").textContent = en ? creditEn : zhText.credit;
+    $("lang").setAttribute("aria-label", en ? EN.langGroup : "語言");
+    $("langZh").classList.toggle("on", !en);
+    $("langEn").classList.toggle("on", en);
+    $("langZh").setAttribute("aria-pressed", String(!en));
+    $("langEn").setAttribute("aria-pressed", String(en));
+    fillHint();
+    if(/\d/.test($("vbud").textContent)) $("vbud").textContent = budgetText($("budget").value);
+    if(typeof updateStatsLine === "function") updateStatsLine();
+    const hintEl = $("walkhint");
+    if(hintEl.classList.contains("hidden")){
+      const s = hintStrings();
+      hintEl.textContent = touchDevice ? s.touch : (document.pointerLockElement || hintEl.classList.contains("min") ? s.min : s.full);
+    }else if(typeof showHint === "function"){
+      showHint(!document.pointerLockElement && !hintEl.classList.contains("min"));
+    }else{
+      hintEl.textContent = en ? EN.walkFull : zhText.walkhint;
+    }
+  }
+  function hintStrings(){
+    if(uiLang === "en") return {touch: EN.walkTouch, min: EN.walkMin, full: EN.walkFull};
+    return {
+      touch: "單指拖曳轉頭，左下搖桿移動",
+      min: "WASD 移動・Shift 快走・Esc 釋放滑鼠",
+      full: "點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠"
+    };
+  }
+  function layoutChrome(){
+    const title = $("title");
+    const panel = $("panel");
+    const sw = $("lang");
+    title.style.top = "";
+    panel.style.top = "";
+    const gap = 8;
+    let tr = title.getBoundingClientRect();
+    const sr = sw.getBoundingClientRect();
+    const hit = sr.left < tr.right + gap && sr.right > tr.left && sr.bottom > tr.top && sr.top < tr.bottom;
+    if(hit){
+      const shift = Math.ceil(sr.bottom + gap - tr.top);
+      title.style.top = (parseFloat(getComputedStyle(title).top) + shift) + "px";
+      panel.style.top = (parseFloat(getComputedStyle(panel).top) + shift) + "px";
+      tr = title.getBoundingClientRect();
+    }
+    panel.style.left = tr.left + "px";
+    panel.style.width = tr.width + "px";
+    const pr = panel.getBoundingClientRect();
+    const dL = tr.left - pr.left;
+    const dW = tr.width - pr.width;
+    if(Math.abs(dL) > 0.05) panel.style.left = (parseFloat(panel.style.left) + dL) + "px";
+    if(Math.abs(dW) > 0.05) panel.style.width = (parseFloat(panel.style.width) + dW) + "px";
+  }
 
   // 精細度預設：標準 ≈ v4；高／極高拉高點數上限、載入更細的節點
   let preset = "high";
@@ -399,7 +579,7 @@
     viewer.setEDLStrength(q.edlS);
     // 實心地板要寫進 EDL 的深度緩衝，跟 HQ 多通道不相容，開地板時改走 EDL＋拋物面點
     viewer.useHQ = !!(q.hq && !floorOn());
-    $("budget").value = q.budget; $("vbud").textContent = q.budget.toFixed(1) + " 百萬";
+    $("budget").value = q.budget; $("vbud").textContent = budgetText(q.budget);
     $("size").value = q.size; $("vsize").textContent = q.size.toFixed(1);
     $("pStd").classList.toggle("on", preset === "std");
     $("pHigh").classList.toggle("on", preset === "high");
@@ -443,14 +623,15 @@
   function showHint(full){
     const el = $("walkhint");
     el.classList.remove("hidden");
+    const s = hintStrings();
     if(touchDevice){
-      el.textContent = "單指拖曳轉頭，左下搖桿移動";
+      el.textContent = s.touch;
     }else if(document.pointerLockElement || !full){
-      el.textContent = "WASD 移動・Shift 快走・Esc 釋放滑鼠";
+      el.textContent = s.min;
       el.classList.add("min");
       return;
     }else{
-      el.textContent = "點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠";
+      el.textContent = s.full;
     }
     el.classList.toggle("min", false);
   }
@@ -545,7 +726,7 @@
   $("pHigh").onclick = () => setPreset("high");
   $("pUltra").onclick = () => setPreset("ultra");
   $("size").oninput = e => { $("vsize").textContent = (+e.target.value).toFixed(1); applyMaterial(); };
-  $("budget").oninput = e => { viewer.setPointBudget(e.target.value * 1e6); $("vbud").textContent = (+e.target.value).toFixed(1) + " 百萬"; };
+  $("budget").oninput = e => { viewer.setPointBudget(e.target.value * 1e6); $("vbud").textContent = budgetText(e.target.value); };
   $("pal").onchange = applyMaterial;
   $("edl").onchange = e => viewer.setEDLEnabled(e.target.checked);
   $("floor").onchange = e => setFloorVisible(e.target.checked);
@@ -558,6 +739,7 @@
   $("phead").onclick = () => {
     const p = $("panel"); p.classList.toggle("collapsed");
     $("ptoggle").textContent = p.classList.contains("collapsed") ? "＋" : "－";
+    layoutChrome();
   };
   $("panel").classList.add("collapsed"); $("ptoggle").textContent = "＋";   // 預設收合，畫面比較乾淨
 
@@ -567,13 +749,53 @@
     const t = performance.now();
     if(t - _t0 >= 1000){ _fps = _frames * 1000 / (t - _t0); _frames = 0; _t0 = t; }
   });
-  setInterval(() => {
-    if(!pc) return;
+  function updateStatsLine(){
+    if(!pc){
+      paintLoadEl($("pts"));
+      return;
+    }
     const n = pc.numVisiblePoints || 0;
-    if(n <= 0 && (window.__pcBusy || window.__pcUsedFull)) return;
-    $("pts").textContent = "目前顯示 " + n.toLocaleString("en-US") + " ／ 共 " + TOTAL.toLocaleString("en-US") + " 點"
-      + (_fps ? ("　" + Math.round(_fps) + " fps") : "");
-  }, 500);
+    if(n <= 0 && (window.__pcBusy || window.__pcUsedFull)){
+      if(isLoadText($("pts").textContent)) paintLoadEl($("pts"));
+      return;
+    }
+    const nStr = n.toLocaleString("en-US");
+    const tot = TOTAL.toLocaleString("en-US");
+    const fps = _fps ? Math.round(_fps) : 0;
+    $("pts").textContent = uiLang === "en"
+      ? EN.stats(nStr, tot, fps)
+      : "目前顯示 " + nStr + " ／ 共 " + tot + " 點" + (fps ? ("　" + fps + " fps") : "");
+  }
+  setInterval(updateStatsLine, 500);
+
+  function setLang(next, persist){
+    uiLang = next === "en" ? "en" : "zh-Hant";
+    if(persist){
+      try{ localStorage.setItem("fumin-lang", uiLang); }catch(e){}
+    }
+    applyTexts();
+    layoutChrome();
+  }
+  $("langZh").onclick = () => setLang("zh-Hant", true);
+  $("langEn").onclick = () => setLang("en", true);
+  setLang(uiLang, false);
+  // pointcloud-fetch.js writes 載入中… into #loading and #pts. Mirror that into English
+  // without editing the shim.
+  (function watchLoadLabels(){
+    let lock = false;
+    const obs = new MutationObserver(() => {
+      if(lock) return;
+      lock = true;
+      paintLoadEl($("loading"));
+      if(!pc || isLoadText($("pts").textContent)) paintLoadEl($("pts"));
+      lock = false;
+    });
+    obs.observe($("loading"), {childList:true, characterData:true, subtree:true});
+    obs.observe($("pts"), {childList:true, characterData:true, subtree:true});
+  })();
+  window.addEventListener("resize", layoutChrome);
+  if(window.ResizeObserver) new ResizeObserver(layoutChrome).observe($("title"));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(layoutChrome);
 
   // 測試用：固定同一組視角，方便 v4／v5 對照
   window.__setView = (x, y, z, yaw, pitch) => {
