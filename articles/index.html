@@ -2,26 +2,134 @@
 layout: default
 title: 專欄文章｜林柏勛
 ---
-<main class="max-w-[1000px] mx-auto px-6 py-16 lg:py-24">
-    <header class="mb-16">
-        <h1 class="font-display text-4xl md:text-5xl mb-4">專欄文章</h1>
-        <p class="text-ink-2 text-lg">深度探討人本交通、城市治理與公共政策。</p>
+{% assign featured = site.posts.first %}
+{% if featured %}
+  {% assign featured_chars = featured.content | strip_html | strip_newlines | size %}
+  {% assign featured_mins = featured_chars | divided_by: 400.0 | ceil %}
+  {% if featured_mins < 1 %}{% assign featured_mins = 1 %}{% endif %}
+  {% assign featured_excerpt = featured.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
+{% endif %}
+
+<main class="articles-index max-w-[1120px] mx-auto px-6 pt-5 pb-16 lg:pb-24">
+    <header class="mb-4">
+        <h1 class="font-display text-xl md:text-2xl leading-tight max-w-none">專欄文章</h1>
     </header>
 
-    <div class="grid gap-8">
-        {% for post in site.posts %}
-        <article class="p-6 md:p-8 border border-rule bg-paper-2 hover:bg-paper-3 transition-colors group flex flex-col md:flex-row gap-8">
-            {% if post.cover_image %}
-            <div class="md:w-1/3 shrink-0">
-                <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full aspect-video object-cover object-top border border-rule" />
+    {% if site.posts.size == 0 %}
+    <p class="py-16 text-center text-muted border border-rule bg-paper-2">目前尚無專欄文章。</p>
+    {% else %}
+    <div class="articles-layout-grid">
+        <article>
+            <div class="flex items-start gap-4 mb-4">
+                {% if featured.cover_image %}
+                <a href="{{ featured.url }}" class="shrink-0 block w-[4.5rem] h-[4.5rem] md:w-24 md:h-24 border border-rule bg-paper-2 overflow-hidden">
+                    <img src="{{ featured.cover_image }}" alt="{{ featured.title }}" class="w-full h-full object-cover object-top">
+                </a>
+                {% endif %}
+                <div class="min-w-0 flex-1">
+                    {% if featured.tags and featured.tags.size > 0 %}
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        {% for tag in featured.tags %}
+                        <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <h2 class="font-display text-2xl leading-snug max-w-none line-clamp-2">
+                        <a href="{{ featured.url }}" class="hover:text-accent transition-colors">{{ featured.title }}</a>
+                    </h2>
+                    <div class="flex items-center gap-2 text-sm text-muted flex-wrap mt-2">
+                        <span>林柏勛</span>
+                        <span>—</span>
+                        <time class="measured" datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%Y-%m-%d" }}</time>
+                        <span>—</span>
+                        <span>閱讀時間 {{ featured_mins }} 分鐘</span>
+                    </div>
+                </div>
             </div>
-            {% endif %}
-            <div class="flex-1 flex flex-col justify-center">
-                <time class="measured text-muted mb-3">{{ post.date | date: "%Y-%m-%d" }}</time>
-                <h2 class="font-display text-2xl mb-3 group-hover:text-accent transition-colors"><a href="{{ post.url }}" class="before:absolute before:inset-0">{{ post.title }}</a></h2>
-                <p class="text-muted leading-relaxed line-clamp-3">{{ post.summary | default: post.excerpt | strip_html }}</p>
+
+            <div class="featured-excerpt-wrap">
+                <p class="featured-excerpt">{{ featured_excerpt }}</p>
+                <div class="excerpt-fade" aria-hidden="true"></div>
+                <a href="{{ featured.url }}" class="btn btn--primary featured-readmore">繼續閱讀 →</a>
             </div>
         </article>
-        {% endfor %}
+
+        {% if site.posts.size > 1 %}
+        <aside>
+            <h2 class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-1 max-w-none">其他文章</h2>
+            <div class="flex flex-col">
+                {% for post_item in site.posts %}
+                {% if post_item.url != featured.url %}
+                <a href="{{ post_item.url }}" class="group flex gap-3 py-4 border-b border-rule hover:bg-paper-2 transition-colors px-2 -mx-2">
+                    {% if post_item.cover_image %}
+                    <div class="w-16 h-16 shrink-0 border border-rule bg-paper-3 overflow-hidden">
+                        <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+                    </div>
+                    {% endif %}
+                    <div class="min-w-0 flex-1">
+                        <time class="measured text-muted text-xs block mb-1">{{ post_item.date | date: "%Y-%m-%d" }}</time>
+                        <h3 class="font-display text-base leading-snug group-hover:text-accent transition-colors line-clamp-2 mb-1">{{ post_item.title }}</h3>
+                        {% if post_item.summary %}
+                        <p class="text-xs text-muted line-clamp-1">{{ post_item.summary | strip_html }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </aside>
+        {% endif %}
     </div>
+    {% endif %}
 </main>
+
+<style>
+.articles-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+@media (min-width: 1024px) {
+    .articles-layout-grid {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 2.5rem;
+    }
+}
+.featured-excerpt {
+    margin: 0;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+    overflow-wrap: anywhere;
+    max-width: none;
+}
+.featured-excerpt-wrap {
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+    max-height: calc(1.7em * 12);
+}
+@media (min-width: 1024px) {
+    .featured-excerpt-wrap {
+        /* 22 lines, capped so the 20+ lines stay in the first 1280×800 viewport */
+        max-height: min(calc(1.7em * 22), calc(100vh - 15rem));
+    }
+}
+.excerpt-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5.5rem;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 0%, transparent), var(--color-paper) 70%);
+    pointer-events: none;
+}
+.featured-readmore {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+}
+</style>
