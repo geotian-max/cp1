@@ -1,11 +1,12 @@
+{% include assign-post-image.html %}
 {% assign card_excerpt = post_item.summary %}
 {% unless card_excerpt and card_excerpt != "" %}
   {% assign card_excerpt = post_item.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
 {% endunless %}
 <a href="{{ post_item.url }}" class="popular-card group">
     <div class="popular-card-cover border border-rule bg-paper-3 overflow-hidden">
-        {% if post_item.cover_image %}
-        <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+        {% if card_image and card_image != "" %}
+        <img src="{{ card_image }}" alt="" class="w-full h-full object-cover object-top">
         {% elsif post_item.tags and post_item.tags.size > 0 %}
         <span class="popular-card-fallback">{{ post_item.tags.first }}</span>
         {% else %}

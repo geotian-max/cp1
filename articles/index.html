@@ -95,9 +95,10 @@ title: 專欄文章｜林柏勛
                 {% for post_item in site.posts %}
                 {% if post_item.url != featured.url and latest_count < 6 %}
                 <a href="{{ post_item.url }}" class="group flex gap-3 py-4 border-b border-rule hover:bg-paper-2 transition-colors px-2 -mx-2">
-                    {% if post_item.cover_image %}
+                    {% include assign-post-image.html %}
+                    {% if card_image and card_image != "" %}
                     <div class="w-16 h-16 shrink-0 border border-rule bg-paper-3 overflow-hidden">
-                        <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+                        <img src="{{ card_image }}" alt="" class="w-full h-full object-cover object-top">
                     </div>
                     {% endif %}
                     <div class="min-w-0 flex-1">

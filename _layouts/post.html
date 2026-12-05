@@ -102,12 +102,29 @@ layout: default
         <h2 class="text-xs uppercase tracking-wider text-muted font-medium">更多專文</h2>
     </div>
     <div class="popular-grid">
-        {% assign shown = 0 %}
+        {% assign more_posts = "" | split: "" %}
+        {% assign more_size = 0 %}
         {% for post_item in site.posts %}
-            {% if post_item.url != page.url and shown < 3 %}
-                {% assign shown = shown | plus: 1 %}
-                {% include post-card.html %}
+            {% if more_size >= 3 %}{% break %}{% endif %}
+            {% if post_item.url == page.url %}{% continue %}{% endif %}
+            {% include assign-post-image.html %}
+            {% if card_image and card_image != "" %}
+                {% assign more_posts = more_posts | push: post_item %}
+                {% assign more_size = more_size | plus: 1 %}
             {% endif %}
+        {% endfor %}
+        {% if more_size < 3 %}
+            {% for post_item in site.posts %}
+                {% if more_size >= 3 %}{% break %}{% endif %}
+                {% if post_item.url == page.url %}{% continue %}{% endif %}
+                {% include assign-post-image.html %}
+                {% if card_image and card_image != "" %}{% continue %}{% endif %}
+                {% assign more_posts = more_posts | push: post_item %}
+                {% assign more_size = more_size | plus: 1 %}
+            {% endfor %}
+        {% endif %}
+        {% for post_item in more_posts %}
+            {% include post-card.html %}
         {% endfor %}
     </div>
 </section>
