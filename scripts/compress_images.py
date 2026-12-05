@@ -1,5 +1,5 @@
 import os
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, PngImagePlugin
 
 def compress_images():
     base_dir = 'assets/posts'
@@ -17,6 +17,10 @@ def compress_images():
             
             try:
                 with Image.open(file_path) as img:
+                    # Skip if already compressed
+                    if img.info.get("comment") == b"cp1-compressed" or img.info.get("cp1") == "compressed":
+                        continue
+
                     width, height = img.size
                     
                     if old_size <= target_size_kb * 1024 and width <= max_dimension and height <= max_dimension:
@@ -26,14 +30,7 @@ def compress_images():
                     img = ImageOps.exif_transpose(img)
                     
                     # Downscale if needed
-                    if width > max_dimension or height > max_dimension:
-                        if width > height:
-                            new_width = max_dimension
-                            new_height = int(height * (max_dimension / width))
-                        else:
-                            new_height = max_dimension
-                            new_width = int(width * (max_dimension / height))
-                        img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+                    img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
 
                     # Prepare save options
                     save_kwargs = {}
@@ -47,12 +44,16 @@ def compress_images():
                         save_kwargs = {
                             'quality': 80,
                             'optimize': True,
-                            'progressive': True
+                            'progressive': True,
+                            'comment': b"cp1-compressed"
                         }
                         img_format = 'JPEG'
                     elif img_format == 'PNG' or ext == '.png':
+                        pnginfo = PngImagePlugin.PngInfo()
+                        pnginfo.add_text("cp1", "compressed")
                         save_kwargs = {
-                            'optimize': True
+                            'optimize': True,
+                            'pnginfo': pnginfo
                         }
                         img_format = 'PNG'
                     elif img_format == 'WEBP' or ext == '.webp':
@@ -108,15 +109,7 @@ def compress_images():
                     img = ImageOps.exif_transpose(img)
 
                     # Downscale longest side to at most 1600 (LANCZOS, no upscale)
-                    width, height = img.size
-                    if width > max_dimension or height > max_dimension:
-                        if width > height:
-                            new_width = max_dimension
-                            new_height = int(height * (max_dimension / width))
-                        else:
-                            new_height = max_dimension
-                            new_width = int(width * (max_dimension / height))
-                        img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+                    img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
 
                     # Convert to RGB
                     img = img.convert('RGB')
@@ -131,7 +124,7 @@ def compress_images():
                         jpg_path = os.path.join(root, jpg_filename)
                         counter += 1
 
-                    img.save(jpg_path, format='JPEG', quality=80, optimize=True, progressive=True)
+                    img.save(jpg_path, format='JPEG', quality=80, optimize=True, progressive=True, comment=b"cp1-compressed")
 
                     new_size = os.path.getsize(jpg_path)
                     os.remove(file_path)
