@@ -3,7 +3,7 @@ title: 【2026年政見】協商不該只剩結果：議會監督的三個透明
 slug: council-oversight-transparency
 date: 2026-11-28
 summary: 議會監督的重點是讓過程被看見：政黨協商全程直播、關說登記並留存紀錄，以及強化基層參與，讓市民看到的不只是帳單。
-cover_image: /assets/posts/3里政升級.png
+cover_image: /assets/posts/3里政升級.jpg
 tags:
   - 議會監督
   - 政黨協商
@@ -17,7 +17,7 @@ popular: false
 
 答案往往在市民看不到的地方。議會監督要處理的，就是這段「看不到的過程」。
 
-![](/assets/posts/2.png)
+![](/assets/posts/2.jpg)
 
 ## 一、政黨協商全程直播
 
@@ -25,7 +25,7 @@ popular: false
 
 協商是議事過程中非常關鍵的一環，許多預算與條文的取捨，在這裡決定。如果協商都在密室進行，市民永遠只能看到結果。我們不能讓政治變成「你看不到過程，只看得到帳單」。直播的價值在於：每一個取捨都有人看見，也就有人必須負責。直播不是要讓協商變成表演，而是把原本只存在於少數人之間的討論，變成市民可以事後回看、媒體可以引用、也能被拿來核對最終決議的公共紀錄。
 
-![](/assets/posts/Gemini_Generated_Image_z65j93z65j93z65j.png)
+![](/assets/posts/Gemini_Generated_Image_z65j93z65j93z65j.jpg)
 
 ## 二、關說必須登記並留存紀錄
 
