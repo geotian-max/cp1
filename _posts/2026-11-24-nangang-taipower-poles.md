@@ -21,13 +21,13 @@ popular: false
   
 林柏勛：「長期以來，這個地方顯然就是臺電也疏於管理，(民眾)確實拿到一個很不公平的霸王條款。」  
 
-![](/assets/posts/videoframe_102377.png)
+![](/assets/posts/videoframe_102377.jpg)
 
 ![南港成功路一段人行道上的台電電線桿，桿基破洞，綠色人行道旁停滿機車](/assets/posts/2026-11-24-nangang-pole-sidewalk.jpg)
 
 ![台電台北北區營業處同意書，要求無償提供牆面設置管線，日後爭議由立同意書人負責](/assets/posts/2026-11-24-nangang-consent-beiqu-1.jpg)
 
-![](/assets/posts/videoframe_99298.png)
+![](/assets/posts/videoframe_99298.jpg)
 
 感謝里長老師-西新里胡家瑒的持續關注
 
