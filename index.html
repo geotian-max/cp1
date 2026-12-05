@@ -16,7 +16,7 @@ title: 林柏勛｜人本交通倡議
         </div>
         <div class="lg:col-span-5">
             <div class="aspect-[4/5] bg-paper-2 border border-rule p-2">
-                <img src="/images/profile-1000.jpg" alt="林柏勛" class="w-full h-full object-cover filter grayscale contrast-110 mix-blend-lighten" />
+                <img src="/images/profile-1000.jpg" alt="林柏勛" class="w-full h-full object-cover object-top" />
             </div>
         </div>
     </section>
@@ -63,7 +63,7 @@ title: 林柏勛｜人本交通倡議
             <article class="group flex flex-col gap-4">
                 {% if post.cover_image %}
                 <a href="{{ post.url }}" class="block aspect-video overflow-hidden border border-rule bg-paper-2">
-                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition duration-500" />
+                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover object-top transition duration-500" />
                 </a>
                 {% endif %}
                 <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
@@ -115,7 +115,7 @@ title: 林柏勛｜人本交通倡議
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <a href="/maps.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
                 <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
-                    <img src="/images/og-share.jpg" alt="全國車禍地圖" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
+                    <img src="/images/og-share.jpg" alt="全國車禍地圖" class="w-full h-full object-cover object-top" />
                     <div class="absolute inset-0 flex items-center justify-center">
                         <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟地圖</span>
                     </div>
@@ -125,7 +125,7 @@ title: 林柏勛｜人本交通倡議
             </a>
             <a href="/fumin/" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
                 <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
-                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
+                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" class="w-full h-full object-cover object-top" />
                     <div class="absolute inset-0 flex items-center justify-center">
                         <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟 3D 檢視</span>
                     </div>

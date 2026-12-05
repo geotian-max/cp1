@@ -9,3 +9,6 @@ exclude:
   - package.json
   - node_modules
   - scripts
+  - README.md
+  - .hallmark
+  - .gitignore
