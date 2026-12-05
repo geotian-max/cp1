@@ -1,0 +1,23 @@
+{% assign card_image = post_item.cover_image | default: "" | strip %}
+{% unless card_image and card_image != "" %}
+  {% assign _img_parts = post_item.content | split: "<img" %}
+  {% if _img_parts.size > 1 %}
+    {% assign _after_img = _img_parts[1] %}
+    {% assign _src_parts = _after_img | split: 'src="' %}
+    {% if _src_parts.size < 2 %}
+      {% assign _src_parts = _after_img | split: "src='" %}
+    {% endif %}
+    {% if _src_parts.size > 1 %}
+      {% assign card_image = _src_parts[1] | split: '"' | first | split: "'" | first | split: " " | first | strip %}
+    {% endif %}
+  {% endif %}
+{% endunless %}
+{% unless card_image and card_image != "" %}
+  {% assign _md_parts = post_item.content | split: "![" %}
+  {% if _md_parts.size > 1 %}
+    {% assign _md_rest = _md_parts[1] | split: "](" %}
+    {% if _md_rest.size > 1 %}
+      {% assign card_image = _md_rest[1] | split: ")" | first | split: " " | first | strip %}
+    {% endif %}
+  {% endif %}
+{% endunless %}
