@@ -5,6 +5,17 @@
     <script>(function(){function go(){var p=location.pathname;if((p==="/"||p==="/index.html")&&location.hash==="#wheel-section"){location.replace("/fun.html#wheel-section");}}go();window.addEventListener("hashchange",go);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ page.title | default: site.title }}</title>
+    {% if page.layout == 'post' %}
+    <meta name="description" content="{{ page.summary | strip_html | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.summary | strip_html | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    {% if page.cover_image %}<meta property="og:image" content="{{ page.cover_image | absolute_url }}">{% endif %}
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endif %}
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="stylesheet" href="/tokens.css">
     <link rel="stylesheet" href="/base.css">

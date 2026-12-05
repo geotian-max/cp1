@@ -58,3 +58,26 @@ button, input, select, textarea { font: inherit; }
   .article-body h2 { font-size: 1.625rem; }
   .article-body blockquote { font-size: 1.2rem; }
 }
+
+/* Article Page & TOC Redesign Additions */
+.article-body p { max-width: none; }
+.article-body h2, .article-body h3 { scroll-margin-top: 5.5rem; max-width: none; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 2em 0; font-size: .95em; display: block; overflow-x: auto; }
+.article-body th, .article-body td { padding: .6em .8em; border: 1px solid var(--color-rule); }
+.article-body th { background: var(--color-paper-2); text-align: left; }
+.article-body pre { background: var(--color-paper-2); border: 1px solid var(--color-rule); padding: 1em; overflow-x: auto; font-size: .9em; }
+.article-body a, .article-body p, .article-body li { overflow-wrap: anywhere; }
+
+#toc-list, #toc-list-mobile { list-style: none; margin: 0; padding: 0; }
+#toc-list a, #toc-list-mobile a { color: var(--color-muted); font-size: .875rem; line-height: 1.5; display: block; padding: .35rem 0 .35rem .75rem; border-left: 2px solid var(--color-rule); text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
+#toc-list a:hover, #toc-list-mobile a:hover { color: var(--color-ink); }
+#toc-list a.is-active, #toc-list-mobile a.is-active { color: var(--color-accent); border-left-color: var(--color-accent); }
+.toc-sub a { padding-left: 1rem; }
+
+.post-grid { display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; }
+@media (min-width: 1024px) {
+  .post-grid.has-toc { grid-template-columns: minmax(0, 720px) 220px; gap: 4rem; justify-content: center; }
+}
+
+.article-body img, .article-body iframe, .article-body video { max-width: 100%; }
+@media (max-width: 1023.98px) { #toc-wrap { display: none !important; } }
