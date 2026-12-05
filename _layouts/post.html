@@ -101,25 +101,12 @@ layout: default
     <div class="border-b border-rule pb-4 mb-8">
         <h2 class="text-xs uppercase tracking-wider text-muted font-medium">更多專文</h2>
     </div>
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="popular-grid">
         {% assign shown = 0 %}
         {% for post_item in site.posts %}
             {% if post_item.url != page.url and shown < 3 %}
                 {% assign shown = shown | plus: 1 %}
-                <a href="{{ post_item.url }}" class="group block">
-                    <div>
-                        {% if post_item.cover_image %}
-                        <div class="aspect-video mb-4 overflow-hidden border border-rule bg-paper-3">
-                            <img src="{{ post_item.cover_image }}" alt="{{ post_item.title }}" class="w-full h-full object-cover object-top">
-                        </div>
-                        {% endif %}
-                        <time class="measured text-muted text-xs block mb-2">{{ post_item.date | date: "%Y-%m-%d" }}</time>
-                        <h3 class="font-display text-lg leading-snug group-hover:text-accent transition-colors mb-2">{{ post_item.title }}</h3>
-                        {% if post_item.summary %}
-                        <p class="text-sm text-muted line-clamp-2">{{ post_item.summary | strip_html | truncate: 60 }}</p>
-                        {% endif %}
-                    </div>
-                </a>
+                {% include post-card.html %}
             {% endif %}
         {% endfor %}
     </div>
