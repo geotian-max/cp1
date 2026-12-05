@@ -40,37 +40,36 @@ title: 專欄文章｜林柏勛
     {% else %}
     <div class="articles-layout-grid">
         <div class="articles-main">
-        <article>
-            <div class="flex items-start gap-4 mb-4">
-                {% if featured.cover_image %}
-                <a href="{{ featured.url }}" class="shrink-0 block w-[4.5rem] h-[4.5rem] md:w-24 md:h-24 border border-rule bg-paper-2 overflow-hidden">
-                    <img src="{{ featured.cover_image }}" alt="{{ featured.title }}" class="w-full h-full object-cover object-top">
+        <article class="featured-post">
+            {% assign post_item = featured %}
+            {% include assign-post-image.html %}
+            <div class="featured-flow">
+                {% if card_image and card_image != "" %}
+                <a href="{{ featured.url }}" class="featured-cover">
+                    <img src="{{ card_image }}" alt="{{ featured.title }}">
                 </a>
                 {% endif %}
-                <div class="min-w-0 flex-1">
-                    {% if featured.tags and featured.tags.size > 0 %}
-                    <div class="flex flex-wrap gap-2 mb-2">
-                        {% for tag in featured.tags %}
-                        <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                    <h2 class="font-display text-2xl leading-snug max-w-none line-clamp-2">
-                        <a href="{{ featured.url }}" class="hover:text-accent transition-colors">{{ featured.title }}</a>
-                    </h2>
-                    <div class="flex items-center gap-2 text-sm text-muted flex-wrap mt-2">
-                        <span>林柏勛</span>
-                        <span>—</span>
-                        <time class="measured" datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%Y-%m-%d" }}</time>
-                        <span>—</span>
-                        <span>閱讀時間 {{ featured_mins }} 分鐘</span>
-                    </div>
+                {% if featured.tags and featured.tags.size > 0 %}
+                <div class="flex flex-wrap gap-2 mb-2">
+                    {% for tag in featured.tags %}
+                    <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
+                    {% endfor %}
                 </div>
-            </div>
-
-            <div class="featured-excerpt-wrap">
-                <p class="featured-excerpt">{{ featured_excerpt }}</p>
-                <div class="excerpt-fade" aria-hidden="true"></div>
+                {% endif %}
+                <h2 class="font-display text-2xl leading-snug max-w-none line-clamp-2">
+                    <a href="{{ featured.url }}" class="hover:text-accent transition-colors">{{ featured.title }}</a>
+                </h2>
+                <div class="flex items-center gap-2 text-sm text-muted flex-wrap mt-2 mb-3">
+                    <span>林柏勛</span>
+                    <span>—</span>
+                    <time class="measured" datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%Y-%m-%d" }}</time>
+                    <span>—</span>
+                    <span>閱讀時間 {{ featured_mins }} 分鐘</span>
+                </div>
+                <div class="featured-excerpt-wrap">
+                    <p class="featured-excerpt">{{ featured_excerpt }}</p>
+                    <div class="excerpt-fade" aria-hidden="true"></div>
+                </div>
             </div>
             <a href="{{ featured.url }}" class="btn btn--primary featured-readmore">繼續閱讀 →</a>
         </article>
@@ -133,6 +132,23 @@ title: 專欄文章｜林柏勛
         gap: 2.5rem;
     }
 }
+.featured-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 1rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-3);
+    overflow: hidden;
+}
+.featured-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
 .featured-excerpt {
     margin: 0;
     font-family: "Noto Sans TC", sans-serif;
@@ -146,13 +162,7 @@ title: 專欄文章｜林柏勛
     position: relative;
     overflow: hidden;
     font-size: 1rem;
-    max-height: calc(1.7em * 11);
-}
-@media (min-width: 1024px) {
-    .featured-excerpt-wrap {
-        /* ~20 lines, leaving room for the button under the excerpt on 1280×800 */
-        max-height: min(calc(1.7em * 20), calc(100vh - 20rem));
-    }
+    max-height: calc(1.7em * 8);
 }
 .excerpt-fade {
     position: absolute;
@@ -168,6 +178,26 @@ title: 專欄文章｜林柏勛
     display: flex;
     width: max-content;
     margin: 0.75rem auto 0;
+}
+@media (min-width: 1024px) {
+    .featured-cover {
+        float: left;
+        width: 370px;
+        max-width: 50%;
+        height: 410px;
+        aspect-ratio: auto;
+        margin: 0 1.25rem 0.85rem 0;
+    }
+    .featured-flow {
+        position: relative;
+        overflow: hidden;
+        /* leave room for the centered 繼續閱讀 button on a 1280×800 first screen */
+        max-height: min(34.5rem, calc(100vh - 16rem));
+    }
+    .featured-excerpt-wrap {
+        overflow: visible;
+        max-height: none;
+    }
 }
 .popular-section {
     margin-top: 2.5rem;
