@@ -1,0 +1,261 @@
+---
+layout: default
+title: 台北人行道今日運勢預測｜林柏勛
+---
+<main class="flex-grow flex items-center justify-center py-16 lg:py-24">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-16 w-full">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h1 class="font-display text-4xl md:text-5xl mb-4">台北人行道今日運勢預測</h1>
+            <p class="text-muted text-lg">點擊轉動轉盤，看看你今天在台北街頭能抽到什麼運勢！</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center justify-center max-w-5xl mx-auto">
+            <div class="hidden lg:flex lg:col-span-3 justify-center">
+                <div class="w-56 bg-paper-2 p-4 border border-rule transform -rotate-3 hover:rotate-0 transition duration-300 motion-reduce:transition-none">
+                    <div class="aspect-video bg-paper border border-rule overflow-hidden mb-3 flex items-center justify-center">
+                        <img src="/images/fortune_card_01_da_ji.png" alt="大吉示意" class="w-full h-full object-cover" />
+                    </div>
+                    <p class="text-sm font-display text-center text-ink">大吉 - 反攻大路順到家</p>
+                </div>
+            </div>
+
+            <div class="col-span-1 lg:col-span-6 flex flex-col items-center">
+                <div class="w-full max-w-sm flex flex-col items-center bg-paper-2 p-8 border border-rule">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 my-2 flex items-center justify-center aspect-square">
+                        <div class="absolute right-[-12px] top-1/2 -translate-y-1/2 z-30 w-0 h-0 border-t-[12px] border-t-transparent border-b-[12px] border-b-transparent border-r-[24px] border-accent drop-shadow-md"></div>
+                        
+                        <div class="w-full h-full rounded-full border border-rule overflow-hidden bg-paper relative aspect-square">
+                            <canvas id="wheelCanvas" aria-label="運勢轉盤" class="w-full h-full block aspect-square"></canvas>
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-16 h-16 bg-paper-3 rounded-full border border-rule flex items-center justify-center p-2">
+                                    <svg aria-hidden="true" viewBox="0 0 100 100" class="w-full h-full fill-ink" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M35 75 C30 85 28 92 28 92 C28 92 34 90 38 78 C42 85 45 92 46 92 C46 92 48 83 47 75 C55 72 65 72 70 78 C72 88 74 95 74 95 C74 95 76 88 77 72 C85 68 90 52 88 40 C86 25 78 15 78 15 C78 15 73 25 70 32 C65 22 55 18 45 22 C35 26 28 35 25 45 C22 55 25 68 35 75 Z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full mt-8">
+                        <button id="spin-btn" class="btn btn--primary w-full py-4 text-lg">
+                            開始抽運勢
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex lg:col-span-3 justify-center">
+                <div class="w-56 bg-paper-2 p-4 border border-rule transform rotate-3 hover:rotate-0 transition duration-300 motion-reduce:transition-none">
+                    <div class="aspect-video bg-paper border border-rule overflow-hidden mb-3 flex items-center justify-center">
+                        <img src="/images/fortune_card_05_da_xiong.png" alt="大凶示意" class="w-full h-full object-cover" />
+                    </div>
+                    <p class="text-sm font-display text-center text-ink">大凶 - 步步危機要小心</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 抽獎結果 Modal -->
+<div id="result-modal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 bg-paper-3/90 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+    <div class="bg-paper-2 border border-rule max-w-md w-full overflow-hidden transform scale-95 transition-transform duration-300">
+        <div class="bg-paper-3 text-ink p-4 flex justify-between items-center border-b border-rule">
+            <h2 class="font-display text-lg">你的今日運勢</h2>
+            <button id="close-modal" class="text-muted hover:text-ink transition-colors">
+                ✕
+            </button>
+        </div>
+        <div class="p-6 flex flex-col items-center">
+            <div class="text-xs font-bold text-muted mb-2">柏勛來了 行人運勢解析：</div>
+            <div class="w-full aspect-[4/3] bg-paper border border-rule overflow-hidden mb-6 relative">
+                <img id="result-img" src="/images/fortune_card_01_da_ji.png" alt="運勢圖卡" class="w-full h-full object-cover" />
+            </div>
+            <h4 id="result-title" class="text-3xl font-display text-ink mb-4 text-center"></h4>
+            <p id="result-desc" class="text-ink-2 text-base text-center leading-relaxed mb-8 bg-paper p-4 border border-rule w-full"></p>
+            <button id="share-btn" class="btn w-full py-3">
+                分享我的運勢
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-btn');
+        const resultModal = document.getElementById('result-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const resultTitle = document.getElementById('result-title');
+        const resultDesc = document.getElementById('result-desc');
+        const resultImg = document.getElementById('result-img');
+        const shareBtn = document.getElementById('share-btn');
+        
+        // 運勢資料
+        const segments = [
+            { label: '大吉', color: '#18181b', textColor: '#f4f4f5', desc: '反攻大路順到家！今天走在路上，車輛都乖乖禮讓，綠燈秒數剛剛好。', img: '/images/fortune_card_01_da_ji.png', weight: 1 },
+            { label: '中吉', color: '#27272a', textColor: '#f4f4f5', desc: '人行道平坦無阻！沒有違停、沒有變電箱擋路，推娃娃車也順暢。', img: '/images/fortune_card_02_zhong_ji.png', weight: 2 },
+            { label: '小吉', color: '#3f3f46', textColor: '#f4f4f5', desc: '過馬路有庇護島！站在路口等紅燈感到特別安心，轉彎車輛看得見你。', img: '/images/fortune_card_03_xiao_ji.png', weight: 3 },
+            { label: '吉', color: '#52525b', textColor: '#f4f4f5', desc: '平平安安就是福。雖然路還是有點窄，但今天大家都互相禮讓。', img: '/images/fortune_card_04_ji.png', weight: 4 },
+            { label: '凶', color: '#71717a', textColor: '#f4f4f5', desc: '注意！前方有違停。今天可能會遇到機車停在人行道，需要繞道而行。', img: '/images/fortune_card_05_da_xiong.png', weight: 2 },
+            { label: '大凶', color: '#a1a1aa', textColor: '#18181b', desc: '步步危機要小心！沒有人行道，只能走在車道邊緣，請隨時注意後方來車。', img: '/images/fortune_card_05_da_xiong.png', weight: 1 }
+        ];
+
+        let currentRotation = 0;
+        let isSpinning = false;
+        
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            drawWheel();
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        
+        function drawWheel() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY);
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const totalSegments = segments.length;
+            const arcSize = (2 * Math.PI) / totalSegments;
+            
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(currentRotation);
+            
+            for (let i = 0; i < totalSegments; i++) {
+                const angle = i * arcSize;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, angle, angle + arcSize);
+                ctx.closePath();
+                
+                ctx.fillStyle = segments[i].color;
+                ctx.fill();
+                
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#3f3f46';
+                ctx.stroke();
+                
+                ctx.save();
+                ctx.rotate(angle + arcSize / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = segments[i].textColor;
+                ctx.font = '500 ' + Math.max(14, radius / 6) + 'px "Noto Sans TC", sans-serif';
+                ctx.fillText(segments[i].label, radius - 15, 0);
+                ctx.restore();
+            }
+            
+            ctx.restore();
+        }
+        
+        setTimeout(resizeCanvas, 100);
+        
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            isSpinning = true;
+            
+            const spinDuration = 3000; 
+            const spinRotations = 5 + Math.random() * 5; 
+            
+            const totalWeight = segments.reduce((sum, seg) => sum + seg.weight, 0);
+            let randomVal = Math.random() * totalWeight;
+            let selectedIndex = 0;
+            
+            for (let i = 0; i < segments.length; i++) {
+                randomVal -= segments[i].weight;
+                if (randomVal <= 0) {
+                    selectedIndex = i;
+                    break;
+                }
+            }
+            
+            const arcSize = (2 * Math.PI) / segments.length;
+            const targetAngle = (segments.length - selectedIndex) * arcSize - (arcSize / 2);
+            const totalRotation = currentRotation + (spinRotations * 2 * Math.PI) + targetAngle - (currentRotation % (2 * Math.PI));
+            
+            const startTime = performance.now();
+            
+            function animateSpin(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                
+                const easeOut = t => 1 - Math.pow(1 - t, 3);
+                const currentEasedProgress = easeOut(progress);
+                
+                currentRotation = currentRotation + (totalRotation - currentRotation) * currentEasedProgress;
+                drawWheel();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    currentRotation = totalRotation;
+                    isSpinning = false;
+                    showResult(segments[selectedIndex]);
+                }
+            }
+            
+            requestAnimationFrame(animateSpin);
+        });
+        
+        function showResult(result) {
+            resultTitle.textContent = result.label;
+            resultDesc.textContent = result.desc;
+            resultImg.src = result.img;
+            
+            resultModal.classList.remove('hidden');
+            setTimeout(() => {
+                resultModal.classList.remove('opacity-0');
+                resultModal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+            
+            if (result.label.includes('吉')) {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#71717a', '#a1a1aa', '#d4d4d8']
+                });
+            }
+        }
+        
+        function closeModal() {
+            resultModal.classList.add('opacity-0');
+            resultModal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                resultModal.classList.add('hidden');
+            }, 300);
+        }
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        resultModal.addEventListener('click', (e) => {
+            if (e.target === resultModal) closeModal();
+        });
+        
+        shareBtn.addEventListener('click', () => {
+            const text = `我在台北人行道抽到了【${resultTitle.textContent}】！\n${resultDesc.textContent}\n來看看你的運勢：https://www.teddy4tpe.tw/fun.html`;
+            if (navigator.share) {
+                navigator.share({
+                    title: '台北人行道今日運勢',
+                    text: text,
+                    url: 'https://www.teddy4tpe.tw/fun.html'
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = shareBtn.textContent;
+                    shareBtn.textContent = '已複製連結！';
+                    setTimeout(() => {
+                        shareBtn.textContent = originalText;
+                    }, 2000);
+                });
+            }
+        });
+    });
+</script>

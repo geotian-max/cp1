@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth overflow-x-clip">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title | default: site.title }}</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/tokens.css">
+    <link rel="stylesheet" href="/base.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: 'oklch(14% 0.008 45)',
+                        'paper-2': 'oklch(18% 0.01 45)',
+                        'paper-3': 'oklch(10% 0.006 45)',
+                        ink: 'oklch(95% 0.01 60)',
+                        'ink-2': 'oklch(85% 0.015 60)',
+                        muted: 'oklch(65% 0.02 60)',
+                        rule: 'oklch(25% 0.01 45)',
+                        'rule-2': 'oklch(35% 0.015 45)',
+                        accent: 'oklch(70% 0.12 50)',
+                        'accent-ink': 'oklch(15% 0.02 45)',
+                        'accent-soft': 'oklch(25% 0.04 50)',
+                        focus: 'oklch(70% 0.12 50)',
+                    },
+                    fontFamily: {
+                        display: ['"Noto Serif TC"', 'serif'],
+                        body: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-accent/25 overflow-x-clip">
+    <header class="border-b border-rule bg-paper-2 sticky top-0 z-50">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 h-16 flex items-center justify-between">
+            <a href="/" class="font-display font-bold text-lg tracking-wider hover:text-accent transition-colors">林柏勛</a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="/#advocacy" class="text-sm font-medium text-muted hover:text-ink transition-colors">關注議題</a>
+                <a href="/#videos" class="text-sm font-medium text-muted hover:text-ink transition-colors">影音</a>
+                <a href="/#tools" class="text-sm font-medium text-muted hover:text-ink transition-colors">工具</a>
+                <a href="/articles/" class="text-sm font-medium text-muted hover:text-ink transition-colors">專欄文章</a>
+                <a href="/#about" class="text-sm font-medium text-muted hover:text-ink transition-colors">經歷</a>
+            </nav>
+            <a href="/#newsletter" class="btn btn--primary text-sm h-9 px-4 hidden md:inline-flex">訂閱電子報</a>
+        </div>
+    </header>
+
+    {{ content }}
+
+    <footer class="border-t border-rule bg-paper-2 py-16 mt-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="font-display text-2xl mb-4">林柏勛 Teddy Lin</h2>
+                <p class="text-muted text-sm max-w-md">人本交通倡議者／內容創作者。跟我一起幹小事吧。</p>
+            </div>
+            <div class="flex flex-col md:items-end gap-4">
+                <div class="flex items-center gap-6">
+                    <a href="https://www.youtube.com/@geotian" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">YouTube</a>
+                    <a href="https://www.facebook.com/teddy3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Facebook</a>
+                    <a href="https://www.instagram.com/td3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Instagram</a>
+                    <a href="https://www.threads.net/@td3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Threads</a>
+                    <a href="https://x.com/geotian" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">X</a>
+                </div>
+                <div class="flex items-center gap-6 mt-2">
+                    <a href="/fun.html" class="text-muted hover:text-ink transition-colors text-sm font-medium">街頭運勢遊戲</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+title: 林柏勛｜人本交通倡議
+description: 跟我一起幹小事吧
+url: "https://www.teddy4tpe.tw"
+
+markdown: kramdown
+
+exclude:
+  - .pages.yml
+  - package.json
+  - node_modules
+  - scripts
+  - README.md
+  - .hallmark
+  - .gitignore
