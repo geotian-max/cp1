@@ -3,7 +3,7 @@ title: 【2026政見】人行道、老巷與轉乘動線的步行安全
 slug: sidewalk-pedestrian-safety
 date: 2026-11-28
 summary: 步行安全不是在地上畫條線，而是讓兒童、長輩、輪椅與娃娃車真的走得過去：老巷人行道拓寬，並在交通節點用自行車塔補上轉乘的最後一哩。
-cover_image: /assets/posts/2出入平安.png
+cover_image: /assets/posts/2出入平安.jpg
 tags:
   - 人行道
   - 步行安全
