@@ -6,7 +6,7 @@ content:
     label: 專欄文章
     type: collection
     path: _posts
-    format: frontmatter
+    format: yaml-frontmatter
     fields:
       - name: title
         label: 標題
