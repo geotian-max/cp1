@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="max-w-[800px] mx-auto px-6 py-16 lg:py-24">
+    <header class="mb-12 text-center">
+        <time class="measured text-muted mb-4 block">{{ page.date | date: "%Y-%m-%d" }}</time>
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl mb-6 text-balance leading-[1.1]">{{ page.title }}</h1>
+        {% if page.summary %}
+        <p class="text-xl text-ink-2 max-w-[600px] mx-auto leading-relaxed">{{ page.summary }}</p>
+        {% endif %}
+    </header>
+
+    {% if page.cover_image %}
+    <figure class="mb-16 -mx-6 md:mx-0">
+        <img src="{{ page.cover_image }}" alt="{{ page.title }}" class="w-full h-auto md:rounded-lg border border-rule object-cover aspect-video" />
+    </figure>
+    {% endif %}
+
+    <div class="prose prose-invert prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-img:rounded-lg prose-img:border prose-img:border-rule prose-hr:border-rule">
+        {{ content }}
+    </div>
+    
+    <footer class="mt-16 pt-8 border-t border-rule">
+        <a href="/articles/" class="btn inline-flex">← 返回文章列表</a>
+    </footer>
+</article>

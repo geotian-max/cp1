@@ -1,0 +1,31 @@
+media:
+  input: assets/posts
+  output: /assets/posts
+content:
+  - name: posts
+    label: 專欄文章
+    type: collection
+    path: _posts
+    format: frontmatter
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+      - name: summary
+        label: 摘要
+        type: string
+      - name: cover_image
+        label: 封面圖片
+        type: image
+      - name: tags
+        label: 標籤
+        type: string
+        list: true
+      - name: body
+        label: 內容
+        type: rich-text

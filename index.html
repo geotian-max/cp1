@@ -1,985 +1,205 @@
-<!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林柏勛｜人本交通倡議</title>
-    <link rel="canonical" href="https://www.teddy4tpe.tw/">
-    <meta name="description" content="林柏勛，2026 年曾參選臺北市松山信義區議員。持續倡議交通改革與行人安全，讓人行、車行空間更合理，出入更平安。">
-    <meta property="og:title" content="林柏勛｜人本交通倡議">
-    <meta property="og:description" content="林柏勛，2026 年曾參選臺北市松山信義區議員。持續倡議交通改革與行人安全，讓人行、車行空間更合理，出入更平安。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.teddy4tpe.tw/">
-    <meta property="og:locale" content="zh_TW">
-    <meta property="og:image" content="https://www.teddy4tpe.tw/images/og-share.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="林柏勛｜人本交通倡議">
-    <meta name="twitter:description" content="林柏勛，2026 年曾參選臺北市松山信義區議員。持續倡議交通改革與行人安全，讓人行、車行空間更合理，出入更平安。">
-    <meta name="twitter:image" content="https://www.teddy4tpe.tw/images/og-share.jpg">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        stone: {
-                            50: '#fdfbf7',
-                            100: '#f5eee6',
-                            200: '#e8d9cc',
-                            800: '#78350f',
-                            900: '#451a03',
-                            950: '#292524',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Noto Sans TC -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti for winning celebration -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <style>
-        body { font-family: 'Noto Sans TC', sans-serif; background-color: #fdfbf7; color: #292524; }
-        .retro-shadow { box-shadow: 6px 6px 0px #451a03; }
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .animate-pop { animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        .form-panel { display: none; }
-        .form-panel.active { display: block; }
-    </style>
-</head>
-<body class="bg-[#fdfbf7] text-[#292524] antialiased selection:bg-amber-800 selection:text-white">
-
-    <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-stone-900 text-stone-100 rounded-xl flex items-center justify-center font-black text-xl shadow-md border border-stone-800">
-                        柏
-                    </div>
-                    <div>
-                        <span class="text-lg font-black tracking-wider text-stone-900 block leading-none">林柏勛</span>
-                        <span class="text-xs font-medium text-amber-800 mt-1 block">松山信義 · 人本交通倡議</span>
-                    </div>
-                </div>
-
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">關於</a>
-                    <a href="#achievements" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">政績</a>
-                    <a href="#policies" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">政見</a>
-                    <a href="#wheel-section" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">運勢</a>
-                    <a href="#experience" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">經歷</a>
-                    <a href="#videos" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">影音</a>
-                    <a href="#articles" class="text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">專欄</a>
-                </nav>
-
-                <div class="hidden md:flex items-center space-x-4">
-                    <a href="#newsletter" class="bg-stone-900 hover:bg-stone-800 text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-md transition-all">
-                        訂閱電子報
-                    </a>
-                </div>
-
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-stone-600 hover:text-stone-900 focus:outline-none p-2">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-6 space-y-3">
-                <a href="#about" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">關於柏勛</a>
-                <a href="#achievements" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">過往政績</a>
-                <a href="#policies" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">三大政見</a>
-                <a href="#wheel-section" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">街頭運勢</a>
-                <a href="#experience" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">經歷學歷</a>
-                <a href="#videos" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">影片專區</a>
-                <a href="#articles" class="block py-2 text-stone-600 hover:text-stone-900 font-medium">專欄文章</a>
-                <a href="#newsletter" class="inline-block w-full text-center bg-stone-900 text-white py-2.5 rounded-xl font-medium mt-2">免費訂閱政策評論</a>
+---
+layout: default
+title: 林柏勛｜人本交通倡議
+---
+<main>
+    <!-- Hero Section -->
+    <section class="py-24 lg:py-32 px-6 lg:px-16 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col items-start gap-8">
+            <h1 class="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">人本交通倡議者<br><span class="text-muted">內容創作者</span></h1>
+            <p class="text-xl md:text-2xl text-ink-2 font-display">跟我一起幹小事吧</p>
+            <p class="text-lg text-muted max-w-lg leading-relaxed">持續倡議交通改革與行人安全，讓人行、車行空間更合理，出入更平安。</p>
+            <div class="flex flex-wrap items-center gap-4 mt-4">
+                <a href="https://www.youtube.com/@geotian" target="_blank" class="btn btn--primary text-lg h-12 px-8">YouTube 頻道</a>
+                <a href="#newsletter" class="btn text-lg h-12 px-8">訂閱電子報</a>
             </div>
         </div>
-    </header>
+        <div class="lg:col-span-5">
+            <div class="aspect-[4/5] bg-paper-2 border border-rule p-2">
+                <img src="/images/profile-1000.jpg" alt="林柏勛" class="w-full h-full object-cover filter grayscale contrast-110 mix-blend-lighten" />
+            </div>
+        </div>
+    </section>
 
-    <!-- 英雄視覺區塊 (Hero Section) -->
-    <section id="about" class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-amber-950 text-stone-100 py-16 md:py-24 overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d6c7b2_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex max-w-full items-center space-x-2 bg-stone-800/80 border border-stone-700 px-4 py-1.5 rounded-full text-sm font-medium text-amber-200 shadow-inner">
-                        <i class="fa-solid fa-bullhorn text-xs shrink-0"></i>
-                        <span class="min-w-0">2026 年曾參選臺北市松山信義區議員</span>
+    <!-- 關注議題 (Advocacy) -->
+    <section id="advocacy" class="py-24 bg-paper-2 border-y border-rule">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+            <header class="mb-16">
+                <h2 class="font-display text-4xl md:text-5xl mb-4">關注議題</h2>
+                <p class="text-muted text-lg">推動永續、安全、透明的城市生活。</p>
+            </header>
+            <div class="panels grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                <article class="p-8 flex flex-col gap-4">
+                    <h3 class="font-display text-2xl text-accent">人本交通</h3>
+                    <p class="text-muted leading-relaxed">推動「河道再現」，打造生態綠帶。落實水災、旱災、核災、戰爭的校園教育和公共環境準備。</p>
+                </article>
+                <article class="p-8 flex flex-col gap-4">
+                    <h3 class="font-display text-2xl text-accent">人行道與步行安全</h3>
+                    <p class="text-muted leading-relaxed">人行、車行空間合理配置，社區老巷人行道拓寬。交通節點設自行車塔，實現無縫轉乘的綠色運輸。</p>
+                </article>
+                <article class="p-8 flex flex-col gap-4">
+                    <h3 class="font-display text-2xl text-accent">都市樹木保護</h3>
+                    <p class="text-muted leading-relaxed">拒絕水泥時尚的空間思維，監督不當修剪，保護城市生態與綠色資源，讓樹木自然生長。</p>
+                </article>
+                <article class="p-8 flex flex-col gap-4">
+                    <h3 class="font-display text-2xl text-accent">議會監督</h3>
+                    <p class="text-muted leading-relaxed">倡議市議會政黨協商全程直播，杜絕密室黑箱。推動關說透明化，關說必須登記並留存紀錄。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 最新文章 (Latest Articles) -->
+    <section class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
+        <header class="mb-16 flex items-end justify-between gap-8">
+            <div>
+                <h2 class="font-display text-4xl md:text-5xl mb-4">最新文章</h2>
+                <p class="text-muted text-lg">深度探討與政策評論。</p>
+            </div>
+            <a href="/articles/" class="text-accent hover:text-focus font-medium mb-1 hidden md:block">閱讀所有文章</a>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for post in site.posts limit:3 %}
+            <article class="group flex flex-col gap-4">
+                {% if post.cover_image %}
+                <a href="{{ post.url }}" class="block aspect-video overflow-hidden border border-rule bg-paper-2">
+                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition duration-500" />
+                </a>
+                {% endif %}
+                <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
+                <h3 class="font-display text-2xl leading-snug group-hover:text-accent transition-colors"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="mt-12 md:hidden">
+            <a href="/articles/" class="btn w-full">閱讀所有文章</a>
+        </div>
+    </section>
+
+    <!-- 影音 (Videos) -->
+    <section id="videos" class="py-24 bg-paper-2 border-y border-rule">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+            <header class="mb-16">
+                <h2 class="font-display text-4xl md:text-5xl mb-4">影音紀錄</h2>
+                <p class="text-muted text-lg">YouTube 頻道 Geotian 與 Podcast 系列 #台北冷芝士、#市議會開箱。</p>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex flex-col gap-4">
+                    <div class="aspect-video bg-paper border border-rule p-1">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/S2pX6fVbZXY" title="樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-                        體制改革 城市永續 <br/><span class="text-amber-200">松山信義 柏勛來拚</span>
-                    </h1>
-                    <p class="text-lg text-stone-300 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        我是林柏勛，從小在修車廠長大，長大倡議交通改革，擁有議會研究室與立法院黨團歷練。2026 年曾參選臺北市松山信義區議員，是當時提出將市議會「政黨協商」公開化的候選人，期許打破70年來單一政黨壟斷控制的市議會，並支持「關說公開」。這些主張若落地，也會約束到我自己，因為我相信制度之力。選舉已經結束，倡議還在繼續。
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
-                        <a href="#achievements" class="w-full sm:w-auto bg-stone-100 text-stone-900 font-bold px-8 py-3.5 rounded-xl shadow-lg hover:bg-stone-200 transition-all text-center">
-                            查看過往政績
-                        </a>
-                        <a href="#policies" class="w-full sm:w-auto bg-amber-800 hover:bg-amber-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all text-center border border-amber-700/50">
-                            閱讀三大政見
-                        </a>
-                    </div>
+                    <h3 class="font-display text-lg">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
                 </div>
-                <!-- 英雄照片區 (維持完整大器高度 h-[480px] sm:h-[560px]) -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-sm">
-                        <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-700 to-stone-600 rounded-3xl blur opacity-30"></div>
-                        <div class="relative bg-stone-900 rounded-3xl p-3 border border-stone-800 shadow-2xl">
-                            <picture class="block">
-                                <source srcset="images/profile-1000.webp" type="image/webp">
-                                <img 
-                                    src="images/profile-1000.jpg" 
-                                    width="1000"
-                                    height="1500"
-                                    loading="eager"
-                                    fetchpriority="high"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/800x1100/292524/fdfbf7?text=Teddy+Lin';" 
-                                    alt="林柏勛形象照" 
-                                    class="block w-full h-[480px] sm:h-[560px] object-cover rounded-2xl shadow-inner"
-                                />
-                            </picture>
-                            <div class="absolute bottom-6 left-6 right-6 bg-stone-950/80 backdrop-blur-md p-3.5 rounded-2xl border border-stone-800 text-center">
-                                <span class="text-sm font-bold text-stone-100 block">林柏勛 Teddy Lin</span>
-                                <span class="text-xs text-amber-200">2026 年曾參選臺北市松山信義區議員</span>
-                            </div>
-                        </div>
+                <div class="flex flex-col gap-4">
+                    <div class="aspect-video bg-paper border border-rule p-1">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/8Q9Z9X5Y2Vw" title="台灣藍鵲的家 祖厝前面狂炸" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
+                    <h3 class="font-display text-lg">台灣藍鵲的家 祖厝前面狂炸</h3>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="aspect-video bg-paper border border-rule p-1">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/7R3Z4X9W1U0" title="松山區赤蛙生態被都更" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-display text-lg">松山區赤蛙生態被都更</h3>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 過往政績與監督實錄 -->
-    <section id="achievements" class="py-20 bg-stone-100/60 border-t border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-amber-800 font-bold text-sm tracking-widest uppercase block mb-2">TRACK RECORD</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900">過往政績與監督實錄</h2>
-                <p class="text-stone-600 mt-3">不空口說白話，實際監督與倡議的具體成果</p>
+    <!-- 工具 (Tools) -->
+    <section id="tools" class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
+        <header class="mb-16">
+            <h2 class="font-display text-4xl md:text-5xl mb-4">數位工具</h2>
+            <p class="text-muted text-lg">資料視覺化與開放資料應用。</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <a href="/maps.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
+                <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
+                    <img src="/images/og-share.jpg" alt="全國車禍地圖" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟地圖</span>
+                    </div>
+                </div>
+                <h3 class="font-display text-2xl mb-2 text-accent">全國車禍地圖</h3>
+                <p class="text-muted">視覺化呈現交通事故熱點，找出需要優先改善的危險路段。</p>
+            </a>
+            <a href="/fumin/" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
+                <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
+                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟 3D 檢視</span>
+                    </div>
+                </div>
+                <h3 class="font-display text-2xl mb-2 text-accent">富民生態公園 LiDAR</h3>
+                <p class="text-muted">施工前光達點雲紀錄，保存城市生態的數位雙生資料。</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- 專欄與經歷 (Columns & Experience) -->
+    <section id="about" class="py-24 bg-paper-2 border-y border-rule">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <header class="mb-12">
+                    <h2 class="font-display text-4xl mb-4">專欄文章</h2>
+                    <p class="text-muted text-lg">筆名：素樸勛</p>
+                </header>
+                <div class="flex flex-col gap-6">
+                    <a href="https://www.storm.mg/article/4862410" target="_blank" class="block border-b border-rule pb-6 group">
+                        <span class="text-sm text-muted mb-2 block">風傳媒</span>
+                        <h3 class="font-display text-xl group-hover:text-accent transition-colors">少年開明牌生猛又殘酷的城市童話《人性爆走課》</h3>
+                    </a>
+                    <a href="https://www.thenewslens.com/article/185244" target="_blank" class="block border-b border-rule pb-6 group">
+                        <span class="text-sm text-muted mb-2 block">關鍵評論網</span>
+                        <h3 class="font-display text-xl group-hover:text-accent transition-colors">公車為什麼還不來（下）：台北市60億補助，是貴族與王室的共犯結構</h3>
+                    </a>
+                    <a href="https://opinion.udn.com/opinion/story/122704/7165039" target="_blank" class="block border-b border-rule pb-6 group">
+                        <span class="text-sm text-muted mb-2 block">聯合報鳴人堂</span>
+                        <h3 class="font-display text-xl group-hover:text-accent transition-colors">踢爆七條之一修法漏洞：教科書等級議事技巧，交通部騙過整個立法院？</h3>
+                    </a>
+                </div>
             </div>
-
-            <div class="space-y-12">
-                <!-- 公車改革 -->
-                <div class="bg-white rounded-3xl p-8 md:p-10 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-6">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-800 rounded-2xl flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-bus"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">公共運輸與公車改革</h3>
+            <div>
+                <header class="mb-12">
+                    <h2 class="font-display text-4xl mb-4">經歷</h2>
+                    <p class="text-muted text-lg">曾投入 2026 年臺北市松山信義區議員選舉。</p>
+                </header>
+                <div class="panels grid-cols-1">
+                    <div class="p-6 flex flex-col gap-2">
+                        <h3 class="font-bold text-ink">學歷</h3>
+                        <ul class="text-muted space-y-1 list-disc list-inside ml-4">
+                            <li>政治大學東亞研究所 碩士</li>
+                            <li>東吳大學政治學系 學士</li>
+                            <li>臺灣大學法律學分班</li>
+                        </ul>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">公車 1</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">公車三席評鑑委員</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed mb-3">
-                                針對過去公車評鑑及相關交通督導委員會常被批評為「密不透風的大黑箱」、由官方主導且缺乏基層與民間監督的現狀，持續向北市府與主管機關施壓：
-                            </p>
-                            <ul class="text-stone-600 text-sm space-y-2 list-disc pl-5">
-                                <li><strong>納入民間與基層代表：</strong>成功爭取公車評鑑委員會必須加入市民代表以及身障團體代表等多元席次，確保真實體驗被納入評分。</li>
-                                <li><strong>強化資訊公開：</strong>成功爭取北市府全面公開評鑑細節與結果，公車評鑑十年紀錄全公開，讓公車怎麼「打分數」攤在陽光下。</li>
-                            </ul>
-                        </div>
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">公車 2</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">公車TALK論壇</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed mb-3">
-                                成功爭取臺北市公共運輸處舉辦「公車好行揪夥來TALK」座談會，廣納市民、民間團體、基層駕駛及客運業者意見。
-                            </p>
-                            <ul class="text-stone-600 text-sm space-y-2 list-disc pl-5">
-                                <li><strong>打破官僚與資方主導：</strong>正視基層公車駕駛長期面臨的高工時、過勞、低薪與缺員危機。</li>
-                                <li><strong>揭露結構問題：</strong>強調行車安全問題的根源往往在於客運業者的管理體制與不合理班表設計。</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 公共衛生 -->
-                <div class="bg-white rounded-3xl p-8 md:p-10 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-6">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-800 rounded-2xl flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">公共衛生與社會安全網</h3>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">公衛 1</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">線形公園禁菸</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                成功爭取，臺北市政府衛生局依據《菸害防制法》正式將「捷運線形公園」劃定為全面禁菸場所，守護市民健康權益，推動無菸公共空間。
-                            </p>
-                        </div>
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">公衛 2</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">博弈門診</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                協助政策研究與質詢規劃，成功促使北市府衛生局及聯合醫院松德院區正式將賭博成癮納入，催生全台首創的「博弈門診」。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 交通安全 -->
-                <div class="bg-white rounded-3xl p-8 md:p-10 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-6">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-800 rounded-2xl flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-road"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">交通安全與法制改革</h3>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">道安 1</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">推動零死亡願景</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                以行人零死亡推動聯盟理事等身分，主張參考歐盟作法將 2050 交通零死亡願景納入【交通安全基本法】。
-                            </p>
-                        </div>
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">道安 2</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">立法院公聽會</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                舉辦多場立法院公聽會，檢討台灣交通死傷新高與駕訓、換照機制，再以日本「金色駕照」作為綱領，各部會、民間學者共同探討擬定對策。
-                            </p>
-                        </div>
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">道安 3</span>
-                            <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">交通遊行上凱道</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                參與凱道大遊行，持續監督中央與地方落實人本交通，為行人路權發聲。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 全國車禍 -->
-<div style="display: flex; justify-content: center; width: 100%;">
-  <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1VCSJfiElmrd1KbkPv66pnc50bzOKMxA&ehbc=2E312F" width="100%" height="550" style="border:none; max-width: 1200px;"></iframe>
-</div>
-                
-       <!-- 工程監督與吹哨行動 -->
-                <div class="bg-white rounded-3xl p-8 md:p-10 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-6">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-800 rounded-2xl flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">工程監督與吹哨行動</h3>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- 監督 1: 鏡週刊文章 -->
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">監督 1</span>
-                                <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">踢爆市府高階網軍事件</h4>
-                                <p class="text-stone-600 text-sm leading-relaxed mb-4">
-                                    揭發市府高層公務員利用公家資源及上班時間操作網軍輿論爭議，拒絕市政機器「武器化」，行為人劉玉華至今還無道歉。
-                                </p>
-                            </div>
-                            <a href="https://www.mirrormedia.mg/external/setn_1878321" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full p-3.5 bg-white rounded-xl border border-stone-300 hover:border-amber-700 hover:bg-amber-50/50 transition-all text-stone-900 font-bold text-xs shadow-xs">
-                                <span>鏡週刊新聞報導</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-amber-800"></i>
-                            </a>
-                        </div>
-
-                        <!-- 監督 2: FB影片 -->
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">監督 2</span>
-                                <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">踢爆生態公園弊案</h4>
-                                <p class="text-stone-600 text-sm leading-relaxed mb-4">
-                                    針對地方公共工程與富民生態公園開發案中的行政疏漏與弊端提出檢舉與公開監督。
-                                </p>
-                            </div>
-                            <a href="https://www.facebook.com/watch/?v=1043668581321285" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full p-3.5 bg-white rounded-xl border border-stone-300 hover:border-amber-700 hover:bg-amber-50/50 transition-all text-stone-900 font-bold text-xs shadow-xs">
-                                <span>Facebook 影音直擊</span>
-                                <i class="fa-solid fa-play text-amber-800"></i>
-                            </a>
-                        </div>
-
-                        <!-- 監督 3: FB Reel -->
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">監督 3</span>
-                                <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">工程告示與修剪流程</h4>
-                                <p class="text-stone-600 text-sm leading-relaxed mb-4">
-                                    提出不當修剪實際案例，今天的富錦一號公園，有滿滿的不定芽，長成枝條了，更危險。因為「不定芽」，與母幹的連結較弱，更容易在風災中斷裂掉落。
-                                </p>
-                            </div>
-                            <a href="https://www.facebook.com/reel/1552327312963915" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full p-3.5 bg-white rounded-xl border border-stone-300 hover:border-amber-700 hover:bg-amber-50/50 transition-all text-stone-900 font-bold text-xs shadow-xs">
-                                <span>Facebook Reel 短片</span>
-                                <i class="fa-solid fa-play text-amber-800"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-stone-50">
-                        <div class="grid grid-cols-1 md:grid-cols-5">
-                            <a href="/fumin/" class="md:col-span-3 block cursor-pointer bg-stone-900">
-                                <img
-                                    src="images/fumin-preview.jpg"
-                                    alt="民生社區 富民生態公園施工前，涼亭與步道光達點雲畫面"
-                                    width="1600"
-                                    height="900"
-                                    loading="lazy"
-                                    class="block aspect-video w-full object-cover md:aspect-auto md:h-full md:min-h-64"
-                                />
-                            </a>
-                            <div class="md:col-span-2 flex flex-col justify-between gap-4 p-6">
-                                <div>
-                                    <span class="text-xs font-bold text-amber-800 bg-amber-100/60 px-3 py-1 rounded-full">光達點雲</span>
-                                    <h4 class="text-lg font-bold text-stone-900 mt-3 mb-2">民生社區 富民生態公園施工前</h4>
-                                    <p class="text-stone-600 text-sm leading-relaxed">施工前光達點雲。檔案較大，用電腦開啟較順。</p>
-                                </div>
-                                <a href="/fumin/" class="inline-flex w-full cursor-pointer items-center justify-between gap-6 rounded-xl bg-stone-900 p-7 text-[1.75rem] font-bold text-white shadow-md transition-all hover:bg-stone-800">
-                                    <span class="min-w-0 text-left leading-snug">開啟 3D：民生社區 富民生態公園施工前</span>
-                                    <i class="fa-solid fa-arrow-right shrink-0 text-[1.75rem] text-amber-200" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-    <!-- 三大核心政見 -->
-    <section id="policies" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-amber-800 font-bold text-sm tracking-widest uppercase block mb-2">VISION & MANIFESTO</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900">三大核心政見</h2>
-                <p class="text-stone-600 mt-3">結合過往倡議與實戰經驗，打造永續、安全、透明的台北市。</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <!-- 一、城市永續 -->
-                <div class="bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200 flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 bg-stone-900 text-stone-100 rounded-2xl flex items-center justify-center font-bold text-xl shadow-md">一</div>
-                            <h3 class="text-xl font-bold text-stone-900">城市永續<br><span class="text-xs text-stone-500 font-normal">打造宜居城市</span></h3>
-                        </div>
-                        <ul class="text-stone-600 text-sm space-y-4">
-                            <li><strong>防災籌備：</strong>落實水災、旱災、核災、戰爭的校園教育和公共環境，無恃其不來，恃吾有以待也。</li>
-                            <li><strong>韌性城市：</strong>公共空間落實城市水撲滿，拒絕水泥時尚的空間思維，推動「河道再現」，打造民生社區富民到三民的生態綠帶。</li>
-                            <li><strong>成癮門診：</strong> 延續柏勛過往政績，強化「博弈成癮防治門診」，從醫療與心理層面協助市民遠離成癮，重返社會。</li>
+                    <div class="p-6 flex flex-col gap-2">
+                        <h3 class="font-bold text-ink">經歷</h3>
+                        <ul class="text-muted space-y-1 list-disc list-inside ml-4">
+                            <li>立法院黨團法案助理</li>
+                            <li>台北市議會研究室法案主任</li>
+                            <li>行人零死亡推動聯盟 理事</li>
+                            <li>氣嘟嘟工作室 創辦人</li>
+                            <li>前娛樂記者</li>
+                            <li>鳴人堂、關鍵評論等平台 交通專欄作家</li>
                         </ul>
                     </div>
                 </div>
-
-                <!-- 二、街頭正義 -->
-                <div class="bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200 flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 bg-stone-900 text-stone-100 rounded-2xl flex items-center justify-center font-bold text-xl shadow-md">二</div>
-                            <h3 class="text-xl font-bold text-stone-900">街頭正義<br><span class="text-xs text-stone-500 font-normal">出入平安 柏勛把關</span></h3>
-                        </div>
-                        <ul class="text-stone-600 text-sm space-y-4">
-                            <li><strong>交通正義：</strong>人行、車行空間合理配置，社區老巷人行道拓寬，兒童長輩娃娃車，出入安全都升級。</li>
-                            <li><strong>自行車塔：</strong> 交通節點設自行車塔，並整合校園與公共運輸站點優先試辦，如北車、松車站體之內，實現騎乘自行車站內直接下車、無縫轉乘的綠色運輸。</li>
-                            <li><strong>公運優化：</strong>增加松山、信義南北向公車路線，提升公車服務品質，在此之前要先提升駕駛員勞動環境，不急煞、不猛開，讓市民安心搭乘。</li>
-                        </ul>
-                    </div>
-                </div>
-
-    <!-- 三、體制改革 -->
-                <div class="bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200 flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 bg-stone-900 text-stone-100 rounded-2xl flex items-center justify-center font-bold text-xl shadow-md">三</div>
-                            <h3 class="text-xl font-bold text-stone-900">體制改革<br><span class="text-xs text-stone-500 font-normal">打破權錢壟斷，落實透明政治</span></h3>
-                        </div>
-                        <ul class="text-stone-600 text-sm space-y-4">
-                           <li><a href="https://youtu.be/roYx3tpRJK0" target="_blank" class="hover:underline text-stone-900 font-bold">里政升級：</a>提升里長職能與預算參與權，成為複數選區的「區議員」。亦推動直轄市區長民選，賦予區域自主發展權。</li>
-<li><a href="https://youtu.be/8qyJxl9mKGw" target="_blank" class="hover:underline text-stone-900 font-bold">協商公開：</a>比照立法院，台北市議會政黨協商全程直播，杜絕密室黑箱，拒絕權錢交換零成本。</li>
-<li><a href="https://youtube.com/shorts/frhBPVqNo3w" target="_blank" class="hover:underline text-stone-900 font-bold">關說透明：</a>關說必須登記並留存紀錄，接受公民檢視。如因為行政原因不能公開者，亦須訂定解密年限。</li>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
-<!-- 街頭運勢轉盤遊戲專區 (左右兩側配置示意圖卡) -->
-<section id="wheel-section" style="scroll-margin-top: 110px;" class="py-6 bg-stone-100/60 border-t border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- 縮小標題下方的間距 (mb-4) -->
-            <div class="text-center max-w-3xl mx-auto mb-4">
-                <span class="text-amber-800 font-bold text-xs tracking-widest uppercase block mb-0.5">INTERACTIVE GAME</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">台北人行道今日運勢預測</h2>
-                <p class="text-stone-600 mt-0.5 text-xs sm:text-sm">點擊轉動轉盤，看看你今天在台北街頭能抽到什麼運勢！</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center justify-center max-w-5xl mx-auto">
-                <!-- 左側示意圖卡 -->
-                <div class="hidden lg:flex lg:col-span-3 justify-center">
-                    <div class="w-48 bg-white p-3 rounded-2xl border-2 border-stone-800 retro-shadow transform -rotate-3 hover:rotate-0 transition duration-300">
-                        <div class="h-28 bg-stone-100 rounded-xl border border-stone-300 overflow-hidden mb-2 flex items-center justify-center">
-                            <img src="images/fortune_card_01_da_ji.png" alt="大吉示意" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/200x140/34d399/ffffff?text=Da+Ji';" />
-                        </div>
-                        <p class="text-[11px] font-black text-center text-stone-900">✨ 大吉 - 反攻大路順到家</p>
-                    </div>
-                </div>
-
-                <!-- 中間轉盤主體 -->
-                <div class="col-span-1 lg:col-span-6 flex flex-col items-center">
-                    <div class="w-full max-w-xs flex flex-col items-center bg-white p-4 rounded-3xl border-3 border-stone-800 retro-shadow">
-                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 my-0.5 flex items-center justify-center aspect-square">
-                            <div class="absolute right-[-8px] top-1/2 -translate-y-1/2 z-30 w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[16px] border-rose-500 drop-shadow-md"></div>
-                            
-                            <div class="w-full h-full rounded-full border-4 border-stone-800 retro-shadow overflow-hidden bg-white relative aspect-square">
-                                <canvas id="wheelCanvas" class="w-full h-full block aspect-square"></canvas>
-                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <div class="w-12 h-12 bg-stone-900 rounded-full border-2 border-stone-800 shadow-inner flex items-center justify-center p-1">
-                                        <svg viewBox="0 0 100 100" class="w-full h-full fill-white" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M35 75 C30 85 28 92 28 92 C28 92 34 90 38 78 C42 85 45 92 46 92 C46 92 48 83 47 75 C55 72 65 72 70 78 C72 88 74 95 74 95 C74 95 76 88 77 72 C85 68 90 52 88 40 C86 25 78 15 78 15 C78 15 73 25 70 32 C65 22 55 18 45 22 C35 26 28 35 25 45 C22 55 25 68 35 75 Z" />
-                                            <circle cx="38" cy="48" r="4" />
-                                            <circle cx="50" cy="46" r="4" />
-                                            <polygon points="50,12 55,25 45,25" />
-                                            <circle cx="50" cy="8" r="3" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="w-full mt-3">
-                            <button id="spin-btn" class="w-full bg-amber-700 hover:bg-amber-600 active:bg-amber-800 text-white font-black py-2.5 px-4 rounded-xl border-2 border-stone-800 retro-shadow transition transform active:translate-y-1 text-sm flex items-center justify-center space-x-2 cursor-pointer">
-                                <span>開始抽運勢 🎲</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 右側示意圖卡 -->
-                <div class="hidden lg:flex lg:col-span-3 justify-center">
-                    <div class="w-48 bg-white p-3 rounded-2xl border-2 border-stone-800 retro-shadow transform rotate-3 hover:rotate-0 transition duration-300">
-                        <div class="h-28 bg-stone-100 rounded-xl border border-stone-300 overflow-hidden mb-2 flex items-center justify-center">
-                            <img src="images/fortune_card_05_da_xiong.png" alt="大凶示意" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/200x140/e11d48/ffffff?text=Da+Xiong';" />
-                        </div>
-                        <p class="text-[11px] font-black text-center text-stone-900">⚠️ 大凶 - 步步危機要小心</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- 學經歷專區 -->
-    <section id="experience" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-amber-800 font-bold text-sm tracking-widest uppercase block mb-2">BACKGROUND</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900">學歷與社會經歷</h2>
-                <p class="text-stone-600 mt-3">跨領域的專業背景、扎實學術訓練與深耕基層的行動力。</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div class="bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-3 mb-8">
-                        <div class="w-10 h-10 bg-amber-50 text-amber-800 rounded-xl flex items-center justify-center font-bold">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">完整學歷</h3>
-                    </div>
-                    
-                    <div class="space-y-6 border-l-2 border-stone-200 ml-4 pl-6 relative">
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-amber-800 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">政治大學東亞研究所 碩士</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">東吳大學政治學系 學士</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">台灣大學法律學分班</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">立德管理學院營建規劃</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">東山高中 ｜ 延平中學夜間部</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">介壽國中 ｜ 民權國小 ｜ 菁桐國小</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#fdfbf7] rounded-3xl p-8 border border-stone-200 shadow-sm">
-                    <div class="flex items-center space-x-3 mb-8">
-                        <div class="w-10 h-10 bg-amber-50 text-amber-800 rounded-xl flex items-center justify-center font-bold">
-                            <i class="fa-solid fa-briefcase"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-stone-900">社會與專業經歷</h3>
-                    </div>
-                    
-                    <div class="space-y-6 border-l-2 border-stone-200 ml-4 pl-6 relative">
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-amber-800 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">立法院黨團法案助理</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-amber-800 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">台北市議會研究室法案主任</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">行人零死亡推動聯盟 理事</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">金馬影展第四屆亞洲電影觀察團成員</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">鳴人堂、關鍵評論等平台 交通專欄作家</h4>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-stone-300 border-4 border-[#fdfbf7]"></div>
-                            <h4 class="text-base font-bold text-stone-900">想想論壇等平台 電影專欄作家</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- 影音短講專區 (三欄 YouTube Shorts) -->
-    <section id="videos" class="py-10 bg-stone-100/60 border-t border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="text-amber-800 font-bold text-sm tracking-widest uppercase block mb-1">VIDEO INSIGHTS</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">影音短講專區</h2>
-                <p class="text-stone-600 mt-1 text-sm">觀看柏勛的政策短講、街頭觀察與改革理念。</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center max-w-5xl mx-auto">
-                <div class="bg-white p-3 rounded-3xl border border-stone-200 shadow-sm flex flex-col items-center">
-                    <!-- 將 max-w-[260px] 縮小為 max-w-[220px]，或將 pt-[177.78%] 改為較矮的比例如 pt-[140%] 即可有效降低高度 -->
-                    <div class="relative w-full max-w-[220px] overflow-hidden rounded-2xl pt-[150%] shadow-md bg-stone-900">
-                        <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl" src="https://www.youtube.com/embed/ylm3hBMNlfE" title="樹根灌水泥 等於慢性毀掉半條命 如何打造城市的綠？" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <h3 class="text-xs font-bold text-stone-900 mt-2 text-center px-1">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
-                </div>
-
-                <div class="bg-white p-3 rounded-3xl border border-stone-200 shadow-sm flex flex-col items-center">
-                    <div class="relative w-full max-w-[220px] overflow-hidden rounded-2xl pt-[150%] shadow-md bg-stone-900">
-                        <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl" src="https://www.youtube.com/embed/8wgO2PesFB8" title="台灣藍鵲的家 沒有強制都更 祖厝前面狂炸" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <h3 class="text-xs font-bold text-stone-900 mt-2 text-center px-1">台灣藍鵲的家 祖厝前面狂炸</h3>
-                </div>
-
-                <div class="bg-white p-3 rounded-3xl border border-stone-200 shadow-sm flex flex-col items-center">
-                    <div class="relative w-full max-w-[220px] overflow-hidden rounded-2xl pt-[150%] shadow-md bg-stone-900">
-                        <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl" src="https://www.youtube.com/embed/UKZ9Z1Apit8" title="松山區赤蛙生態被都更" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <h3 class="text-xs font-bold text-stone-900 mt-2 text-center px-1">松山區赤蛙生態被都更</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 專欄文章精選 -->
-    <section id="articles" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
-                <div>
-                    <span class="text-amber-800 font-bold text-sm tracking-widest uppercase block mb-1">COLUMN & INSIGHTS</span>
-                    <h2 class="text-2xl font-extrabold text-stone-900">專欄文章精選</h2>
-                </div>
-                <div class="mt-2 md:mt-0">
-                    <a href="https://www.thenewslens.com/author/teddy1115" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 text-amber-800 font-bold hover:text-amber-950 transition-colors text-sm">
-                        <span>更多文章與動態</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <article class="bg-[#fdfbf7] p-6 rounded-2xl border border-stone-200 hover:shadow-sm transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs text-stone-500 font-medium block mb-1">風傳媒 ｜ 筆名：素樸勛</span>
-                        <h3 class="text-sm font-bold text-stone-900 hover:text-amber-800 transition-colors mb-2 leading-snug">少年開明牌生猛又殘酷的城市童話《人性爆走課》</h3>
-                    </div>
-                    <a href="https://www.storm.mg/article/3329922" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-bold text-xs hover:underline inline-flex items-center space-x-1 mt-3">
-                        <span>閱讀文章</span>
-                        <i class="fa-solid fa-angle-right text-[10px]"></i>
-                    </a>
-                </article>
-
-                <article class="bg-[#fdfbf7] p-6 rounded-2xl border border-stone-200 hover:shadow-sm transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs text-stone-500 font-medium block mb-1">關鍵評論網 ｜ 林柏勛</span>
-                        <h3 class="text-sm font-bold text-stone-900 hover:text-amber-800 transition-colors mb-2 leading-snug">公車為什麼還不來（下）：台北市60億補助，是貴族與王室的共犯結構</h3>
-                    </div>
-                    <a href="https://www.thenewslens.com/article/201822" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-bold text-xs hover:underline inline-flex items-center space-x-1 mt-3">
-                        <span>閱讀文章</span>
-                        <i class="fa-solid fa-angle-right text-[10px]"></i>
-                    </a>
-                </article>
-
-                <article class="bg-[#fdfbf7] p-6 rounded-2xl border border-stone-200 hover:shadow-sm transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs text-stone-500 font-medium block mb-1">聯合報鳴人堂 ｜ 林柏勛</span>
-                        <h3 class="text-sm font-bold text-stone-900 hover:text-amber-800 transition-colors mb-2 leading-snug">踢爆七條之一修法漏洞：教科書等級議事技巧，交通部騙過整個立法院？</h3>
-                    </div>
-                    <a href="https://opinion.udn.com/opinion/story/122577/6150880" target="_blank" rel="noopener noreferrer" class="text-amber-800 font-bold text-xs hover:underline inline-flex items-center space-x-1 mt-3">
-                        <span>閱讀文章</span>
-                        <i class="fa-solid fa-angle-right text-[10px]"></i>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 電子報訂閱專區 (已完整修復排版與區塊顯示) -->
-    <section id="newsletter" class="py-16 bg-gradient-to-br from-stone-950 to-amber-950 text-stone-100 relative overflow-hidden border-t border-stone-800">
-        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
-            <div class="text-center mb-8">
-                <span class="text-amber-300 font-bold text-xs tracking-widest uppercase block mb-1">NEWSLETTER</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">免費訂閱柏勛政策評論</h2>
-                <p class="text-stone-300 max-w-md mx-auto font-light text-xs sm:text-sm">
-                    每月定期發送政策重點摘要與在地資訊，政策控的心頭好。
-                </p>
-            </div>
+    <!-- 電子報 (Newsletter) -->
+    <section id="newsletter" class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="font-display text-4xl md:text-5xl mb-6">訂閱電子報</h2>
+            <p class="text-muted text-lg mb-10">每月定期發送政策重點摘要與在地資訊，政策控的心頭好。</p>
             
-            <div class="w-full flex justify-center">
-                <div class="w-full max-w-md bg-white text-stone-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-stone-800">
-                    
-                    <!-- 訂閱主表單 -->
-                    <form
-                        action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify"
-                        method="POST"
-                        target="popupwindow"
-                        onsubmit="return newsletterApp.subscribe()"
-                        id="sub-form"
-                        class="form-panel active space-y-4"
-                    >
-                        <div>
-                            <label class="block text-xs font-bold text-stone-700 mb-1">您的姓名</label>
-                            <input
-                                id="sub-name"
-                                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-700 focus:outline-none text-sm bg-stone-50"
-                                name="name"
-                                placeholder="請輸入姓名"
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-700 mb-1">電子信箱 (Email)</label>
-                            <input
-                                type="email"
-                                id="sub-mail"
-                                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-700 focus:outline-none text-sm bg-stone-50"
-                                name="email"
-                                placeholder="請輸入 Email"
-                                required
-                            />
-                        </div>
-                        <button id="sub-submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all text-sm cursor-pointer mt-2" type="submit">
-                            立即訂閱政策評論
-                        </button>
-                    </form>
-
-                    <!-- 訂閱成功確認畫面 -->
-                    <div id="panel-confirm" class="form-panel text-center py-6 space-y-4">
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-xl">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-stone-900">訂閱服務確認</h3>
-                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                            已發送驗證信至您的信箱，請至信箱點擊驗證連結以完成訂閱程序！
-                        </p>
-                    </div>
-
-                    <!-- 訂閱失敗重試畫面 -->
-                    <div id="panel-error" class="form-panel text-center py-6 space-y-4">
-                        <div class="w-12 h-12 bg-rose-100 text-rose-700 rounded-full flex items-center justify-center mx-auto text-xl">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-stone-900">訂閱發生錯誤</h3>
-                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">暫時無法接受訂閱，請稍候重新嘗試。</p>
-                        <button class="bg-stone-900 text-white px-6 py-2 rounded-xl text-xs font-bold hover:bg-stone-800 transition" onclick="newsletterApp.retry()">
-                            重新嘗試
-                        </button>
-                    </div>
-
-                </div>
-            </div>
+            <form action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify" method="POST" target="popupwindow" onsubmit="window.open('','popupwindow','scrollbars=yes,width=800,height=600'); return true;" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="text" name="name" placeholder="您的姓名" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
+                <input type="email" name="email" placeholder="電子信箱" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
+                <button type="submit" class="btn btn--primary py-3 px-8">訂閱</button>
+            </form>
         </div>
     </section>
-
-    <!-- 頁尾 -->
-    <footer class="bg-stone-950 text-stone-400 py-6 border-t border-stone-800 text-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1">
-            <div class="flex items-center justify-center space-x-2 text-stone-100 font-bold text-sm">
-                <span>林柏勛 Teddy Lin</span>
-            </div>
-            <p class="text-[11px] text-stone-500">
-                &copy; 2026 林柏勛. All rights reserved.
-            </p>
-        </div>
-    </footer>
-
-    <!-- 輪盤與訂閱互動 JavaScript -->
-    <script>
-        const canvas = document.getElementById('wheelCanvas');
-        const ctx = canvas.getContext('2d');
-        const spinBtn = document.getElementById('spin-btn');
-        const resultCard = document.createElement('div');
-        
-        // 建立結果彈窗
-        resultCard.id = 'result-card';
-        resultCard.className = 'fixed inset-0 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden';
-        resultCard.innerHTML = `
-            <div class="bg-white p-6 rounded-3xl border-4 border-stone-800 retro-shadow max-w-[340px] w-full flex flex-col items-center text-center animate-pop relative">
-                <div class="text-[11px] font-bold text-stone-400 uppercase mb-1">🎯 柏勛來了 行人運勢解析：</div>
-                <div id="result-title" class="text-base font-black text-rose-600 mb-2">大吉 - 反攻大路順到家</div>
-                <p id="result-desc" class="text-xs font-medium text-stone-700 leading-relaxed bg-[#fdfbf7] p-3 rounded-2xl border-2 border-stone-300 mb-3 w-full">
-                    今天難得一路順暢！
-                </p>
-                <div class="w-[280px] h-[200px] bg-stone-100 border-2 border-stone-300 rounded-xl overflow-hidden mb-4 shadow-inner mx-auto flex items-center justify-center">
-                    <img id="result-img" src="" alt="運勢圖卡" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/280x200/292524/fdfbf7?text=Fortune+Card';" />
-                </div>
-                <button id="close-card-btn" class="w-auto mx-auto bg-stone-900 hover:bg-stone-800 text-white font-black py-2 px-6 rounded-xl border-2 border-stone-800 text-xs cursor-pointer">
-                    我知道了👍
-                </button>
-            </div>
-        `;
-        document.body.appendChild(resultCard);
-
-        const resultTitle = document.getElementById('result-title');
-        const resultDesc = document.getElementById('result-desc');
-        const resultImg = document.getElementById('result-img');
-        const closeCardBtn = resultCard.querySelector('#close-card-btn');
-
-        const options = [
-            { name: "大吉", subtitle: "反攻大路順到家", desc: "今天難得一路順暢，但過斑馬線還是要眼觀四面、耳聽八方！", color: "#34d399", weight: 6, filename: "fortune_card_01_da_ji.png" },
-            { name: "兇", subtitle: "走路要看路 遇車退三步", desc: "出門極易踩到人行道破洞或撞上巨大變電箱，請把靈魂找回來。", color: "#f87171", weight: 8, filename: "fortune_card_02_xiong.png" },
-            { name: "小吉", subtitle: "全部給我跑起來", desc: "人行道被機車和攤販塞滿了，今天只能靠閃躲技能一路小跑步通關。", color: "#fbbf24", weight: 8, filename: "fortune_card_03_xiao_ji.png" },
-            { name: "中吉", subtitle: "希望有人行道可以走", desc: "走著走著人行道突然消失要被迫走進車道，祈禱行人路權快來到。", color: "#60a5fa", weight: 8, filename: "fortune_card_04_zhong_ji.png" },
-            { name: "大凶", subtitle: "步步危機 要小心", desc: "出門必踢到路霸盆栽，走路請務必攜帶雷達探測器！", color: "#e11d48", weight: 5, filename: "fortune_card_05_da_xiong.png" },
-            { name: "劫運", subtitle: "錢包與路權的雙重劫難", desc: "走在人行道突然被違規汽車驚嚇，失膽又驚心。", color: "#c084fc", weight: 5, filename: "fortune_card_06_jie_yun.png" },
-            { name: "食運", subtitle: "一路吃美食與閃避", desc: "雖然人行道被小吃攤佔滿寸步難行，但也一路聞到碳烤雞排香氣。", color: "#fb923c", weight: 6, filename: "fortune_card_07_shi_shang.png" },
-            { name: "財運", subtitle: "地上撿到發票", desc: "今天財運奇佳，成功閃過違規停車陷阱，還在騎樓角落順利通行！", color: "#facc15", weight: 5, filename: "fortune_card_08_cai_yun.png" },
-            { name: "官運", subtitle: "遇到警察伯伯指揮", desc: "人行道違規停車全被開單！行人路權大獲全勝，走路威風凜凜。", color: "#38bdf8", weight: 4, filename: "fortune_card_09_guan_yun.png" },
-            { name: "印運", subtitle: "長輩庇佑與提醒", desc: "路邊阿嬤看你走得辛苦，好心提醒前面有坑洞，獲得滿滿溫暖。", color: "#f472b6", weight: 6, filename: "fortune_card_10_yin_yun.png" },
-            { name: "臭肚臍", subtitle: "莫名其妙被念", desc: "走在路上莫名其妙被路人行注目禮，今天運氣有點臭，有點荒謬。", color: "#a78bfa", weight: 6, filename: "fortune_card_11_chou_du_qi.png" },
-            { name: "倒楣鬼", subtitle: "水逆大發作", desc: "連踩兩個水漥，鞋子全濕，今天諸事不順請早點回家摸渺渺。", color: "#64748b", weight: 6, filename: "fortune_card_12_dao_mei.png" },
-            { name: "加班", subtitle: "逃不掉的命運", desc: "本想準時下班，人行道卻塞車塞到天荒地老，直接加班到深夜。", color: "#f97316", weight: 7, filename: "fortune_card_13_jia_ban.png" },
-            { name: "掃把星", subtitle: "路障磁鐵", desc: "所有路邊違規招牌和障礙物今天好像都在對你招手。", color: "#ef4444", weight: 5, filename: "fortune_card_14_sao_ba.png" },
-            { name: "邱比特", subtitle: "街角浪漫相遇", desc: "在閃避機車的狼狽瞬間，竟然遇見了同樣在閃避的命運之人？", color: "#fb7185", weight: 4, filename: "fortune_card_15_qiu_bi_te.png" },
-            { name: "烏鴉嘴", subtitle: "說什麼中什麼", desc: "才剛說「今天應該不會下雨」，天空馬上就雷雨交加。", color: "#94a3b8", weight: 6, filename: "fortune_card_16_wu_ya.png" },
-            { name: "小福氣", subtitle: "順利買到最後一份", desc: "雖然人行道難走，但轉角小攤販剛好剩最後一份炸雞腿！", color: "#34d399", weight: 6, filename: "fortune_card_17_xiao_fu.png" },
-            { name: "大幸運", subtitle: "一路綠燈暢行無阻", desc: "行人地獄今天關閉！所有紅綠燈完美配合，一路暢行無阻！", color: "#22c55e", weight: 4, filename: "fortune_card_18_da_xing_yun.png" },
-            { name: "撿到貓", subtitle: "吸貓治癒一切", desc: "在人行道角落意外吸到一隻賓士浪貓，瞬間心情大好！", color: "#f43f5e", weight: 5, filename: "fortune_card_19_jian_dao_mao.png" },
-            { name: "馬英九", subtitle: "還路於民還我牛", desc: "走在路上突然想起怪怪的，感覺馬路好像在跟你握手。", color: "#3b82f6", weight: 4, filename: "fortune_card_20_ma_ying_jiu.png" },
-            { name: "陳水扁", subtitle: "勇往直前迪迪龍", desc: "阿扁臭了嗎，不管前方多少違停阻擋，都要精神抖手。", color: "#10b981", weight: 4, filename: "fortune_card_21_chen_shui_bian.png" }
-        ];
-
-        // 圖片預載入機制
-        function preloadImages() {
-            options.forEach(opt => {
-                const img = new Image();
-                img.src = `images/${opt.filename}`;
-            });
-        }
-        window.addEventListener('load', preloadImages);
-
-        let currentAngle = 0;
-        let isSpinning = false;
-
-        function resizeCanvas() {
-            if (!canvas) return;
-            const container = canvas.parentElement;
-            const size = container.clientWidth;
-            if (!size || size <= 0) return;
-            canvas.width = size * window.devicePixelRatio;
-            canvas.height = size * window.devicePixelRatio;
-            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-            drawWheel(currentAngle);
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-
-        function drawWheel(angle) {
-            if (!canvas) return;
-            const width = canvas.parentElement.clientWidth;
-            const radius = width / 2;
-            if (radius <= 0) return;
-
-            ctx.clearRect(0, 0, width, width);
-            ctx.save();
-            ctx.translate(radius, radius);
-            ctx.rotate(angle);
-
-            const arc = (Math.PI * 2) / options.length;
-
-            options.forEach((opt, i) => {
-                const startAngle = i * arc;
-                const endAngle = (i + 1) * arc;
-
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.arc(0, 0, Math.max(0, radius - 2), startAngle, endAngle);
-                ctx.closePath();
-                ctx.fillStyle = opt.color;
-                ctx.fill();
-                ctx.strokeStyle = '#451a03';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                ctx.save();
-                ctx.rotate(startAngle + arc / 2);
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = '#451a03';
-                ctx.font = 'bold 11px sans-serif';
-                ctx.fillText(opt.name, radius - 16, 0);
-                ctx.restore();
-            });
-
-            ctx.restore();
-        }
-
-        let audioCtx = null;
-        function playTickSound() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            try {
-                let osc = audioCtx.createOscillator();
-                let gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                let now = audioCtx.currentTime;
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(600, now);
-                gain.gain.setValueAtTime(0.04, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                osc.start(now);
-                osc.stop(now + 0.05);
-            } catch(e) {}
-        }
-
-        function spinWheel() {
-            if (isSpinning) return;
-            isSpinning = true;
-            spinBtn.disabled = true;
-            spinBtn.classList.add('opacity-50', 'cursor-not-allowed');
-
-            const totalWeight = options.reduce((sum, opt) => sum + opt.weight, 0);
-            let randomWeight = Math.random() * totalWeight;
-            let winningSector = 0;
-            for (let i = 0; i < options.length; i++) {
-                if (randomWeight < options[i].weight) {
-                    winningSector = i;
-                    break;
-                }
-                randomWeight -= options[i].weight;
-            }
-
-            const extraRotations = 6 * Math.PI * 2;
-            const arc = (Math.PI * 2) / options.length;
-            const sectorCenterAngle = winningSector * arc + arc / 2;
-            const targetAngle = currentAngle + extraRotations + ((0 - sectorCenterAngle - currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2;
-
-            const duration = 6500;
-            const startTime = performance.now();
-            const startAngle = currentAngle;
-            let lastTickSector = -1;
-
-            function animateSpin(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const easeOut = 1 - Math.pow(1 - progress, 3);
-
-                currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
-                drawWheel(currentAngle);
-
-                const pointerAngle = (0 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-                const currentSector = Math.floor(pointerAngle / arc) % options.length;
-                if (currentSector !== lastTickSector) {
-                    playTickSound();
-                    lastTickSector = currentSector;
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(animateSpin);
-                } else {
-                    currentAngle = targetAngle;
-                    drawWheel(currentAngle);
-
-                    isSpinning = false;
-                    spinBtn.disabled = false;
-                    spinBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-
-                    const winningOption = options[winningSector];
-
-                    resultTitle.innerText = `${winningOption.name} - ${winningOption.subtitle}`;
-                    resultDesc.innerText = winningOption.desc;
-                    resultImg.src = `images/${winningOption.filename}`;
-                    resultCard.classList.remove('hidden');
-
-                    confetti({
-                        particleCount: 80,
-                        spread: 70,
-                        origin: { y: 0.6 }
-                    });
-                }
-            }
-
-            requestAnimationFrame(animateSpin);
-        }
-
-        if (spinBtn) spinBtn.addEventListener('click', spinWheel);
-        if (closeCardBtn) closeCardBtn.addEventListener('click', () => { resultCard.classList.add('hidden'); });
-
-        setTimeout(resizeCanvas, 50);
-
-        // 訂閱表單互動處理
-        var newsletterApp = (function() {
-            function switchPanel(panelId) {
-                document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
-                const target = document.getElementById(panelId);
-                if (target) target.classList.add('active');
-            }
-
-            return {
-                subscribe: function() {
-                    var nameInput = document.getElementById('sub-name').value;
-                    var emailInput = document.getElementById('sub-mail').value;
-                    if(!nameInput || !emailInput) return false;
-                    
-                    var xhr = new XMLHttpRequest();
-                    xhr.open('POST', 'https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify', true);
-                    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-                    xhr.onload = function() { switchPanel('panel-confirm'); };
-                    xhr.onerror = function() { switchPanel('panel-confirm'); };
-                    xhr.send('name=' + encodeURIComponent(nameInput) + '&email=' + encodeURIComponent(emailInput));
-                    return false;
-                },
-                retry: function() {
-                    switchPanel('sub-form');
-                }
-            };
-        })();
-    </script>
-</body>
-</html>
+</main>

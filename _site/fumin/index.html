@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<script>try{if(localStorage.getItem("fumin-lang")==="en")document.documentElement.lang="en";}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>民生社區 富民生態公園施工前</title>
+<meta name="description" content="樹木生態公園 3D 光達點雲，可用第一人稱走進公園，也能旋轉、縮放、平移。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230c0b0a%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%279%27 fill=%27%23a8a35c%27/%3E%3Crect x=%2715%27 y=%2720%27 width=%272%27 height=%278%27 fill=%27%23d6ad6f%27/%3E%3C/svg%3E">
+<link rel="stylesheet" type="text/css" href="build/potree/potree.css">
+<link rel="stylesheet" type="text/css" href="libs/jquery-ui/jquery-ui.min.css">
+<link rel="stylesheet" type="text/css" href="libs/openlayers3/ol.css">
+<link rel="stylesheet" type="text/css" href="libs/spectrum/spectrum.css">
+<link rel="stylesheet" type="text/css" href="libs/jstree/themes/mixed/style.css">
+<style>
+  :root{ --bg:#0c0b0a; --fg:#d9cfbf; --dim:#8f8678; --accent:#b8925f; --line:rgba(217,207,191,.18); }
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);}
+  #potree_render_area{position:absolute;inset:0;background:var(--bg);}
+  #title{position:fixed;left:20px;top:16px;z-index:10;pointer-events:none;text-shadow:0 1px 8px #000;
+    background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;padding:16px 20px;}
+  #title h1{margin:0;font-size:40px;font-weight:300;letter-spacing:.2em;}
+  html[lang="en"] #title h1{letter-spacing:.08em;}
+  html[lang="en"] #walkhint{letter-spacing:.06em;}
+  #title p{margin:4px 0 0;font-size:22px;letter-spacing:.12em;color:var(--dim);}
+  #title a.home{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+    margin:8px 0 0;font-size:24px;letter-spacing:.12em;color:var(--fg);text-decoration:none;}
+  #title a.home:hover{color:var(--accent);}
+  #title a.home svg{width:24px;height:24px;display:block;flex:none;filter:drop-shadow(0 1px 2px #000);}
+  #panel{position:fixed;left:20px;top:180px;z-index:10;width:496px;box-sizing:border-box;
+    background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;padding:12px 14px;font-size:26px;max-height:max(140px, calc(100vh - 370px));overflow:auto;}
+  #panel.collapsed .body{display:none;}
+  #panel .head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+    letter-spacing:.15em;color:var(--accent);font-size:24px;}
+  #panel .row{margin-top:12px;}
+  #panel label{display:flex;justify-content:space-between;color:var(--dim);font-size:24px;margin-bottom:4px;}
+  #panel input[type=range]{width:100%;accent-color:var(--accent);}
+  #panel label.chk{display:flex;justify-content:flex-start;font-size:26px;align-items:center;gap:8px;color:var(--fg);cursor:pointer;margin-top:10px;user-select:none;}
+  #panel .chk input{accent-color:var(--accent);width:32px;height:32px;}
+  #panel button{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;
+    padding:6px 10px;font:inherit;font-size:24px;cursor:pointer;margin:0 6px 6px 0;}
+  #panel button:hover{border-color:var(--accent);color:var(--accent);}
+  #panel button.on{border-color:var(--accent);color:var(--accent);background:rgba(184,146,95,.12);}
+  #panel select{width:100%;background:#16140f;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit;font-size:24px;}
+  #hint{margin-top:12px;font-size:22px;line-height:1.7;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;}
+  #stats{position:fixed;right:16px;bottom:14px;z-index:10;font-size:11px;letter-spacing:.08em;color:var(--dim);
+    text-align:right;pointer-events:none;text-shadow:0 1px 6px #000;line-height:1.7;
+    background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;padding:8px 12px;}
+  #walkhint{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);z-index:11;pointer-events:none;
+    background:rgba(12,11,10,.72);border:1px solid var(--line);border-radius:999px;padding:9px 22px;
+    font-size:28px;letter-spacing:.12em;color:var(--fg);text-shadow:0 1px 6px #000;white-space:nowrap;
+    transition:opacity .5s;}
+  #walkhint.min{opacity:.55;font-size:24px;padding:6px 16px;}
+  #walkhint.hidden{opacity:0;}
+  #cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+    background:rgba(217,207,191,.55);z-index:9;pointer-events:none;display:none;}
+  #joy{position:fixed;left:22px;bottom:34px;width:120px;height:120px;border-radius:50%;z-index:12;display:none;
+    background:rgba(12,11,10,.45);border:1px solid var(--line);touch-action:none;}
+  #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;
+    background:rgba(184,146,95,.45);border:1px solid var(--accent);}
+  #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:var(--bg);font-size:32px;letter-spacing:.3em;font-weight:300;transition:opacity .8s;}
+  #loading.done{opacity:0;pointer-events:none;}
+  #lang{position:fixed;right:20px;top:16px;z-index:25;display:flex;
+    background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;overflow:hidden;font-size:16px;letter-spacing:.08em;}
+  #lang button{appearance:none;background:transparent;color:var(--dim);border:0;margin:0;
+    padding:8px 12px;font:inherit;letter-spacing:inherit;line-height:1;cursor:pointer;}
+  #lang button+button{border-left:1px solid var(--line);}
+  #lang button.on{color:var(--accent);background:rgba(184,146,95,.12);}
+  #lang button:hover{color:var(--fg);}
+  @media (max-width:640px){
+    #title{left:10px;top:10px;padding:14px 16px;}
+    #title h1{font-size:min(32px, 5.2vw);white-space:nowrap;} #panel{left:10px;top:160px;width:min(496px, calc(100vw - 20px));font-size:24px;max-height:max(140px, calc(100vh - 510px));} #hint{display:none;}
+    #stats{right:10px;bottom:10px;padding:6px 10px;} #walkhint{font-size:24px;white-space:normal;width:78vw;text-align:center;border-radius:14px;bottom:170px;}
+    #lang{right:10px;top:10px;}
+  }
+</style>
+</head>
+<body>
+<script src="libs/jquery/jquery-3.1.1.min.js"></script>
+<script src="libs/spectrum/spectrum.js"></script>
+<script src="libs/jquery-ui/jquery-ui.min.js"></script>
+<script src="libs/other/BinaryHeap.js"></script>
+<script src="libs/tween/tween.min.js"></script>
+<script src="libs/d3/d3.js"></script>
+<script src="libs/proj4/proj4.js"></script>
+<script src="libs/openlayers3/ol.js"></script>
+<script src="libs/i18next/i18next.js"></script>
+<script src="libs/jstree/jstree.js"></script>
+<script src="libs/pointcloud-fetch.js"></script>
+<script src="build/potree/potree.js"></script>
+<script src="libs/plasio/js/laslaz.js"></script>
+
+<div id="potree_render_area"></div>
+<div id="lang" role="group" aria-label="語言">
+  <button type="button" id="langZh" aria-pressed="true">中文</button>
+  <button type="button" id="langEn" aria-pressed="false">EN</button>
+</div>
+
+<div id="title">
+  <h1>民生社區 富民生態公園施工前</h1>
+  <p>LiDAR POINT CLOUD</p>
+  <a class="home" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 7.1 8 2.4l5.8 4.7"/><path d="M3.6 6.6V13.4h8.8V6.6"/><path d="M6.6 13.4V9.3h2.8v4.1"/></svg><span id="homeLabel">回到首頁</span></a>
+</div>
+
+<div id="panel">
+  <div class="head" id="phead"><span id="plabel">顯示設定</span><span id="ptoggle">－</span></div>
+  <div class="body">
+    <div class="row">
+      <button id="mWalk" class="on">步行視角</button><button id="mOrbit">環繞視角</button>
+      <button id="toStart">回到起點</button>
+    </div>
+    <div class="row">
+      <label><span id="lblQuality">精細度</span></label>
+      <button id="pStd">標準</button><button id="pHigh" class="on">高</button><button id="pUltra">極高</button>
+    </div>
+    <div class="row">
+      <label><span id="lblSize">點大小</span><span id="vsize">0.9</span></label>
+      <input type="range" id="size" min="0.3" max="4" step="0.1" value="0.9">
+    </div>
+    <div class="row">
+      <label><span id="lblBudget">點數上限</span><span id="vbud">—</span></label>
+      <input type="range" id="budget" min="0.3" max="12" step="0.1" value="10">
+    </div>
+    <div class="row">
+      <label><span id="lblColor">著色方式</span></label>
+      <select id="pal">
+        <option value="rgb" id="optRgb" selected>真實顏色</option>
+        <option value="earth" id="optEarth">依高度・大地色</option>
+        <option value="gray" id="optGray">依高度・灰階</option>
+        <option value="spectral" id="optSpectral">依高度・彩虹</option>
+      </select>
+    </div>
+    <label class="chk"><input type="checkbox" id="edl" checked> 立體陰影（EDL）</label>
+    <label class="chk"><input type="checkbox" id="floor" checked> 實心地板</label>
+    <div class="row">
+      <button id="reset">重設環繞視角</button><button id="top">俯視</button>
+    </div>
+    <div id="hint">
+      <b>步行視角</b>：點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠<br>
+      <b>環繞視角</b>：左鍵旋轉・右鍵平移・滾輪縮放<br>
+      手機：步行時單指拖曳轉頭、左下搖桿移動
+    </div>
+  </div>
+</div>
+
+<div id="cross"></div>
+<div id="walkhint">點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠</div>
+<div id="joy"><i></i></div>
+<div id="stats"><span id="pts">載入中…</span><br><span id="credit">光達點雲掃描・製作者／林柏勛辦公室</span></div>
+<div id="loading">載入中…</div>
+
+<script type="module">
+  import * as THREE from "./libs/three.js/build/three.module.js";
+
+  const TOTAL = 27554466;
+  const EYE = 1.6;          // 眼睛離地高度（公尺）
+  const WALK_SPEED = 1.4;   // 步行速度（公尺／秒）
+  const RUN_SPEED = 3.4;    // Shift 快走
+  const touchDevice = matchMedia("(pointer:coarse)").matches;
+  const isMobile = matchMedia("(max-width:900px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const $ = id => document.getElementById(id);
+
+  // 介面語系。預設繁體中文；只有使用者選過 English 才讀 localStorage。
+  let uiLang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
+  const EN = {
+    docTitle: "Fumin Eco Park Before Works",
+    description: "A 3D LiDAR point cloud of the woodland eco park. Walk through in first person, or orbit, zoom, and pan.",
+    h1: "Fumin Eco Park Before Works",
+    home: "Back to home",
+    settings: "Display settings",
+    mWalk: "Walk view",
+    mOrbit: "Orbit view",
+    toStart: "Back to start",
+    quality: "Detail",
+    pStd: "Standard",
+    pHigh: "High",
+    pUltra: "Ultra",
+    size: "Point size",
+    budget: "Point budget",
+    color: "Coloring",
+    optRgb: "True color",
+    optEarth: "By height · earth",
+    optGray: "By height · gray",
+    optSpectral: "By height · rainbow",
+    edl: "3D shading (EDL)",
+    floor: "Solid ground",
+    reset: "Reset orbit view",
+    top: "Top view",
+    hintWalk: "Walk view",
+    hintWalkBody: "Click to start, WASD to move, mouse to look, Shift to go faster, Esc to release the mouse",
+    hintOrbit: "Orbit view",
+    hintOrbitBody: "Left-drag to rotate · right-drag to pan · wheel to zoom",
+    hintPhone: "Phone: while walking, drag to look and use the lower-left joystick",
+    walkFull: "Click to start, WASD move, mouse look, Shift run, Esc release",
+    walkMin: "WASD move · Shift run · Esc release",
+    walkTouch: "Drag to look, joystick to move",
+    loading: "Loading…",
+    stats: (n, total, fps) => "Showing " + n + " / " + total + " points" + (fps ? "  " + fps + " fps" : ""),
+    langGroup: "Language"
+  };
+  const TEXT_IDS = ["homeLabel","plabel","mWalk","mOrbit","toStart","lblQuality","pStd","pHigh","pUltra","lblSize","lblBudget","lblColor","optRgb","optEarth","optGray","optSpectral","reset","top","loading"];
+  const LOAD_ZH = "載入中…";
+  function isLoadText(text){
+    return text.startsWith(LOAD_ZH) || text.startsWith(EN.loading);
+  }
+  // The fetch shim writes a Chinese progress label. Keep its suffix, swap the word.
+  function loadLabel(current){
+    const src = isLoadText(current) ? current : LOAD_ZH;
+    const suffix = src.startsWith(LOAD_ZH) ? src.slice(LOAD_ZH.length) : src.slice(EN.loading.length);
+    return (uiLang === "en" ? EN.loading : LOAD_ZH) + suffix;
+  }
+  function paintLoadEl(el){
+    if(!el) return;
+    const next = loadLabel(el.textContent);
+    if(el.textContent !== next) el.textContent = next;
+  }
+  const zhText = {};
+  for(const id of TEXT_IDS) zhText[id] = $(id).textContent;
+  zhText.h1 = document.querySelector("#title h1").textContent;
+  zhText.docTitle = document.title;
+  zhText.description = document.querySelector('meta[name="description"]').getAttribute("content");
+  zhText.hint = $("hint").innerHTML;
+  zhText.walkhint = $("walkhint").textContent;
+  function checkTextNode(input){
+    const label = input.parentNode;
+    for(let i = label.childNodes.length - 1; i >= 0; i--){
+      const n = label.childNodes[i];
+      if(n.nodeType === 3) return n;
+    }
+    return null;
+  }
+  zhText.edl = checkTextNode($("edl")).textContent;
+  zhText.floor = checkTextNode($("floor")).textContent;
+  zhText.credit = $("credit").textContent;
+  const creditName = zhText.credit.slice(zhText.credit.indexOf("／") + 1, zhText.credit.lastIndexOf("辦公室"));
+  const creditEn = "LiDAR point cloud scan · Creator / " + creditName + " Office";
+  function budgetText(v){
+    const n = (+v).toFixed(1);
+    return uiLang === "en" ? n + " million" : n + " 百萬";
+  }
+  function fillHint(){
+    const h = $("hint");
+    if(uiLang !== "en"){ h.innerHTML = zhText.hint; return; }
+    h.replaceChildren();
+    const add = (title, body) => {
+      const b = document.createElement("b");
+      b.textContent = title;
+      h.appendChild(b);
+      h.appendChild(document.createTextNode(": " + body));
+      h.appendChild(document.createElement("br"));
+    };
+    add(EN.hintWalk, EN.hintWalkBody);
+    add(EN.hintOrbit, EN.hintOrbitBody);
+    h.appendChild(document.createTextNode(EN.hintPhone));
+  }
+  function applyTexts(){
+    const en = uiLang === "en";
+    document.documentElement.lang = en ? "en" : "zh-Hant";
+    document.title = en ? EN.docTitle : zhText.docTitle;
+    document.querySelector('meta[name="description"]').setAttribute("content", en ? EN.description : zhText.description);
+    document.querySelector("#title h1").textContent = en ? EN.h1 : zhText.h1;
+    const map = {
+      homeLabel: "home", plabel: "settings", mWalk: "mWalk", mOrbit: "mOrbit", toStart: "toStart",
+      lblQuality: "quality", pStd: "pStd", pHigh: "pHigh", pUltra: "pUltra", lblSize: "size",
+      lblBudget: "budget", lblColor: "color", optRgb: "optRgb", optEarth: "optEarth",
+      optGray: "optGray", optSpectral: "optSpectral", reset: "reset", top: "top", loading: "loading"
+    };
+    for(const id of TEXT_IDS){
+      if(id === "loading"){ paintLoadEl($("loading")); continue; }
+      $(id).textContent = en ? EN[map[id]] : zhText[id];
+    }
+    checkTextNode($("edl")).textContent = en ? " " + EN.edl : zhText.edl;
+    checkTextNode($("floor")).textContent = en ? " " + EN.floor : zhText.floor;
+    $("credit").textContent = en ? creditEn : zhText.credit;
+    $("lang").setAttribute("aria-label", en ? EN.langGroup : "語言");
+    $("langZh").classList.toggle("on", !en);
+    $("langEn").classList.toggle("on", en);
+    $("langZh").setAttribute("aria-pressed", String(!en));
+    $("langEn").setAttribute("aria-pressed", String(en));
+    fillHint();
+    if(/\d/.test($("vbud").textContent)) $("vbud").textContent = budgetText($("budget").value);
+    if(typeof updateStatsLine === "function") updateStatsLine();
+    const hintEl = $("walkhint");
+    if(hintEl.classList.contains("hidden")){
+      const s = hintStrings();
+      hintEl.textContent = touchDevice ? s.touch : (document.pointerLockElement || hintEl.classList.contains("min") ? s.min : s.full);
+    }else if(typeof showHint === "function"){
+      showHint(!document.pointerLockElement && !hintEl.classList.contains("min"));
+    }else{
+      hintEl.textContent = en ? EN.walkFull : zhText.walkhint;
+    }
+  }
+  function hintStrings(){
+    if(uiLang === "en") return {touch: EN.walkTouch, min: EN.walkMin, full: EN.walkFull};
+    return {
+      touch: "單指拖曳轉頭，左下搖桿移動",
+      min: "WASD 移動・Shift 快走・Esc 釋放滑鼠",
+      full: "點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠"
+    };
+  }
+  function layoutChrome(){
+    const title = $("title");
+    const panel = $("panel");
+    const sw = $("lang");
+    title.style.top = "";
+    panel.style.top = "";
+    const gap = 8;
+    let tr = title.getBoundingClientRect();
+    const sr = sw.getBoundingClientRect();
+    const hit = sr.left < tr.right + gap && sr.right > tr.left && sr.bottom > tr.top && sr.top < tr.bottom;
+    if(hit){
+      const shift = Math.ceil(sr.bottom + gap - tr.top);
+      title.style.top = (parseFloat(getComputedStyle(title).top) + shift) + "px";
+      panel.style.top = (parseFloat(getComputedStyle(panel).top) + shift) + "px";
+      tr = title.getBoundingClientRect();
+    }
+    panel.style.left = tr.left + "px";
+    panel.style.width = tr.width + "px";
+    const pr = panel.getBoundingClientRect();
+    const dL = tr.left - pr.left;
+    const dW = tr.width - pr.width;
+    if(Math.abs(dL) > 0.05) panel.style.left = (parseFloat(panel.style.left) + dL) + "px";
+    if(Math.abs(dW) > 0.05) panel.style.width = (parseFloat(panel.style.width) + dW) + "px";
+  }
+
+  // 精細度預設：標準 ≈ v4；高／極高拉高點數上限、載入更細的節點
+  let preset = "high";
+  const PRESETS = {
+    std: {
+      walk:  { budget: isMobile ? 1.8 : 5,   minNode: isMobile ? 24 : 8,  size: isMobile ? 1.4 : 1.0, fov: 70, hq: false, shape: "CIRCLE",     minSize: 2, maxSize: 10, edlR: 1.4, edlS: 0.4 },
+      orbit: { budget: isMobile ? 0.8 : 2,   minNode: isMobile ? 60 : 30, size: 1.2,                     fov: 55, hq: false, shape: "CIRCLE",     minSize: 2, maxSize: 16, edlR: 1.4, edlS: 0.4 }
+    },
+    high: {
+      walk:  { budget: isMobile ? 3.0 : 10,  minNode: isMobile ? 8  : 2,  size: isMobile ? 1.2 : 0.9, fov: 70, hq: true,  shape: "PARABOLOID", minSize: 2, maxSize: 8,  edlR: 1.2, edlS: 0.45 },
+      orbit: { budget: isMobile ? 1.5 : 5,   minNode: isMobile ? 20 : 8,  size: 1.0,                     fov: 55, hq: true,  shape: "PARABOLOID", minSize: 2, maxSize: 14, edlR: 1.2, edlS: 0.45 }
+    },
+    ultra: {
+      walk:  { budget: isMobile ? 4.5 : 12,  minNode: isMobile ? 4  : 1,  size: isMobile ? 1.1 : 0.85,fov: 70, hq: true,  shape: "PARABOLOID", minSize: 2, maxSize: 7,  edlR: 1.1, edlS: 0.5 },
+      orbit: { budget: isMobile ? 2.5 : 8,   minNode: isMobile ? 10 : 3,  size: 0.9,                     fov: 55, hq: true,  shape: "PARABOLOID", minSize: 2, maxSize: 12, edlR: 1.1, edlS: 0.5 }
+    }
+  };
+  const GROUND_SINK = 0.03; // 地板比估計地面低 3 公分，讓真實的點浮在上面
+
+  const viewer = new Potree.Viewer($("potree_render_area"));
+  window.viewer = viewer;
+  viewer.setEDLEnabled(true);
+  viewer.setEDLRadius(1.4);
+  viewer.setEDLStrength(0.4);
+  viewer.setBackground("black");
+  viewer.useHQ = false;   // 開實心地板時必須關 HQ，才能跟點雲深度合成
+
+  const C = hex => new THREE.Color(hex);
+  const PALETTES = {
+    earth: [[0.00,C(0x3a4a33)],[0.22,C(0x6b7d45)],[0.45,C(0xa8a35c)],[0.70,C(0xd6ad6f)],[1.00,C(0xf4ead6)]],
+    gray: [[0.00,C(0x3a3a3a)],[1.00,C(0xf2f2f2)]],
+    spectral: [[0.00,C(0x3b4cc0)],[0.25,C(0x4aa3c9)],[0.5,C(0x7fc97f)],[0.75,C(0xe8c547)],[1.00,C(0xd7402b)]]
+  };
+
+  let pc = null, ground = null, mode = "walk";
+  const orbitHome = { pos: new THREE.Vector3(-83, -106, 80), tgt: new THREE.Vector3(11, 47, 3) };
+
+  /* ---------- 地面高度（預先算好的 1 公尺格網） ---------- */
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  function groundAt(x, y){
+    const g = ground;
+    const fx = (x - g.x0) / g.cell - 0.5, fy = (y - g.y0) / g.cell - 0.5;
+    let i = Math.floor(fx), j = Math.floor(fy);
+    const tx = clamp(fx - i, 0, 1), ty = clamp(fy - j, 0, 1);
+    i = clamp(i, 0, g.nx - 2); j = clamp(j, 0, g.ny - 2);
+    const z = (a, b) => g.z[b * g.nx + a] / 100;
+    const z0 = z(i, j) * (1 - tx) + z(i + 1, j) * tx;
+    const z1 = z(i, j + 1) * (1 - tx) + z(i + 1, j + 1) * tx;
+    return z0 * (1 - ty) + z1 * ty;
+  }
+  function inPoly(x, y){
+    const p = ground.poly; let c = false;
+    for(let i = 0, j = p.length - 1; i < p.length; j = i++){
+      const [xi, yi] = p[i], [xj, yj] = p[j];
+      if(((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
+    }
+    return c;
+  }
+
+  /* ---------- 第一人稱控制 ---------- */
+  class WalkControls extends THREE.EventDispatcher {
+    constructor(){
+      super();
+      this.enabled = false;
+      this.scene = null;
+      this.sceneControls = new (viewer.scene.scene.constructor)();   // Potree 每幀會渲染 controls.sceneControls
+      this.pos = new THREE.Vector3();
+      this.vel = new THREE.Vector2();
+      this.yaw = 0; this.pitch = 0;
+      this.keys = {};
+      this.joy = { x: 0, y: 0 };
+      this.ready = false;
+      this.lastTouch = null;
+      this.addEventListener("touchstart", e => { this.lastTouch = e.touches.length === 1 ? [e.touches[0].pageX, e.touches[0].pageY] : null; });
+      this.addEventListener("touchmove", e => {
+        if(!this.enabled || e.touches.length !== 1 || !this.lastTouch) return;
+        const t = [e.touches[0].pageX, e.touches[0].pageY];
+        this.look((t[0] - this.lastTouch[0]) * 1.4, (t[1] - this.lastTouch[1]) * 1.4);
+        this.lastTouch = t;
+      });
+      this.addEventListener("touchend", () => { this.lastTouch = null; });
+    }
+    setScene(s){ this.scene = s; }
+    reset(){
+      const s = ground.start;
+      this.pos.set(s.x, s.y, groundAt(s.x, s.y) + EYE);
+      this.yaw = s.yaw; this.pitch = -0.02;
+      this.vel.set(0, 0);
+      this.ready = true;
+    }
+    look(dx, dy){
+      this.yaw -= dx * 0.0022;
+      this.pitch = clamp(this.pitch - dy * 0.0022, -1.45, 1.45);
+    }
+    update(dt){
+      if(!this.ready || !this.scene) return;
+      dt = Math.min(dt, 0.1);
+      const k = this.keys;
+      let f = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0) + (-this.joy.y);
+      let r = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + this.joy.x;
+      const len = Math.hypot(f, r);
+      if(len > 1){ f /= len; r /= len; }
+      const run = k.ShiftLeft || k.ShiftRight;
+      const speed = (run ? RUN_SPEED : WALK_SPEED);
+      // 世界座標下的前方與右方（Potree：yaw=0 面向 +Y，yaw 增加為逆時針）
+      const fx = -Math.sin(this.yaw), fy = Math.cos(this.yaw);
+      const rx = Math.cos(this.yaw),  ry = Math.sin(this.yaw);
+      const tvx = (fx * f + rx * r) * speed, tvy = (fy * f + ry * r) * speed;
+      const a = 1 - Math.exp(-dt * 9);            // 平滑加減速
+      this.vel.x += (tvx - this.vel.x) * a;
+      this.vel.y += (tvy - this.vel.y) * a;
+      let nx = this.pos.x + this.vel.x * dt, ny = this.pos.y + this.vel.y * dt;
+      if(!inPoly(nx, ny)){                         // 走到裁切範圍外就沿邊滑動／停住
+        if(inPoly(nx, this.pos.y)) ny = this.pos.y;
+        else if(inPoly(this.pos.x, ny)) nx = this.pos.x;
+        else { nx = this.pos.x; ny = this.pos.y; this.vel.set(0, 0); }
+      }
+      this.pos.x = nx; this.pos.y = ny;
+      const targetZ = groundAt(nx, ny) + EYE;
+      this.pos.z += (targetZ - this.pos.z) * (1 - Math.exp(-dt * 12));
+      const v = this.scene.view;
+      v.position.copy(this.pos);
+      v.yaw = this.yaw;
+      v.pitch = this.pitch;
+    }
+  }
+  const walk = new WalkControls();
+  window.walk = walk;
+
+  /* ---------- 實心地板（由 ground.json 建三角網，貼上從點雲烘出來的顏色） ---------- */
+  const groundScene = new THREE.Scene();
+  let groundMesh = null, groundTex = null;
+  function buildGroundMesh(){
+    if(!ground || groundMesh) return;
+    const g = ground, nx = g.nx, ny = g.ny, c = g.cell;
+    const vx = nx + 1, vy = ny + 1;
+    const pos = new Float32Array(vx * vy * 3);
+    const uv  = new Float32Array(vx * vy * 2);
+    for(let j = 0; j < vy; j++){
+      for(let i = 0; i < vx; i++){
+        const x = g.x0 + i * c, y = g.y0 + j * c;
+        const k = (j * vx + i) * 3;
+        pos[k] = x; pos[k + 1] = y; pos[k + 2] = groundAt(x, y) - GROUND_SINK;
+        const t = (j * vx + i) * 2;
+        uv[t] = i / nx; uv[t + 1] = j / ny;
+      }
+    }
+    const idx = [];
+    for(let j = 0; j < ny; j++){
+      for(let i = 0; i < nx; i++){
+        if(!inPoly(g.x0 + (i + 0.5) * c, g.y0 + (j + 0.5) * c)) continue;
+        const a = j * vx + i, b = a + 1, c0 = a + vx, d = c0 + 1;
+        // 從 +Z 看是逆時針，只畫地面朝上的那一面
+        idx.push(a, b, c0, b, d, c0);  // 法線朝 +Z（上）
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    // EDL 把顏色的 alpha 當成 log2(視距)；一般材質 alpha=1 會被當成空像素丟掉，所以這裡要自己寫
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { map: { value: groundTex || null } },
+      vertexShader: `
+        varying vec2 vUv;
+        varying float vLogDepth;
+        void main(){
+          vUv = uv;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vLogDepth = log2(max(-mv.z, 1e-4));
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform sampler2D map;
+        varying vec2 vUv;
+        varying float vLogDepth;
+        void main(){
+          vec3 c = texture2D(map, vUv).rgb;
+          gl_FragColor = vec4(c, vLogDepth);
+        }`,
+      side: THREE.FrontSide,
+      depthTest: true,
+      depthWrite: true
+    });
+    groundMesh = new THREE.Mesh(geo, mat);
+    groundMesh.frustumCulled = true;
+    groundMesh.matrixAutoUpdate = true;
+    groundScene.add(groundMesh);
+  }
+  function setFloorVisible(on){
+    if(groundMesh) groundMesh.visible = !!on;
+    applyQuality();
+  }
+  function renderGround(camera, target){
+    if(!groundMesh || !groundMesh.visible) return;
+    const r = viewer.renderer;
+    const prevT = r.getRenderTarget();
+    const prevC = r.autoClear;
+    r.autoClear = false;
+    if(target) r.setRenderTarget(target);
+    r.render(groundScene, camera);
+    if(target) r.setRenderTarget(prevT);
+    r.autoClear = prevC;
+  }
+  // EDL：點雲畫進 rtEDL 後會發帶 renderTarget 的事件；明確指定 rtEDL，讓地板寫入同一份顏色與深度
+  // 非 EDL 或 HQ：在合成後再畫（開地板時會關掉 HQ，避免深度對不上）
+  viewer.addEventListener("render.pass.scene", ev => {
+    if(!groundMesh || !groundMesh.visible) return;
+    const cam = viewer.scene.getActiveCamera();
+    const edlRT = viewer.edlRenderer && viewer.edlRenderer.rtEDL;
+    if(ev.renderTarget && edlRT){
+      renderGround(cam, edlRT);
+    }else if(viewer.useHQ || !viewer.useEDL){
+      renderGround(cam, null);
+    }
+  });
+
+
+  /* ---------- 材質／畫質 ---------- */
+  function currentQ(){ return PRESETS[preset][mode === "orbit" ? "orbit" : "walk"]; }
+  function applyMaterial(){
+    if(!pc) return;
+    const q = currentQ();
+    const m = pc.material;
+    m.size = parseFloat($("size").value);
+    m.minSize = q.minSize;
+    m.maxSize = q.maxSize;
+    // Potree 1.8 has no maxSize setter; the shader uniform defaults to 50px, which
+    // turns coarse LOD nodes into giant mid-air cubes. Write the uniform directly.
+    if(m.uniforms && m.uniforms.maxSize) m.uniforms.maxSize.value = q.maxSize;
+    m.pointSizeType = Potree.PointSizeType.ADAPTIVE;
+    m.shape = Potree.PointShape[q.shape] || Potree.PointShape.CIRCLE;
+    m.elevationRange = [-3, 16];
+    if($("pal").value === "rgb"){
+      m.activeAttributeName = "rgba";
+    }else{
+      m.activeAttributeName = "elevation";
+      m.gradient = PALETTES[$("pal").value];
+    }
+  }
+  function floorOn(){ return $("floor") && $("floor").checked; }
+  function applyQuality(){
+    const q = currentQ();
+    viewer.setFOV(q.fov);
+    viewer.setMinNodeSize(q.minNode);
+    viewer.setPointBudget(q.budget * 1e6);
+    viewer.setEDLRadius(q.edlR);
+    viewer.setEDLStrength(q.edlS);
+    // 實心地板要寫進 EDL 的深度緩衝，跟 HQ 多通道不相容，開地板時改走 EDL＋拋物面點
+    viewer.useHQ = !!(q.hq && !floorOn());
+    $("budget").value = q.budget; $("vbud").textContent = budgetText(q.budget);
+    $("size").value = q.size; $("vsize").textContent = q.size.toFixed(1);
+    $("pStd").classList.toggle("on", preset === "std");
+    $("pHigh").classList.toggle("on", preset === "high");
+    $("pUltra").classList.toggle("on", preset === "ultra");
+    applyMaterial();
+  }
+  function setPreset(p){ preset = p; applyQuality(); }
+
+  /* ---------- 模式切換 ---------- */
+  function setMode(m){
+    mode = m;
+    $("mWalk").classList.toggle("on", m === "walk");
+    $("mOrbit").classList.toggle("on", m === "orbit");
+    if(m === "walk"){
+      if(!ground) return;
+      if(document.pointerLockElement) document.exitPointerLock();
+      viewer.setControls(walk);
+      if(!walk.ready) walk.reset();
+      applyQuality();
+      $("cross").style.display = "block";
+      $("joy").style.display = touchDevice ? "block" : "none";
+      showHint(true);
+    }else{
+      if(document.pointerLockElement) document.exitPointerLock();
+      viewer.setControls(viewer.orbitControls);
+      applyQuality();
+      goOrbitHome();
+      $("cross").style.display = "none";
+      $("joy").style.display = "none";
+      $("walkhint").classList.add("hidden");
+    }
+  }
+  function goOrbitHome(){
+    const k = (innerWidth / innerHeight) < 0.8 ? 1.7 : 1;
+    const t = orbitHome.tgt;
+    viewer.scene.view.position.copy(t.clone().add(orbitHome.pos.clone().sub(t).multiplyScalar(k)));
+    viewer.scene.view.lookAt(t);
+  }
+
+  /* ---------- 提示文字 ---------- */
+  function showHint(full){
+    const el = $("walkhint");
+    el.classList.remove("hidden");
+    const s = hintStrings();
+    if(touchDevice){
+      el.textContent = s.touch;
+    }else if(document.pointerLockElement || !full){
+      el.textContent = s.min;
+      el.classList.add("min");
+      return;
+    }else{
+      el.textContent = s.full;
+    }
+    el.classList.toggle("min", false);
+  }
+
+  /* ---------- 輸入：滑鼠指標鎖定、鍵盤、搖桿 ---------- */
+  const area = $("potree_render_area");
+  area.addEventListener("click", () => {
+    if(mode !== "walk" || touchDevice) return;
+    if(document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    if(!document.pointerLockElement && area.requestPointerLock) area.requestPointerLock();
+  });
+  document.addEventListener("pointerlockchange", () => { if(mode === "walk") showHint(!document.pointerLockElement); });
+  document.addEventListener("mousemove", e => {
+    if(mode === "walk" && document.pointerLockElement) walk.look(e.movementX || 0, e.movementY || 0);
+  });
+  const WALK_KEYS = new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","ShiftLeft","ShiftRight"]);
+  window.addEventListener("keydown", e => {
+    if(mode !== "walk" || !WALK_KEYS.has(e.code)) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if(tag === "INPUT" || tag === "SELECT") return;
+    walk.keys[e.code] = true; e.preventDefault();
+  });
+  window.addEventListener("keyup", e => { if(WALK_KEYS.has(e.code)) walk.keys[e.code] = false; });
+  window.addEventListener("blur", () => { walk.keys = {}; });
+
+  // 虛擬搖桿（觸控裝置）
+  (function(){
+    const joy = $("joy"), knob = joy.firstElementChild; let id = null;
+    const set = (cx, cy) => {
+      const r = joy.getBoundingClientRect(), R = r.width / 2;
+      let dx = cx - (r.left + R), dy = cy - (r.top + R);
+      const d = Math.hypot(dx, dy); if(d > R){ dx *= R / d; dy *= R / d; }
+      knob.style.transform = `translate(${dx}px,${dy}px)`;
+      walk.joy.x = dx / R; walk.joy.y = dy / R;
+    };
+    const end = () => { id = null; knob.style.transform = ""; walk.joy.x = 0; walk.joy.y = 0; };
+    joy.addEventListener("pointerdown", e => { id = e.pointerId; joy.setPointerCapture(id); set(e.clientX, e.clientY); });
+    joy.addEventListener("pointermove", e => { if(e.pointerId === id) set(e.clientX, e.clientY); });
+    joy.addEventListener("pointerup", end); joy.addEventListener("pointercancel", end);
+  })();
+
+  /* ---------- 載入資料 ---------- */
+  let pcReady = false, groundReady = false, texReady = false;
+  function maybeStart(){
+    if(!(pcReady && groundReady && texReady)) return;
+    buildGroundMesh();
+    if(groundMesh && groundTex && groundMesh.material.uniforms) groundMesh.material.uniforms.map.value = groundTex;
+    setMode("walk");
+    const hideLoading = () => {
+      const n = pc && pc.numVisiblePoints || 0;
+      // 整檔回退時下載很久；點出現前維持載入中，避免停在 0 點。
+      if(window.__pcBusy || (window.__pcUsedFull && n <= 0)){
+        setTimeout(hideLoading, 400);
+        return;
+      }
+      $("loading").classList.add("done");
+    };
+    setTimeout(hideLoading, 600);
+  }
+
+  const cloudParam = new URLSearchParams(location.search).get("cloud");
+  const cloudURL = cloudParam && cloudParam.indexOf("https://www.teddy4tpe.tw/fumin/data/pointcloud/") === 0
+    ? cloudParam
+    : "data/pointcloud/metadata.json";
+  Potree.loadPointCloud(cloudURL, "park", e => {
+    pc = e.pointcloud;
+    viewer.scene.addPointCloud(pc);
+    applyMaterial();
+    pcReady = true; maybeStart();
+  });
+
+  fetch("data/ground.json").then(r => r.json()).then(j => {
+    j.z = Int16Array.from(j.z);
+    ground = j; groundReady = true; maybeStart();
+  });
+
+  new THREE.TextureLoader().load("data/ground.jpg", tex => {
+    tex.flipY = true;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
+    tex.anisotropy = Math.min(8, (viewer.renderer.capabilities.getMaxAnisotropy && viewer.renderer.capabilities.getMaxAnisotropy()) || 4);
+    groundTex = tex; texReady = true; maybeStart();
+  }, undefined, () => { texReady = true; maybeStart(); });
+
+  /* ---------- 面板 ---------- */
+  $("mWalk").onclick = () => setMode("walk");
+  $("mOrbit").onclick = () => setMode("orbit");
+  $("toStart").onclick = () => { if(ground){ walk.reset(); if(mode !== "walk") setMode("walk"); } };
+  $("pStd").onclick = () => setPreset("std");
+  $("pHigh").onclick = () => setPreset("high");
+  $("pUltra").onclick = () => setPreset("ultra");
+  $("size").oninput = e => { $("vsize").textContent = (+e.target.value).toFixed(1); applyMaterial(); };
+  $("budget").oninput = e => { viewer.setPointBudget(e.target.value * 1e6); $("vbud").textContent = budgetText(e.target.value); };
+  $("pal").onchange = applyMaterial;
+  $("edl").onchange = e => viewer.setEDLEnabled(e.target.checked);
+  $("floor").onchange = e => setFloorVisible(e.target.checked);
+  $("reset").onclick = () => { if(mode !== "orbit") setMode("orbit"); else goOrbitHome(); };
+  $("top").onclick = () => {
+    if(mode !== "orbit") setMode("orbit");
+    viewer.scene.view.position.set(11, 47.01, 250);
+    viewer.scene.view.lookAt(new THREE.Vector3(11, 47, 3));
+  };
+  $("phead").onclick = () => {
+    const p = $("panel"); p.classList.toggle("collapsed");
+    $("ptoggle").textContent = p.classList.contains("collapsed") ? "＋" : "－";
+    layoutChrome();
+  };
+  $("panel").classList.add("collapsed"); $("ptoggle").textContent = "＋";   // 預設收合，畫面比較乾淨
+
+  let _frames = 0, _t0 = performance.now(), _fps = 0;
+  viewer.addEventListener("update", () => {
+    _frames++;
+    const t = performance.now();
+    if(t - _t0 >= 1000){ _fps = _frames * 1000 / (t - _t0); _frames = 0; _t0 = t; }
+  });
+  function updateStatsLine(){
+    if(!pc){
+      paintLoadEl($("pts"));
+      return;
+    }
+    const n = pc.numVisiblePoints || 0;
+    if(n <= 0 && (window.__pcBusy || window.__pcUsedFull)){
+      if(isLoadText($("pts").textContent)) paintLoadEl($("pts"));
+      return;
+    }
+    const nStr = n.toLocaleString("en-US");
+    const tot = TOTAL.toLocaleString("en-US");
+    const fps = _fps ? Math.round(_fps) : 0;
+    $("pts").textContent = uiLang === "en"
+      ? EN.stats(nStr, tot, fps)
+      : "目前顯示 " + nStr + " ／ 共 " + tot + " 點" + (fps ? ("　" + fps + " fps") : "");
+  }
+  setInterval(updateStatsLine, 500);
+
+  function setLang(next, persist){
+    uiLang = next === "en" ? "en" : "zh-Hant";
+    if(persist){
+      try{ localStorage.setItem("fumin-lang", uiLang); }catch(e){}
+    }
+    applyTexts();
+    layoutChrome();
+  }
+  $("langZh").onclick = () => setLang("zh-Hant", true);
+  $("langEn").onclick = () => setLang("en", true);
+  setLang(uiLang, false);
+  // pointcloud-fetch.js writes 載入中… into #loading and #pts. Mirror that into English
+  // without editing the shim.
+  (function watchLoadLabels(){
+    let lock = false;
+    const obs = new MutationObserver(() => {
+      if(lock) return;
+      lock = true;
+      paintLoadEl($("loading"));
+      if(!pc || isLoadText($("pts").textContent)) paintLoadEl($("pts"));
+      lock = false;
+    });
+    obs.observe($("loading"), {childList:true, characterData:true, subtree:true});
+    obs.observe($("pts"), {childList:true, characterData:true, subtree:true});
+  })();
+  window.addEventListener("resize", layoutChrome);
+  if(window.ResizeObserver) new ResizeObserver(layoutChrome).observe($("title"));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(layoutChrome);
+
+  // 測試用：固定同一組視角，方便 v4／v5 對照
+  window.__setView = (x, y, z, yaw, pitch) => {
+    if(mode === "walk"){
+      walk.pos.set(x, y, z); walk.yaw = yaw; walk.pitch = pitch; walk.ready = true;
+    }
+    const v = viewer.scene.view;
+    v.position.set(x, y, z); v.yaw = yaw; v.pitch = pitch;
+  };
+  window.__diag = () => {
+    const v = viewer.scene.view, cam = viewer.scene.getActiveCamera();
+    const levels = (pc && pc.visibleNodes) ? pc.visibleNodes.map(n => n.getLevel()) : [];
+    return {
+      pos: [v.position.x, v.position.y, v.position.z],
+      yaw: v.yaw, pitch: v.pitch,
+      pts: pc ? pc.numVisiblePoints : 0,
+      nodes: pc ? pc.numVisibleNodes : 0,
+      maxLevel: levels.length ? Math.max.apply(null, levels) : 0,
+      minLevel: levels.length ? Math.min.apply(null, levels) : 0,
+      near: cam ? cam.near : null,
+      budget: viewer.getPointBudget(),
+      minNode: viewer.getMinNodeSize(),
+      hq: !!viewer.useHQ, edl: !!viewer.useEDL,
+      floor: !!(groundMesh && groundMesh.visible),
+      preset, fps: _fps,
+      shape: pc ? pc.material.shape : null,
+      size: pc ? pc.material.size : null
+    };
+  };
+</script>
+</body>
+</html>
