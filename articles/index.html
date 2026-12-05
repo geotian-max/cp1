@@ -10,6 +10,22 @@ title: 專欄文章｜林柏勛
   {% assign featured_excerpt = featured.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
 {% endif %}
 
+{% assign popular_posts = site.posts | where_exp: "item", "item.popular" %}
+{% assign popular_size = popular_posts.size | default: 0 %}
+{% if popular_size > 3 %}
+  {% assign popular_posts = popular_posts | slice: 0, 3 %}
+  {% assign popular_size = 3 %}
+{% endif %}
+{% if popular_size < 3 %}
+  {% for post_item in site.posts %}
+    {% if popular_size >= 3 %}{% break %}{% endif %}
+    {% if post_item.url == featured.url %}{% continue %}{% endif %}
+    {% if post_item.popular %}{% continue %}{% endif %}
+    {% assign popular_posts = popular_posts | push: post_item %}
+    {% assign popular_size = popular_size | plus: 1 %}
+  {% endfor %}
+{% endif %}
+
 <main class="articles-index max-w-[1120px] mx-auto px-6 pt-5 pb-16 lg:pb-24">
     <header class="mb-4">
         <h1 class="font-display text-xl md:text-2xl leading-tight max-w-none">專欄文章</h1>
@@ -19,6 +35,7 @@ title: 專欄文章｜林柏勛
     <p class="py-16 text-center text-muted border border-rule bg-paper-2">目前尚無專欄文章。</p>
     {% else %}
     <div class="articles-layout-grid">
+        <div class="articles-main">
         <article>
             <div class="flex items-start gap-4 mb-4">
                 {% if featured.cover_image %}
@@ -54,12 +71,44 @@ title: 專欄文章｜林柏勛
             </div>
         </article>
 
+        {% if popular_size > 0 %}
+        <section class="popular-section" aria-labelledby="popular-heading">
+            <h2 id="popular-heading" class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-4 max-w-none">熱門文章</h2>
+            <div class="popular-grid">
+                {% for post_item in popular_posts %}
+                {% assign popular_excerpt = post_item.summary %}
+                {% unless popular_excerpt and popular_excerpt != "" %}
+                  {% assign popular_excerpt = post_item.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
+                {% endunless %}
+                <a href="{{ post_item.url }}" class="popular-card group">
+                    <div class="popular-card-cover border border-rule bg-paper-3 overflow-hidden">
+                        {% if post_item.cover_image %}
+                        <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+                        {% elsif post_item.tags and post_item.tags.size > 0 %}
+                        <span class="popular-card-fallback">{{ post_item.tags.first }}</span>
+                        {% else %}
+                        <span class="popular-card-fallback">專欄</span>
+                        {% endif %}
+                    </div>
+                    <time class="measured text-muted text-xs block mt-3 mb-1" datetime="{{ post_item.date | date: '%Y-%m-%d' }}">{{ post_item.date | date: "%Y-%m-%d" }}</time>
+                    <h3 class="font-display text-base leading-snug group-hover:text-accent transition-colors line-clamp-2 mb-1">{{ post_item.title }}</h3>
+                    {% if popular_excerpt and popular_excerpt != "" %}
+                    <p class="text-xs text-muted line-clamp-3">{{ popular_excerpt | strip_html }}</p>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        </div>
+
         {% if site.posts.size > 1 %}
-        <aside>
-            <h2 class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-1 max-w-none">其他文章</h2>
+        <aside class="articles-aside">
+            <h2 class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-1 max-w-none">最新文章</h2>
             <div class="flex flex-col">
+                {% assign latest_count = 0 %}
                 {% for post_item in site.posts %}
-                {% if post_item.url != featured.url %}
+                {% if post_item.url != featured.url and latest_count < 6 %}
                 <a href="{{ post_item.url }}" class="group flex gap-3 py-4 border-b border-rule hover:bg-paper-2 transition-colors px-2 -mx-2">
                     {% if post_item.cover_image %}
                     <div class="w-16 h-16 shrink-0 border border-rule bg-paper-3 overflow-hidden">
@@ -74,9 +123,11 @@ title: 專欄文章｜林柏勛
                         {% endif %}
                     </div>
                 </a>
+                {% assign latest_count = latest_count | plus: 1 %}
                 {% endif %}
                 {% endfor %}
             </div>
+            <a href="/articles/all/" class="btn btn--primary articles-all-link">全部文章列表 →</a>
         </aside>
         {% endif %}
     </div>
@@ -131,5 +182,66 @@ title: 專欄文章｜林柏勛
     left: 0;
     bottom: 0;
     z-index: 1;
+}
+.popular-section {
+    margin-top: 2.5rem;
+}
+.popular-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+@media (min-width: 640px) {
+    .popular-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+.popular-card {
+    display: block;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+.popular-card-cover {
+    aspect-ratio: 4 / 3;
+    background: var(--color-paper-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.popular-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+.popular-card-fallback {
+    font-family: "Noto Serif TC", serif;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    padding: 0.75rem;
+    text-align: center;
+}
+.articles-aside {
+    display: flex;
+    flex-direction: column;
+}
+.articles-all-link {
+    margin-top: 1.5rem;
+    align-self: flex-start;
+}
+@media (min-width: 1024px) {
+    .articles-aside {
+        align-self: stretch;
+        min-height: 100%;
+    }
+    .articles-all-link {
+        margin-top: auto;
+        align-self: flex-end;
+        padding-top: 1.5rem;
+    }
 }
 </style>

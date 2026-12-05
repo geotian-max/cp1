@@ -33,6 +33,9 @@ content:
         label: 標籤
         type: string
         list: true
+      - name: popular
+        label: 熱門文章
+        type: boolean
       - name: redirect_from
         label: 舊網址轉址
         type: string

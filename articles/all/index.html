@@ -1,0 +1,52 @@
+---
+layout: default
+title: 全部文章列表｜林柏勛
+---
+<main class="articles-index max-w-[1120px] mx-auto px-6 pt-5 pb-16 lg:pb-24">
+    <header class="mb-8">
+        <p class="text-xs tracking-wider text-muted font-medium mb-2">
+            <a href="/articles/" class="hover:text-accent transition-colors">專欄文章</a>
+            <span aria-hidden="true"> / </span>
+            <span>全部文章列表</span>
+        </p>
+        <h1 class="font-display text-xl md:text-2xl leading-tight max-w-none">全部文章列表</h1>
+    </header>
+
+    {% if site.posts.size == 0 %}
+    <p class="py-16 text-center text-muted border border-rule bg-paper-2">目前尚無專欄文章。</p>
+    {% else %}
+    <div class="articles-all-list">
+        {% for post_item in site.posts %}
+        {% assign item_excerpt = post_item.summary %}
+        {% unless item_excerpt and item_excerpt != "" %}
+          {% assign item_excerpt = post_item.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
+        {% endunless %}
+        <article class="articles-all-item py-6 border-b border-rule">
+            <div class="flex gap-4">
+                {% if post_item.cover_image %}
+                <a href="{{ post_item.url }}" class="shrink-0 block w-20 h-20 md:w-28 md:h-28 border border-rule bg-paper-3 overflow-hidden">
+                    <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+                </a>
+                {% endif %}
+                <div class="min-w-0 flex-1">
+                    <time class="measured text-muted text-xs block mb-1" datetime="{{ post_item.date | date: '%Y-%m-%d' }}">{{ post_item.date | date: "%Y-%m-%d" }}</time>
+                    <h2 class="font-display text-xl leading-snug max-w-none mb-2">
+                        <a href="{{ post_item.url }}" class="hover:text-accent transition-colors">{{ post_item.title }}</a>
+                    </h2>
+                    {% if post_item.tags and post_item.tags.size > 0 %}
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        {% for tag in post_item.tags %}
+                        <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if item_excerpt and item_excerpt != "" %}
+                    <p class="text-sm text-muted line-clamp-3 mb-0">{{ item_excerpt | strip_html }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</main>
