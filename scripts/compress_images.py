@@ -1,4 +1,6 @@
 import os
+import re
+import urllib.parse
 from PIL import Image, ImageOps, PngImagePlugin
 
 def compress_images():
@@ -164,6 +166,42 @@ def compress_images():
 
             except Exception as e:
                 print(f"Error processing PNG conversion for {file_path}: {e}")
+
+    # Final pass: heal stale /assets/posts/<name>.png references in posts
+    # when the PNG is gone but a same-stem .jpg exists (CMS can re-save the old path).
+    posts_dir = '_posts'
+    assets_dir = 'assets/posts'
+    png_ref_re = re.compile(r'/assets/posts/(.+?)\.png', re.IGNORECASE)
+    if os.path.isdir(posts_dir):
+        for root_p, _dirs_p, files_p in os.walk(posts_dir):
+            for post_file in files_p:
+                if not post_file.endswith(('.md', '.html')):
+                    continue
+                post_path = os.path.join(root_p, post_file)
+                with open(post_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    content = f.read()
+
+                new_content = content
+                for match in png_ref_re.finditer(content):
+                    ref = match.group(0)
+                    raw_name = match.group(1)
+                    decoded_name = urllib.parse.unquote(raw_name)
+                    png_path = os.path.join(assets_dir, decoded_name)
+                    jpg_name = os.path.splitext(decoded_name)[0] + '.jpg'
+                    jpg_path = os.path.join(assets_dir, jpg_name)
+                    if os.path.exists(png_path) or not os.path.exists(jpg_path):
+                        continue
+                    if raw_name != decoded_name:
+                        new_ref = ref[:-4] + '.jpg' if ref.lower().endswith('.png') else ref
+                    else:
+                        new_ref = '/assets/posts/' + jpg_name
+                    if ref in new_content:
+                        new_content = new_content.replace(ref, new_ref)
+                        print(f"{post_path}: {ref} -> {new_ref}")
+
+                if new_content != content:
+                    with open(post_path, 'w', encoding='utf-8') as f:
+                        f.write(new_content)
 
 if __name__ == "__main__":
     compress_images()

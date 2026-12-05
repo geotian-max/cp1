@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'assets/posts/**'
+      - '_posts/**'
   workflow_dispatch:
 
 permissions:

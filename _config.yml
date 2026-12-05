@@ -4,6 +4,9 @@ url: "https://www.teddy4tpe.tw"
 
 markdown: kramdown
 
+plugins:
+  - jekyll-redirect-from
+
 exclude:
   - .pages.yml
   - package.json
