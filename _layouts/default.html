@@ -2,7 +2,7 @@
 <html lang="zh-TW" class="scroll-smooth overflow-x-clip">
 <head>
     <meta charset="UTF-8">
-    <script>(function(){var p=location.pathname;if((p==="/"||p==="/index.html")&&location.hash==="#wheel-section"){location.replace("/fun.html");}window.addEventListener("hashchange",function(){if(location.hash==="#wheel-section"){location.replace("/fun.html");}});})();</script>
+    <script>(function(){function go(){var p=location.pathname;if((p==="/"||p==="/index.html")&&location.hash==="#wheel-section"){location.replace("/fun.html#wheel-section");}}go();window.addEventListener("hashchange",go);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ page.title | default: site.title }}</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
