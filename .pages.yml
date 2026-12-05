@@ -12,6 +12,13 @@ content:
         label: 標題
         type: string
         required: true
+      - name: slug
+        label: 網址（英文）
+        type: string
+        description: 只用小寫英文、數字和連字號，例：tianmu-4242-cliff-tree。留空則用檔名。
+        pattern:
+          regex: '^[a-z0-9-]*$'
+          message: 只用小寫英文、數字和連字號，留空則用檔名。
       - name: date
         label: 日期
         type: date
@@ -26,6 +33,11 @@ content:
         label: 標籤
         type: string
         list: true
+      - name: redirect_from
+        label: 舊網址轉址
+        type: string
+        list: true
+        hidden: true
       - name: body
         label: 內容
         type: rich-text
