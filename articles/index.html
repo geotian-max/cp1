@@ -71,8 +71,8 @@ title: 專欄文章｜林柏勛
             <div class="featured-excerpt-wrap">
                 <p class="featured-excerpt">{{ featured_excerpt }}</p>
                 <div class="excerpt-fade" aria-hidden="true"></div>
-                <a href="{{ featured.url }}" class="btn btn--primary featured-readmore">繼續閱讀 →</a>
             </div>
+            <a href="{{ featured.url }}" class="btn btn--primary featured-readmore">繼續閱讀 →</a>
         </article>
 
         {% if popular_size > 0 %}
@@ -164,12 +164,12 @@ title: 專欄文章｜林柏勛
     position: relative;
     overflow: hidden;
     font-size: 1rem;
-    max-height: calc(1.7em * 12);
+    max-height: calc(1.7em * 11);
 }
 @media (min-width: 1024px) {
     .featured-excerpt-wrap {
-        /* 22 lines, capped so the 20+ lines stay in the first 1280×800 viewport */
-        max-height: min(calc(1.7em * 22), calc(100vh - 15rem));
+        /* ~20 lines, leaving room for the button under the excerpt on 1280×800 */
+        max-height: min(calc(1.7em * 20), calc(100vh - 20rem));
     }
 }
 .excerpt-fade {
@@ -177,15 +177,15 @@ title: 專欄文章｜林柏勛
     left: 0;
     right: 0;
     bottom: 0;
-    height: 5.5rem;
+    height: 2.75rem;
     background: linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 0%, transparent), var(--color-paper) 70%);
     pointer-events: none;
 }
 .featured-readmore {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
+    position: static;
+    display: flex;
+    width: max-content;
+    margin: 0.75rem auto 0;
 }
 .popular-section {
     margin-top: 2.5rem;
