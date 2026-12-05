@@ -10,12 +10,16 @@ title: 專欄文章｜林柏勛
   {% assign featured_excerpt = featured.content | replace: '</p>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | strip %}
 {% endif %}
 
-{% assign popular_posts = site.posts | where_exp: "item", "item.popular" %}
-{% assign popular_size = popular_posts.size | default: 0 %}
-{% if popular_size > 3 %}
-  {% assign popular_posts = popular_posts | slice: 0, 3 %}
-  {% assign popular_size = 3 %}
-{% endif %}
+{% assign popular_posts = "" | split: "" %}
+{% assign popular_size = 0 %}
+{% for post_item in site.posts %}
+  {% if popular_size >= 3 %}{% break %}{% endif %}
+  {% if post_item.url == featured.url %}{% continue %}{% endif %}
+  {% if post_item.popular %}
+    {% assign popular_posts = popular_posts | push: post_item %}
+    {% assign popular_size = popular_size | plus: 1 %}
+  {% endif %}
+{% endfor %}
 {% if popular_size < 3 %}
   {% for post_item in site.posts %}
     {% if popular_size >= 3 %}{% break %}{% endif %}
