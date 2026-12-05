@@ -1,5 +1,6 @@
 ---
 title: 遠看新樹木、近看廢棄物 柏勛踢爆後：直接滅證
+slug: tianmu-4242-tree-pit
 date: 2026-12-04
 summary: 受保護樹木倒下後，4242舊樹穴補植，被發現「營建廢棄物」，現在全部填平了。
 cover_image: /assets/posts/2026-12-04-tianmu-4242.jpg
