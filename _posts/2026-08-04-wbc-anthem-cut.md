@@ -62,3 +62,11 @@ popular: false
 ![臺北市政府體育局 2026 年 WBC 世界棒球經典賽賽事直播派對經費一覽表](/assets/posts/2026-08-04-wbc-budget.png)
 
 林柏勛強烈要求台北市政府即刻徹查，釐清體育局之履約管理與涉嫌截斷他國國歌訊號之重大違失，並要求台北市長蔣萬安必須為此一嚴重之外交災難對國內外道歉！切莫讓少數政客的草率與作秀文化，毀掉了台灣球迷與無數棒球人長久以來在國際上的努力！
+
+## 新聞報導
+
+<div style="position:relative;width:100%;aspect-ratio:16/9;margin:0 0 1.5em;background:#111;">
+<iframe src="https://www.youtube-nocookie.com/embed/ObPxclk68gw" title="北市府WBC經典賽前儀式 轉播切斷澳、捷、日韓國歌－民視新聞" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+民視新聞：[議員參選人踢爆　北市府WBC轉播切斷澳.捷.日韓國歌](https://www.ftvnews.com.tw/news/detail/2026804L02M1)
