@@ -39,7 +39,19 @@ tags:
 
 ## 相關影片
 
-- [被市府欽點的廢棄物影片](https://www.facebook.com/reel/1132845006118305)
-- [一腳一腳 颱風過後會勘](https://www.facebook.com/reel/1695874941969693)
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;margin:0 0 1.5em;">
+<figure style="margin:0;flex:1 1 280px;max-width:360px;width:100%;">
+<figcaption style="margin:0 0 .5rem;font-size:.875rem;">被市府欽點的廢棄物影片</figcaption>
+<div style="position:relative;width:100%;aspect-ratio:9/16;background:#111;">
+<iframe src="https://www.youtube-nocookie.com/embed/Hmid4zelmgw" title="被市府欽點的廢棄物影片" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</figure>
+<figure style="margin:0;flex:1 1 280px;max-width:360px;width:100%;">
+<figcaption style="margin:0 0 .5rem;font-size:.875rem;">一腳一腳 颱風過後會勘</figcaption>
+<div style="position:relative;width:100%;aspect-ratio:9/16;background:#111;">
+<iframe src="https://www.youtube-nocookie.com/embed/ZvIKbjksBWQ" title="一腳一腳 颱風過後會勘" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</figure>
+</div>
 
 *本文原刊於 [林柏勛臉書粉絲專頁](https://www.facebook.com/teddy3small/posts/pfbid02KuFyzRAJ7x3WdvcQqa17eN5j3GcmbG5wj7YKWUPtgHQhUXuSiaY7rvwyQxpbaRHhl)，2026 年 12 月 4 日。*
