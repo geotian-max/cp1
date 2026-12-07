@@ -7,6 +7,7 @@ markdown: kramdown
 
 plugins:
   - jekyll-redirect-from
+  - jekyll-sitemap
 
 exclude:
   - .pages.yml
@@ -16,3 +17,4 @@ exclude:
   - README.md
   - .hallmark
   - .gitignore
+  - .fortune-src
