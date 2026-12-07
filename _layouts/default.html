@@ -5,6 +5,13 @@
     <script>(function(){function go(){var p=location.pathname;if((p==="/"||p==="/index.html")&&location.hash==="#wheel-section"){location.replace("/fun.html#wheel-section");}}go();window.addEventListener("hashchange",go);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ page.title | default: site.title }}</title>
+    {% assign canonical_path = page.url | default: '/' %}
+    {% if canonical_path == '/index.html' %}
+      {% assign canonical_path = '/' %}
+    {% elsif canonical_path contains '/index.html' %}
+      {% assign canonical_path = canonical_path | replace: '/index.html', '/' %}
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_path | absolute_url }}">
     {% if page.layout == 'post' %}
     <meta name="description" content="{{ page.summary | strip_html | escape }}">
     <meta property="og:type" content="article">
