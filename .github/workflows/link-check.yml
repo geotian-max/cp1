@@ -24,12 +24,15 @@ jobs:
           source: ./
           destination: ./_site
 
+      # --root-dir 讓 /assets/... 這類 root-relative 連結以 _site 為根目錄解析，
+      # 否則 lychee 會把它們當成 file:/// 而全部誤報 404。
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
             --offline
+            --root-dir ./_site
             --exclude-path _site/fumin
             _site
           fail: true
@@ -41,6 +44,7 @@ jobs:
           args: >-
             --no-progress
             --max-concurrency 4
+            --root-dir ./_site
             --exclude-path _site/fumin
             --exclude "api-backend.app.newsleopard.com"
             _site
