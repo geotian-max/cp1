@@ -1,0 +1,48 @@
+name: Link check
+
+# 每次推送到 main 時建置網站並檢查站內連結；
+# 每週一另外檢查外部連結，避免再出現專欄卡連錯或 404 而沒人發現。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --offline
+            --exclude-path _site/fumin
+            _site
+          fail: true
+
+      - name: Check external links (weekly)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-concurrency 4
+            --exclude-path _site/fumin
+            --exclude "api-backend.app.newsleopard.com"
+            _site
+          fail: false
