@@ -3,7 +3,7 @@ title: 用 CS 視角逛「舊的」富民生態公園：施工前 LiDAR 點雲 3
 slug: fumin-lidar-3d
 date: 2026-12-10
 summary: 富民生態公園施工前，我把約 2,755 萬個 LiDAR 點雲做成公開的 3D 線上專案，用 WASD 與滑鼠就能逛「舊的」公園，施工後同角度比對稽查。
-cover_image: /assets/posts/2026-12-10-fumin-lidar-3d.jpg
+cover_image: /assets/posts/螢幕擷取畫面 2026-11-30 111104.jpg
 tags:
   - 富民生態公園
   - LiDAR
@@ -13,7 +13,7 @@ popular: false
 ---
 座標民生社區，富民生態公園正在施工，公園裡的樹木、地景與步道都會改變。在怪手進場之前，我先把施工前的公園「掃」下來，做成一個任何人都能打開瀏覽器走進去的 3D 線上專案。
 
-![](/assets/posts/f26659cd8e1f0b33d8348f77d1d9e0162946a2257ca8c0808a351b3b11e6f6a8.jpg)
+![#400](/assets/posts/f26659cd8e1f0b33d8348f77d1d9e0162946a2257ca8c0808a351b3b11e6f6a8.jpg)
 
 ## 為什麼要先掃下來
 
