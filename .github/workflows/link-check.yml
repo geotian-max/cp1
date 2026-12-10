@@ -2,6 +2,9 @@ name: Link check
 
 # 每次推送到 main 時建置網站並檢查站內連結；
 # 每週一另外檢查外部連結，避免再出現專欄卡連錯或 404 而沒人發現。
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -14,12 +17,12 @@ jobs:
   build-and-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # 用 GitHub Pages 官方建置環境（預裝 github-pages gems），
       # 避免自架 Ruby 時缺 jekyll-paginate 等預設外掛而建置失敗。
       - name: Build site
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
         with:
           source: ./
           destination: ./_site
@@ -27,7 +30,7 @@ jobs:
       # --root-dir 讓 /assets/... 這類 root-relative 連結以 _site 為根目錄解析，
       # 否則 lychee 會把它們當成 file:/// 而全部誤報 404。
       - name: Check internal links
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress
@@ -39,7 +42,7 @@ jobs:
 
       - name: Check external links (weekly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress
