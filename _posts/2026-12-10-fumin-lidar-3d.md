@@ -19,7 +19,7 @@ popular: false
 
 ![](/assets/posts/307776_0.jpg)
 
-![](/assets/posts/%E6%B0%B4%E6%B3%A5%E5%9C%B0.png)
+![](/assets/posts/%E6%B0%B4%E6%B3%A5%E5%9C%B0.jpg)
 
 ## 這個專案怎麼做
 
@@ -34,7 +34,7 @@ popular: false
 
 專案入口：[富民生態公園 3D 線上專案](https://www.teddy4tpe.tw/fumin/)（也可以從網站「數位工具」區塊進入）。
 
-![](/assets/posts/v12_s0848_fwd.png)
+![](/assets/posts/v12_s0848_fwd.jpg)
 
 ## 把 AI 工具用在公共工程上
 
@@ -44,6 +44,6 @@ popular: false
 
 *Muse 邀請碼：R8UKC9，加入後 48 小時內兌換，雙方各得 10 億代幣：[https://muse.ai/join](https://muse.ai/join)*
 
-![](/assets/posts/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-30%20111104.png)
+![](/assets/posts/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-30%20111104.jpg)
 
 *本文原刊於林柏勛臉書粉絲專頁，2026 年 12 月 10 日。*
