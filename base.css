@@ -122,3 +122,8 @@ button, input, select, textarea { font: inherit; }
   padding: 0.75rem;
   text-align: center;
 }
+
+/* 手機版導覽選單（details/summary） */
+#mobile-nav summary { list-style: none; }
+#mobile-nav summary::-webkit-details-marker { display: none; }
+#mobile-nav[open] summary { background: var(--color-paper-3); }
