@@ -16,14 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-
+      # 用 GitHub Pages 官方建置環境（預裝 github-pages gems），
+      # 避免自架 Ruby 時缺 jekyll-paginate 等預設外掛而建置失敗。
       - name: Build site
-        run: bundle exec jekyll build
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
 
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
