@@ -52,7 +52,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
             <div class="featured-flow">
                 {% if card_image and card_image != "" %}
                 <a href="{{ featured.url }}" class="featured-cover">
-                    <img src="{{ card_image }}" alt="{{ featured.title }}">
+                    <img src="{{ card_image }}" alt="{{ featured.title }}" fetchpriority="high" decoding="async">
                 </a>
                 {% endif %}
                 {% if featured.tags and featured.tags.size > 0 %}
@@ -103,7 +103,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
                     {% include assign-post-image.html %}
                     {% if card_image and card_image != "" %}
                     <div class="w-16 h-16 shrink-0 border border-rule bg-paper-3 overflow-hidden">
-                        <img src="{{ card_image }}" alt="" class="w-full h-full object-cover object-top">
+                        <img src="{{ card_image }}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                     </div>
                     {% endif %}
                     <div class="min-w-0 flex-1">
