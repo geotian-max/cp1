@@ -19,3 +19,5 @@ exclude:
   - .hallmark
   - .gitignore
   - .fortune-src
+  - Gemfile
+  - Gemfile.lock
