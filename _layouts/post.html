@@ -275,3 +275,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+<script>
+document.querySelectorAll('img').forEach(function(img){var m=(img.alt||'').match(/^(.*?)\|(\d+)$/);if(m){img.alt=m[1];img.style.width=m[2]+'px';img.style.maxWidth='100%';img.style.height='auto';}});
+</script>
