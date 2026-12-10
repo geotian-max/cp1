@@ -11,13 +11,13 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             <p class="text-xl md:text-2xl text-ink-2 font-display">跟我一起幹小事吧</p>
             <p class="text-lg text-muted max-w-lg leading-relaxed">倡議交通改革與行人安全，讓人行車行空間合理，出入平安。</p>
             <div class="flex flex-wrap items-center gap-4 mt-4">
-                <a href="https://www.youtube.com/@geotian" target="_blank" class="btn btn--primary text-lg h-12 px-8">YouTube 頻道</a>
+                <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener noreferrer" class="btn btn--primary text-lg h-12 px-8">YouTube 頻道</a>
                 <a href="#newsletter" class="btn text-lg h-12 px-8">訂閱電子報</a>
             </div>
         </div>
         <div class="lg:col-span-5">
             <div class="aspect-square bg-paper-2 border border-rule p-2">
-                <img src="/images/profile-square.jpg" alt="林柏勛" class="w-full h-full object-cover" />
+                <img src="/images/profile-square.jpg" alt="林柏勛" width="1200" height="1200" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
             </div>
         </div>
     </section>
@@ -73,7 +73,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             <article class="group flex flex-col gap-4">
                 {% if post.cover_image %}
                 <a href="{{ post.url }}" class="block aspect-video overflow-hidden border border-rule bg-paper-2">
-                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover object-top transition duration-500" />
+                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition duration-500" />
                 </a>
                 {% endif %}
                 <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
@@ -96,19 +96,34 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="flex flex-col gap-4">
                     <div class="aspect-video bg-paper border border-rule p-1">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/ylm3hBMNlfE" title="樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="yt-facade" data-video-id="ylm3hBMNlfE">
+                            <button type="button" class="yt-facade__button" aria-label="播放影片：樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？">
+                                <img src="https://i.ytimg.com/vi/ylm3hBMNlfE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
                     </div>
                     <h3 class="font-display text-lg">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
                 </div>
                 <div class="flex flex-col gap-4">
                     <div class="aspect-video bg-paper border border-rule p-1">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/8wgO2PesFB8" title="台灣藍鵲的家 祖厝前面狂炸" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="yt-facade" data-video-id="8wgO2PesFB8">
+                            <button type="button" class="yt-facade__button" aria-label="播放影片：台灣藍鵲的家 祖厝前面狂炸">
+                                <img src="https://i.ytimg.com/vi/8wgO2PesFB8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
                     </div>
                     <h3 class="font-display text-lg">台灣藍鵲的家 祖厝前面狂炸</h3>
                 </div>
                 <div class="flex flex-col gap-4">
                     <div class="aspect-video bg-paper border border-rule p-1">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/UKZ9Z1Apit8" title="松山區赤蛙生態被都更" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="yt-facade" data-video-id="UKZ9Z1Apit8">
+                            <button type="button" class="yt-facade__button" aria-label="播放影片：松山區赤蛙生態被都更">
+                                <img src="https://i.ytimg.com/vi/UKZ9Z1Apit8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
                     </div>
                     <h3 class="font-display text-lg">松山區赤蛙生態被都更</h3>
                 </div>
@@ -125,7 +140,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <a href="/maps.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
                 <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
-                    <img src="/images/maps-preview.jpg" alt="全國車禍地圖" class="w-full h-full object-cover object-top" />
+                    <img src="/images/maps-preview.jpg" alt="全國車禍地圖" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
                     <div class="absolute inset-0 flex items-center justify-center">
                         <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟地圖</span>
                     </div>
@@ -135,7 +150,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             </a>
             <a href="/fumin/" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
                 <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
-                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" class="w-full h-full object-cover object-top" />
+                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
                     <div class="absolute inset-0 flex items-center justify-center">
                         <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟 3D 檢視</span>
                     </div>
@@ -145,7 +160,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             </a>
             <a href="/fun.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
                 <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
-                    <img src="/images/fortune-preview.jpg" alt="台北人行道街頭運勢" class="w-full h-full object-cover object-top" />
+                    <img src="/images/fortune-preview.jpg" alt="台北人行道街頭運勢" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
                     <div class="absolute inset-0 flex items-center justify-center">
                         <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開始抽籤</span>
                     </div>
@@ -169,7 +184,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
                         <p class="text-lg text-ink-2 leading-relaxed">這些主張若落地，也會約束到我自己，因為我相信制度之力。選舉已經結束，倡議還在繼續。</p>
                     </div>
                     <figure class="mt-8">
-                        <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" width="1600" height="1067" class="w-full aspect-[16/9] object-cover object-center border border-rule" />
+                        <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" width="1600" height="1067" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover object-center border border-rule" />
                     </figure>
                 </div>
                 <div>

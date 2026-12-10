@@ -1,0 +1,31 @@
+---
+layout: default
+title: 找不到頁面｜林柏勛
+description: 你要找的頁面不存在或已搬家。回到首頁、逛逛數位工具，或讀最新專欄文章。
+permalink: /404.html
+sitemap: false
+---
+<main>
+    <section class="py-24 lg:py-32 max-w-[1440px] mx-auto px-6 lg:px-16">
+        <p class="font-mono text-sm text-accent tracking-widest mb-6">404</p>
+        <h1 class="font-display text-5xl md:text-6xl leading-[1.05] tracking-tight mb-6">找不到頁面</h1>
+        <p class="text-lg text-muted max-w-lg leading-relaxed mb-10">你要找的頁面不存在，或已經搬家了。可以從下面幾個地方繼續逛。</p>
+        <div class="flex flex-wrap items-center gap-4 mb-20">
+            <a href="/" class="btn btn--primary text-lg h-12 px-8">回首頁</a>
+            <a href="/#tools" class="btn text-lg h-12 px-8">數位工具</a>
+            <a href="/articles/" class="btn text-lg h-12 px-8">專欄文章</a>
+            <a href="/#newsletter" class="btn text-lg h-12 px-8">訂閱電子報</a>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl mb-6">最新文章</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for post in site.posts limit:3 %}
+            <article class="group flex flex-col gap-4">
+                <a href="{{ post.url }}" class="block border-b border-rule pb-6">
+                    <span class="text-sm text-muted mb-2 block">{{ post.date | date: "%Y-%m-%d" }}</span>
+                    <h3 class="font-display text-xl group-hover:text-accent transition-colors">{{ post.title }}</h3>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</main>

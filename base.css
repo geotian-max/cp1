@@ -127,3 +127,12 @@ button, input, select, textarea { font: inherit; }
 #mobile-nav summary { list-style: none; }
 #mobile-nav summary::-webkit-details-marker { display: none; }
 #mobile-nav[open] summary { background: var(--color-paper-3); }
+
+/* YouTube 輕量嵌入（點擊後才載入播放器） */
+.yt-facade { position: relative; width: 100%; height: 100%; }
+.yt-facade__button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--color-ink); cursor: pointer; }
+.yt-facade__button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-facade__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--color-accent-ink); }
+.yt-facade__play svg { width: 56px; height: 56px; padding: 14px; box-sizing: border-box; background: var(--color-accent); border: 1px solid var(--color-accent); transition: background-color var(--dur-short) var(--ease-out); }
+.yt-facade__button:hover .yt-facade__play svg, .yt-facade__button:focus-visible .yt-facade__play svg { background: var(--color-focus); }
+.yt-facade iframe { width: 100%; height: 100%; border: 0; display: block; }
