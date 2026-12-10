@@ -46,8 +46,9 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=20261205b" sizes="180x180">
     <link rel="stylesheet" href="/tokens.css">
     <link rel="stylesheet" href="/base.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -113,12 +114,12 @@
             </div>
             <div class="flex flex-col md:items-end gap-4">
                 <div class="flex flex-wrap items-center gap-6">
-                    <a href="https://www.youtube.com/@geotian" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">YouTube</a>
-                    <a href="https://www.facebook.com/teddy3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Facebook</a>
-                    <a href="https://www.instagram.com/td3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Instagram</a>
-                    <a href="https://www.threads.net/@td3small" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Threads</a>
-                    <a href="https://x.com/geotian" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">X</a>
-                    <a href="https://discord.gg/6kTH5nkwx" target="_blank" class="text-muted hover:text-accent transition-colors text-sm font-medium">Discord</a>
+                    <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">YouTube</a>
+                    <a href="https://www.facebook.com/teddy3small" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">Facebook</a>
+                    <a href="https://www.instagram.com/td3small" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">Instagram</a>
+                    <a href="https://www.threads.net/@td3small" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">Threads</a>
+                    <a href="https://x.com/geotian" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">X</a>
+                    <a href="https://discord.gg/6kTH5nkwx" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors text-sm font-medium">Discord</a>
                 </div>
                 <div class="flex items-center gap-6 mt-2">
                     <a href="/fun.html" class="text-muted hover:text-ink transition-colors text-sm font-medium">街頭運勢遊戲</a>
@@ -141,6 +142,19 @@
             });
             document.addEventListener('click', function (event) {
                 if (nav.hasAttribute('open') && !nav.contains(event.target)) nav.removeAttribute('open');
+            });
+
+            document.querySelectorAll('.yt-facade').forEach(function (el) {
+                var btn = el.querySelector('button');
+                if (!btn) return;
+                btn.addEventListener('click', function () {
+                    var iframe = document.createElement('iframe');
+                    iframe.src = 'https://www.youtube-nocookie.com/embed/' + el.getAttribute('data-video-id') + '?autoplay=1&rel=0';
+                    iframe.title = (btn.getAttribute('aria-label') || '').replace('播放影片：', '');
+                    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    iframe.allowFullscreen = true;
+                    el.replaceChildren(iframe);
+                });
             });
         })();
     </script>
