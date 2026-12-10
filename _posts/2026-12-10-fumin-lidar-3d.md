@@ -19,8 +19,6 @@ popular: false
 
 ![](/assets/posts/307776_0.jpg)
 
-![](/assets/posts/%E6%B0%B4%E6%B3%A5%E5%9C%B0.jpg)
-
 ## 這個專案怎麼做
 
 整個專案的點雲資料約 2,755 萬個點。我用 Grok bots 處理高斯潑濺（Gaussian Splatting）資料，再由 Grok 與 Cursor 共同建立 3D 線上專案，主要檔案壓在 100MB 以下，全部公開放在網路上，不需要安裝任何軟體，點開連結就能逛。
