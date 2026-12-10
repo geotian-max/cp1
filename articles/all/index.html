@@ -26,7 +26,7 @@ description: 林柏勛全部專欄文章列表，依日期整理人本交通、�
             <div class="flex gap-4">
                 {% if post_item.cover_image %}
                 <a href="{{ post_item.url }}" class="shrink-0 block w-20 h-20 md:w-28 md:h-28 border border-rule bg-paper-3 overflow-hidden">
-                    <img src="{{ post_item.cover_image }}" alt="" class="w-full h-full object-cover object-top">
+                    <img src="{{ post_item.cover_image }}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                 </a>
                 {% endif %}
                 <div class="min-w-0 flex-1">
