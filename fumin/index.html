@@ -165,7 +165,7 @@
 <div id="walkhint">點畫面開始，WASD 移動、滑鼠轉頭、Shift 快走、Esc 釋放滑鼠</div>
 <div id="joy"><i></i></div>
 <div id="stats"><span id="pts">載入中…</span><br><span id="credit">光達點雲掃描・製作者／林柏勛辦公室</span></div>
-<div id="loading">載入中…</div>
+<div id="loading" role="status" aria-live="polite"><span>載入中…</span></div>
 
 <script type="module">
   import * as THREE from "./libs/three.js/build/three.module.js";
@@ -694,14 +694,21 @@
     setMode("walk");
     const hideLoading = () => {
       const n = pc && pc.numVisiblePoints || 0;
-      // 整檔回退時下載很久；點出現前維持載入中，避免停在 0 點。
-      if(window.__pcBusy || (window.__pcUsedFull && n <= 0)){
+      // 點雲已開始渲染就收起載入畫面；__pcBusy 在串流期間可能長時間為 true，
+      // 不再用它擋住已可操作的畫面。整檔回退且尚無任何點時才繼續等待。
+      if(window.__pcUsedFull && n <= 0 && !window.__pcBusy){
+        setTimeout(hideLoading, 400);
+        return;
+      }
+      if(n <= 0 && window.__pcBusy){
         setTimeout(hideLoading, 400);
         return;
       }
       $("loading").classList.add("done");
     };
     setTimeout(hideLoading, 600);
+    // 保險絲：最遲 20 秒收起載入畫面，避免任何旗標卡住讓訪客面對空白等待。
+    setTimeout(() => $("loading").classList.add("done"), 20000);
   }
 
   const cloudParam = new URLSearchParams(location.search).get("cloud");
@@ -718,6 +725,10 @@
   fetch("data/ground.json").then(r => r.json()).then(j => {
     j.z = Int16Array.from(j.z);
     ground = j; groundReady = true; maybeStart();
+  }).catch(err => {
+    // 地面資料失敗時仍讓點雲先顯示，不要卡在載入畫面。
+    console.warn("ground.json load failed", err);
+    groundReady = true; maybeStart();
   });
 
   new THREE.TextureLoader().load("data/ground.jpg", tex => {
