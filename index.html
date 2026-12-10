@@ -251,11 +251,14 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
             <h2 class="font-display text-4xl md:text-5xl mb-6">訂閱電子報</h2>
             <p class="text-muted text-lg mb-10">每月定期發送政策重點摘要與在地資訊，政策控的心頭好。</p>
             
-            <form action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify" method="POST" target="popupwindow" onsubmit="window.open('','popupwindow','scrollbars=yes,width=800,height=600'); return true;" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input type="text" name="name" placeholder="您的姓名" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
-                <input type="email" name="email" placeholder="電子信箱" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
+            <form action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify" method="POST" target="popupwindow" onsubmit="window.open('','popupwindow','scrollbars=yes,width=800,height=600'); return true;" aria-label="訂閱電子報" aria-describedby="newsletter-note" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <label class="visually-hidden" for="newsletter-name">您的姓名</label>
+                <input type="text" id="newsletter-name" name="name" placeholder="您的姓名" autocomplete="name" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
+                <label class="visually-hidden" for="newsletter-email">電子信箱</label>
+                <input type="email" id="newsletter-email" name="email" placeholder="電子信箱" autocomplete="email" inputmode="email" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
                 <button type="submit" class="btn btn--primary py-3 px-8">訂閱</button>
             </form>
+            <p id="newsletter-note" class="text-sm text-muted mt-4">送出後請到信箱點確認信，才算完成訂閱。電子信箱只用於寄送電子報，可隨時取消訂閱。</p>
         </div>
     </section>
 </main>
