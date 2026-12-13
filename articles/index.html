@@ -57,7 +57,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
                 {% endif %}
                 {% if featured.tags and featured.tags.size > 0 %}
                 <div class="flex flex-wrap gap-2 mb-2">
-                    {% for tag in featured.tags %}
+                    {% for tag in featured.tags limit: 4 %}
                     <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
                     {% endfor %}
                 </div>
