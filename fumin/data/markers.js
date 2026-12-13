@@ -36,41 +36,74 @@
    地面高度可查 data/ground.json（1 公尺格網）；
    標籤的 z 值建議取「該處地面高度 + 2」左右，讓標籤浮在半空。
 
-   標題以「範例 / Sample」開頭的是示範資料，可直接修改或刪除。
+   目前資料為站主自行標註的地點；boxes 目前為空陣列，需要時再依上方格式新增。
    ============================================================ */
 
 window.FUMIN_MARKERS = {
   annotations: [
     {
-      id: "sample-entrance",
-      position: [-28, -40, 0.6],
-      title: { zh: "範例・公園入口", en: "Sample · Park entrance" },
-      description: {
-        zh: "這是一張示範卡片。把 markers.js 裡的座標換成你想要的點，再修改這段文字。",
-        en: "This is a sample card. Edit the coordinates and this text in markers.js."
-      },
-      view: { position: [-42, -56, 7], target: [-28, -40, 0.6] }
+      id: "clock-pavilion",
+      position: [-11, -10.71, 3.04],
+      title: { zh: "有時鐘的涼亭", en: "Pavilion with a clock" },
+      view: { position: [-9.76, -8.55, 0.75], target: [-10.12, -9.19, 1.43] }
     },
     {
-      id: "sample-lawn",
-      position: [2, 30, 0.6],
-      size: 1.2,
-      title: { zh: "範例・中央草坪", en: "Sample · Central lawn" },
-      description: {
-        zh: "第二張示範卡片：點標題會飛到設定的視角，說明文字會跟著右上角的語言切換。",
-        en: "Second sample card: click the title to fly to its view; text follows the language toggle."
-      },
-      view: { position: [-12, 16, 7], target: [2, 30, 0.6] }
+      id: "wetland-frog-pond",
+      position: [-0.52, 6.87, 0.05],
+      title: { zh: "濕地青蛙池", en: "Wetland frog pond" },
+      description: { zh: "但被強制都更", en: "Lost to a forced urban renewal" },
+      view: { position: [-3.07, 2.69, 1.16], target: [-2.56, 3.52, 0.94] }
+    },
+    {
+      id: "storage-space",
+      position: [6.64, 7.75, 3.27],
+      title: { zh: "儲物空間", en: "Storage space" },
+      description: { zh: "這裡面是儲物空間，沒有人進去過", en: "It's a storage room inside. No one has ever been in." },
+      view: { position: [-5.43, 15.73, 0.28], target: [-4.61, 15.19, 0.48] }
+    },
+    {
+      id: "eel-sighting",
+      position: [30.66, 50.45, -0.5],
+      title: { zh: "鱸鰻目擊處", en: "Giant mottled eel sighting" },
+      description: { zh: "曾目擊兩隻鱸鰻個體，至今下落不明", en: "Two eels were once seen here. Their whereabouts are still unknown." },
+      view: { position: [30.23, 48.29, 1.66], target: [30.37, 49, 0.96] }
+    },
+    {
+      id: "compressor-vent",
+      position: [58.42, 87.18, 0.85],
+      title: { zh: "壓縮機出風口", en: "Compressor exhaust vent" },
+      view: { position: [58.74, 86.45, 1.92], target: [58.51, 87, 1.12] }
+    },
+    {
+      id: "tree-frog-pond",
+      position: [55.9, 84.01, 0.61],
+      title: { zh: "有小雨蛙的青蛙池", en: "Frog pond with tiny tree frogs" },
+      view: { position: [56.73, 84.69, 1.63], target: [56.17, 84.23, 0.94] }
+    },
+    {
+      id: "basement-entrance",
+      position: [52.87, 91.6, 1.13],
+      title: { zh: "通往地下室的入口", en: "Entrance to the basement" },
+      view: { position: [52.21, 91.37, 1.61], target: [52.98, 91.65, 1.04] }
+    },
+    {
+      id: "butterfly-enclosure",
+      position: [52.64, 88.09, 0.14],
+      title: { zh: "廢棄的蝴蝶生態籠子", en: "Abandoned butterfly enclosure" },
+      view: { position: [52.17, 88.97, 1.86], target: [52.39, 88.54, 0.99] }
+    },
+    {
+      id: "protected-tree",
+      position: [61.85, 81.26, 0.73],
+      title: { zh: "文化局受保護樹木", en: "Protected tree (Taipei Department of Cultural Affairs)" },
+      view: { position: [61.33, 81.86, 1.77], target: [61.73, 81.4, 0.97] }
+    },
+    {
+      id: "observation-box",
+      position: [9.78, 13.69, 0.51],
+      title: { zh: "廢棄生態觀察箱", en: "Abandoned ecology observation box" },
+      view: { position: [10.92, 13.51, 1.61], target: [10.21, 13.62, 0.91] }
     }
   ],
-  boxes: [
-    {
-      id: "sample-area",
-      center: [-12, -18, 0.3],
-      size: [8, 8, 2.5],
-      color: "#b8925f",
-      opacity: 0.18,
-      label: { zh: "範例・活動區域", en: "Sample · Activity zone" }
-    }
-  ]
+  boxes: []
 };
