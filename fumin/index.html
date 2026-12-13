@@ -85,6 +85,25 @@
   #lang button+button{border-left:1px solid var(--line);}
   #lang button.on{color:var(--accent);background:rgba(184,146,95,.12);}
   #lang button:hover{color:var(--fg);}
+  /* 標記：Potree Annotation 樣式覆寫（資料見 data/markers.js） */
+  .annotation{opacity:1;padding:0;font-family:inherit;}
+  .annotation-titlebar{color:var(--fg);background:rgba(12,11,10,.85);border:1px solid var(--line);
+    border-radius:999px;padding:2px 12px;font-size:15px;letter-spacing:.06em;}
+  .annotation-titlebar:hover{border-color:var(--accent);}
+  .annotation-label{color:inherit;font-family:inherit;font-weight:400;line-height:1.9;}
+  .annotation-description{color:var(--fg);background:rgba(12,11,10,.9);border:1px solid var(--line);
+    border-radius:6px;padding:10px 14px;margin:6px 0 0;width:auto;max-width:min(460px,80vw);
+    font-size:14px;line-height:1.8;font-weight:400;text-align:left;}
+  .annotation-description-close{filter:none;opacity:.6;}
+  /* 方框標籤（點方框顯示） */
+  #boxTip{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:26;display:none;
+    box-sizing:border-box;max-width:min(480px,calc(100vw - 20px));
+    background:rgba(12,11,10,.85);backdrop-filter:blur(6px);border:1px solid var(--line);
+    border-radius:6px;padding:10px 16px;font-size:16px;line-height:1.7;}
+  #boxTip .t{color:var(--accent);letter-spacing:.08em;}
+  #boxTip .x{appearance:none;background:transparent;border:0;color:var(--dim);font:inherit;
+    font-size:16px;cursor:pointer;padding:0 0 0 12px;}
+  #boxTip .x:hover{color:var(--accent);}
   @media (max-width:640px){
     #title{left:10px;top:10px;padding:14px 16px;}
     #title h1{font-size:min(32px, 5.2vw);white-space:nowrap;} #panel{left:10px;top:160px;width:min(496px, calc(100vw - 20px));font-size:24px;max-height:max(140px, calc(100vh - 510px));} #hint{display:none;}
@@ -115,6 +134,7 @@
 <script src="libs/pointcloud-fetch.js"></script>
 <script src="build/potree/potree.js"></script>
 <script src="libs/plasio/js/laslaz.js"></script>
+<script src="data/markers.js"></script>
 
 <div id="potree_render_area"></div>
 <div id="lang" role="group" aria-label="語言">
@@ -315,6 +335,7 @@
     }else{
       hintEl.textContent = en ? EN.walkFull : zhText.walkhint;
     }
+    if(typeof window.__applyMarkerTexts === "function") window.__applyMarkerTexts();
   }
   function hintStrings(){
     if(uiLang === "en") return {touch: EN.walkTouch, min: EN.walkMin, full: EN.walkFull};
@@ -693,6 +714,107 @@
     joy.addEventListener("pointerup", end); joy.addEventListener("pointercancel", end);
   })();
 
+  /* ---------- 標記與方框（資料：data/markers.js；載入失敗或為空時完全不作用） ---------- */
+  (function initMarkers(){
+    const data = window.FUMIN_MARKERS;
+    if(!data || typeof data !== "object") return;
+    const annData = Array.isArray(data.annotations) ? data.annotations.filter(a => a && a.position) : [];
+    const boxData = Array.isArray(data.boxes) ? data.boxes.filter(b => b && b.center && b.size) : [];
+    if(!annData.length && !boxData.length) return;
+    const langText = (obj, fb) => obj ? (uiLang === "en" ? obj.en : obj.zh) : fb;
+
+    /* 等點雲載入完成再掛標記，避免標籤浮在載入畫面上 */
+    window.__onCloudReady = mount;
+
+    function mount(){
+      /* 註解卡片：Potree 內建 Annotation，點標題飛到設定的視角 */
+      const annotations = annData.map(a => {
+        const ann = new Potree.Annotation({
+          title: langText(a.title, a.id),
+          position: a.position,
+          cameraPosition: a.view ? a.view.position : undefined,
+          cameraTarget: a.view ? a.view.target : undefined
+        });
+        ann.description = langText(a.description, "");
+        ann.addEventListener("click", () => {
+          // 步行視角下 view.position 每幀被覆寫，飛行補間無效；先切到環繞視角再讓內建補間接管
+          if(mode === "walk" && a.view) setMode("orbit");
+        });
+        viewer.scene.annotations.add(ann);
+        return {a, ann};
+      });
+
+      /* 半透明方框：BoxGeometry + MeshBasicMaterial（depthWrite 關閉）+ EdgesGeometry 外框 */
+      const boxMeshes = boxData.map(b => {
+        const geo = new THREE.BoxGeometry(b.size[0], b.size[1], b.size[2]);
+        const color = new THREE.Color(b.color || "#b8925f");
+        const opa = clamp(b.opacity == null ? 0.25 : b.opacity, 0, 1);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+          color: color, transparent: true, opacity: opa, depthWrite: false, side: THREE.DoubleSide
+        }));
+        mesh.position.set(b.center[0], b.center[1], b.center[2]);
+        mesh.renderOrder = 1;
+        mesh.add(new THREE.LineSegments(
+          new THREE.EdgesGeometry(geo),
+          new THREE.LineBasicMaterial({color: color, transparent: true, opacity: Math.min(1, opa * 3 + 0.25), depthWrite: false})
+        ));
+        viewer.scene.scene.add(mesh);
+        return {b, mesh};
+      });
+
+      /* 點方框顯示標籤（滑鼠幾乎沒移動才算點擊，不干擾拖曳） */
+      let boxTip = null, tipEntry = null;
+      function fillBoxTip(){
+        if(!boxTip || !tipEntry) return;
+        boxTip.querySelector(".t").textContent = langText(tipEntry.b.label, tipEntry.b.id);
+      }
+      function showBoxTip(entry){
+        tipEntry = entry;
+        if(!boxTip){
+          boxTip = document.createElement("div");
+          boxTip.id = "boxTip";
+          boxTip.setAttribute("role", "status");
+          const t = document.createElement("span"); t.className = "t";
+          const x = document.createElement("button");
+          x.type = "button"; x.className = "x"; x.textContent = "✕";
+          x.addEventListener("click", () => { boxTip.style.display = "none"; tipEntry = null; });
+          boxTip.appendChild(t); boxTip.appendChild(x);
+          document.body.appendChild(boxTip);
+        }
+        fillBoxTip();
+        boxTip.style.display = "block";
+      }
+      let downX = 0, downY = 0;
+      area.addEventListener("pointerdown", e => { downX = e.clientX; downY = e.clientY; });
+      area.addEventListener("click", e => {
+        if(!boxMeshes.length) return;
+        if(Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+        if(e.target && e.target.closest && e.target.closest(".annotation")) return;
+        const el = viewer.renderer.domElement;
+        const r = el.getBoundingClientRect();
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(
+          ((e.clientX - r.left) / r.width) * 2 - 1,
+          -((e.clientY - r.top) / r.height) * 2 + 1
+        ), viewer.scene.getActiveCamera());
+        const hits = ray.intersectObjects(boxMeshes.map(o => o.mesh), false);
+        if(hits.length) showBoxTip(boxMeshes.find(o => o.mesh === hits[0].object) || boxMeshes[0]);
+      });
+
+      /* 語系切換時更新文字（由 applyTexts 呼叫） */
+      window.__applyMarkerTexts = function(){
+        for(const {a, ann} of annotations){
+          const t = langText(a.title, a.id);
+          if(ann.title !== t) ann.title = t;
+          const d = langText(a.description, "");
+          if(ann.description !== d) ann.description = d;
+        }
+        fillBoxTip();
+      };
+      window.__applyMarkerTexts();
+    }
+  })();
+
   /* ---------- 載入資料 ---------- */
   let pcReady = false, groundReady = false, texReady = false;
   function maybeStart(){
@@ -728,6 +850,7 @@
     viewer.scene.addPointCloud(pc);
     applyMaterial();
     pcReady = true; maybeStart();
+    if(typeof window.__onCloudReady === "function") window.__onCloudReady();
   });
 
   fetch("data/ground.json").then(r => r.json()).then(j => {
@@ -856,6 +979,96 @@
       size: pc ? pc.material.size : null
     };
   };
+
+  /* ---------- 取點模式（僅在網址帶 ?pick=1 時啟用：不建立任何 DOM，也不攔事件） ---------- */
+  if(new URLSearchParams(location.search).get("pick") === "1"){
+    const pickStyle = document.createElement("style");
+    pickStyle.textContent = `
+      #pickPanel{position:fixed;right:16px;top:64px;z-index:30;width:min(400px,calc(100vw - 24px));
+        box-sizing:border-box;background:rgba(12,11,10,.85);backdrop-filter:blur(6px);
+        border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
+      #pickPanel .head{display:flex;justify-content:space-between;align-items:center;color:var(--accent);
+        letter-spacing:.12em;font-size:14px;}
+      #pickPanel .head button{background:transparent;color:var(--fg);border:1px solid var(--line);
+        border-radius:4px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer;}
+      #pickPanel .head button:hover{border-color:var(--accent);color:var(--accent);}
+      #pickPanel pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-all;color:var(--fg);
+        background:#16140f;border:1px solid var(--line);border-radius:4px;padding:8px;
+        font:12px/1.6 Consolas,Menlo,monospace;max-height:180px;overflow:auto;}
+      #pickPanel .st{margin-top:6px;color:var(--dim);font-size:12px;line-height:1.5;}
+      @media (max-width:640px){#pickPanel{right:10px;top:275px;}}`;
+    document.head.appendChild(pickStyle);
+    const pickPanel = document.createElement("div");
+    pickPanel.id = "pickPanel";
+    const pickPre = document.createElement("pre");
+    pickPre.textContent = uiLang === "en" ? "Click a point in the cloud…" : "在點雲上點一下…";
+    const pickSt = document.createElement("div"); pickSt.className = "st";
+    const pickCopy = document.createElement("button");
+    pickCopy.type = "button";
+    pickCopy.textContent = "copy";
+    const pickHead = document.createElement("div"); pickHead.className = "head";
+    const pickTitle = document.createElement("span");
+    pickTitle.textContent = uiLang === "en" ? "PICK MODE (?pick=1)" : "取點模式（?pick=1）";
+    pickHead.appendChild(pickTitle); pickHead.appendChild(pickCopy);
+    pickPanel.appendChild(pickHead); pickPanel.appendChild(pickPre); pickPanel.appendChild(pickSt);
+    document.body.appendChild(pickPanel);
+
+    let pickSnippet = "";
+    function pickCopyNow(){
+      if(!pickSnippet) return;
+      const done = () => { pickSt.textContent = uiLang === "en" ? "Copied to clipboard." : "已複製到剪貼簿"; };
+      const fail = () => {
+        try{
+          const ta = document.createElement("textarea");
+          ta.value = pickSnippet;
+          ta.style.cssText = "position:fixed;left:-9999px;top:0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if(ok){ done(); return; }
+        }catch(err){}
+        pickSt.textContent = uiLang === "en"
+          ? "Copy failed — select the text above manually."
+          : "複製失敗，請手動選取上方文字複製";
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(pickSnippet).then(done, fail);
+      }else{
+        fail();
+      }
+    }
+    pickCopy.addEventListener("click", pickCopyNow);
+
+    let pickDown = [0, 0];
+    area.addEventListener("pointerdown", e => { pickDown = [e.clientX, e.clientY]; });
+    // 在 document 捕獲階段攔下畫面內的點擊：避免取點時觸發步行視角的滑鼠指標鎖定
+    document.addEventListener("click", e => {
+      const t = e.target;
+      if(!(t === area || (t && area.contains(t)))) return;
+      if(t.closest && t.closest(".annotation")) return;
+      e.stopPropagation();
+      if(Math.hypot(e.clientX - pickDown[0], e.clientY - pickDown[1]) > 6) return;
+      const el = viewer.renderer.domElement;
+      const r = el.getBoundingClientRect();
+      const hit = Potree.Utils.getMousePointCloudIntersection(
+        {x: e.clientX - r.left, y: e.clientY - r.top},
+        viewer.scene.getActiveCamera(), viewer, viewer.scene.pointclouds);
+      if(!hit){
+        pickSt.textContent = uiLang === "en" ? "No point under the cursor." : "游標下沒有點";
+        return;
+      }
+      const v = viewer.scene.view;
+      const tgt = v.getPivot();
+      const f = n => Math.round(n * 100) / 100;
+      const arr = vec => "[" + vec.map(f).join(",") + "]";
+      pickSnippet = "{ position:" + arr([hit.location.x, hit.location.y, hit.location.z])
+        + ", view:{position:" + arr([v.position.x, v.position.y, v.position.z])
+        + ",target:" + arr([tgt.x, tgt.y, tgt.z]) + "} }";
+      pickPre.textContent = pickSnippet;
+      pickCopyNow();
+    }, true);
+  }
 </script>
 </body>
 </html>
