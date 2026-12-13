@@ -77,6 +77,29 @@
             }
         }
     </script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JVQXRYP4WK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JVQXRYP4WK');
+    </script>
+    <script>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.href || '';
+        if (href.indexOf('kusdom.com') !== -1) gtag('event', 'shop_click', { link_url: href });
+        else if (href.indexOf('open.spotify.com') !== -1 || href.indexOf('soundon.fm') !== -1) gtag('event', 'podcast_click', { link_url: href });
+      });
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.action && f.action.indexOf('newsleopard.com') !== -1 && typeof gtag === 'function') {
+          gtag('event', 'newsletter_signup');
+        }
+      }, true);
+    </script>
 </head>
 <body class="bg-paper text-ink font-body antialiased selection:bg-accent/25 overflow-x-clip">
     <header class="border-b border-rule bg-paper-2 sticky top-0 z-50">
