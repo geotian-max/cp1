@@ -36,7 +36,7 @@ description: 林柏勛全部專欄文章列表，依日期整理人本交通、�
                     </h2>
                     {% if post_item.tags and post_item.tags.size > 0 %}
                     <div class="flex flex-wrap gap-2 mb-2">
-                        {% for tag in post_item.tags %}
+                        {% for tag in post_item.tags limit: 4 %}
                         <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
                         {% endfor %}
                     </div>
