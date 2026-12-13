@@ -112,9 +112,9 @@ window.FUMIN_MARKERS = {
     },
     {
       id: "construction-materials",
-      position: [-7.46, -17.43, -1.04],
+      position: [51.28, 142.69, -0.43],
       title: { zh: "施工物料", en: "Construction materials" },
-      view: { position: [-8.05, -17.75, 0.51], target: [-7.69, -17.97, -0.4] }
+      view: { position: [51.38, 141.97, 0], target: [51.23, 142.81, -0.52] }
     }
   ],
   boxes: []
