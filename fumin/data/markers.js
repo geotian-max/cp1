@@ -103,6 +103,18 @@ window.FUMIN_MARKERS = {
       position: [9.78, 13.69, 0.51],
       title: { zh: "廢棄生態觀察箱", en: "Abandoned ecology observation box" },
       view: { position: [10.92, 13.51, 1.61], target: [10.21, 13.62, 0.91] }
+    },
+    {
+      id: "taiwan-barbet-picture",
+      position: [-7.48, -18.11, -0.95],
+      title: { zh: "五色鳥圖片", en: "Taiwan barbet picture" },
+      view: { position: [-8.05, -17.75, 0.51], target: [-7.69, -17.97, -0.4] }
+    },
+    {
+      id: "construction-materials",
+      position: [-7.46, -17.43, -1.04],
+      title: { zh: "施工物料", en: "Construction materials" },
+      view: { position: [-8.05, -17.75, 0.51], target: [-7.69, -17.97, -0.4] }
     }
   ],
   boxes: []
