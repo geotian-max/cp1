@@ -12,6 +12,7 @@
        position: [x, y, z],              // 標籤錨點（公園坐標，單位公尺）
        title:       { zh: "中文標題", en: "English title" },
        description: { zh: "中文說明", en: "English description" },
+       size: 1,                          // 卡片大小倍率，預設 1；越大越大，範圍 0.3～3；卡片會依距離自動近大遠小
        view: {                          // 可省略；點標題時相機會飛到這個視角
          position: [x, y, z],           // 相機位置
          target:   [x, y, z]            // 注視點
@@ -53,6 +54,7 @@ window.FUMIN_MARKERS = {
     {
       id: "sample-lawn",
       position: [2, 30, 0.6],
+      size: 1.2,
       title: { zh: "範例・中央草坪", en: "Sample · Central lawn" },
       description: {
         zh: "第二張示範卡片：點標題會飛到設定的視角，說明文字會跟著右上角的語言切換。",
