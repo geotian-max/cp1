@@ -13,6 +13,16 @@ popular: false
 ---
 座標民生社區，富民生態公園正在施工，公園裡的樹木、地景與步道都會改變。在怪手進場之前，我先把施工前的公園「掃」下來，做成一個任何人都能打開瀏覽器走進去的 3D 線上專案。
 
+<div style="border:1px solid #d8d2c4;background:#f4f1ea;padding:20px;margin:28px 0;">
+<p style="margin:0 0 8px;font-size:20px;font-weight:700;">先看影片：用鍵盤逛一座公園</p>
+<p style="margin:0 0 16px;line-height:1.7;">這一篇的完整版做成了影片。施工前的富民生態公園，我把整座公園掃下來，在 YouTube 講給你看：《台北冷芝士》S3E1。頻道正在衝刺 1,000 訂閱的盈利門檻，每週二、週五有新集數，訂閱就是最直接的支持。</p>
+<a href="https://youtu.be/746MSBLD4aY" target="_blank" rel="noopener noreferrer" style="display:block;margin:0 0 16px;"><img src="https://i.ytimg.com/vi/746MSBLD4aY/maxresdefault.jpg" alt="在 YouTube 看：用鍵盤逛一座公園，富民生態公園施工前掃描" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid #d8d2c4;"></a>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:12px;">
+<a href="https://youtu.be/746MSBLD4aY" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="padding:12px 24px;">在 YouTube 看完整版</a>
+<a href="https://www.youtube.com/@geotian?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn" style="padding:12px 24px;">訂閱頻道</a>
+</p>
+</div>
+
 ![#400](/assets/posts/f26659cd8e1f0b33d8348f77d1d9e0162946a2257ca8c0808a351b3b11e6f6a8.jpg)
 
 ## 為什麼要先掃下來
@@ -49,3 +59,5 @@ popular: false
 *本文原刊於林柏勛臉書粉絲專頁，2026 年 12 月 10 日。*  
 
 專案入口：[富民生態公園 3D 線上專案](https://www.teddy4tpe.tw/fumin/)（也可以從網站「數位工具」區塊進入）。
+
+影片版在 YouTube：[用鍵盤逛一座公園：富民生態公園施工前，我把整座公園掃下來了](https://youtu.be/746MSBLD4aY)，看完記得[訂閱頻道](https://www.youtube.com/@geotian?sub_confirmation=1)。
