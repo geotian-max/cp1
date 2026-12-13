@@ -36,7 +36,7 @@
     </script>
     {% elsif canonical_path == '/' %}
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"description":{{ meta_description | jsonify }},"inLanguage":"zh-TW"},{"@type":"Person","name":"林柏勛","alternateName":"Teddy Lin","url":{{ '/' | absolute_url | jsonify }},"image":{{ '/images/profile-square.jpg' | absolute_url | jsonify }},"sameAs":["https://www.youtube.com/@geotian","https://www.facebook.com/teddy3small","https://www.instagram.com/td3small","https://www.threads.net/@td3small","https://x.com/geotian","https://open.spotify.com/show/6C8djscRJLTHDq7HH40Yrg"]}]}
+    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"description":{{ meta_description | jsonify }},"inLanguage":"zh-TW"},{"@type":"Person","name":"林柏勛","alternateName":["Teddy Lin","素樸勛"],"url":{{ '/' | absolute_url | jsonify }},"image":{{ '/images/profile-square.jpg' | absolute_url | jsonify }},"sameAs":["https://www.youtube.com/@geotian","https://www.facebook.com/teddy3small","https://www.instagram.com/td3small","https://www.threads.net/@td3small","https://x.com/geotian","https://open.spotify.com/show/6C8djscRJLTHDq7HH40Yrg"]}]}
     </script>
     {% endif %}
     <link rel="icon" href="/images/favicon.svg?v=20261205b" type="image/svg+xml">
