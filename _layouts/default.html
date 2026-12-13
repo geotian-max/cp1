@@ -16,6 +16,10 @@
     {% assign meta_description = page.description | default: page.summary | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
     {% assign meta_image = page.og_image | default: page.cover_image | default: '/images/og-share.jpg' %}
     <meta name="description" content="{{ meta_description | escape }}">
+    {% if page.tags and page.tags.size > 0 %}
+    <meta name="keywords" content="{{ page.tags | join: ', ' | escape }}">
+    {% for tag in page.tags %}<meta property="article:tag" content="{{ tag | escape }}">
+    {% endfor %}{% endif %}
     <meta property="og:site_name" content="{{ site.title | escape }}">
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{{ meta_title | escape }}">
@@ -32,7 +36,7 @@
     <meta name="twitter:image" content="{{ meta_image | absolute_url }}">
     {% if page.layout == 'post' %}
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ meta_description | jsonify }},"image":{{ meta_image | absolute_url | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"author":{"@type":"Person","name":"林柏勛","url":{{ '/' | absolute_url | jsonify }}},"mainEntityOfPage":{{ canonical_path | absolute_url | jsonify }}}
+    {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"keywords":{{ page.tags | join: ', ' | jsonify }},"description":{{ meta_description | jsonify }},"image":{{ meta_image | absolute_url | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"author":{"@type":"Person","name":"林柏勛","url":{{ '/' | absolute_url | jsonify }}},"mainEntityOfPage":{{ canonical_path | absolute_url | jsonify }}}
     </script>
     {% elsif canonical_path == '/' %}
     <script type="application/ld+json">
