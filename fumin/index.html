@@ -97,6 +97,10 @@
     border-radius:6px;padding:10px 14px;margin:6px 0 0;width:auto;max-width:min(460px,80vw);
     font-size:14px;line-height:1.8;font-weight:400;text-align:left;}
   .annotation-description-close{filter:none;opacity:.6;}
+  /* 太遠時收成小點（.ann-far 由 update 事件切換），走近再展開成字卡 */
+  .annotation.ann-far{--ann-s:1 !important;}
+  .annotation.ann-far .annotation-titlebar{width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--accent);border:2px solid rgba(12,11,10,.85);box-shadow:0 0 0 1px rgba(184,146,95,.5);overflow:hidden;}
+  .annotation.ann-far .annotation-label,.annotation.ann-far .annotation-description{display:none !important;}
   /* 方框標籤（點方框顯示） */
   #boxTip{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:26;display:none;
     box-sizing:border-box;max-width:min(480px,calc(100vw - 20px));
@@ -748,9 +752,9 @@
 
       /* 卡片依距離縮放（近大遠小）：以錨點釘為中心，只寫 --ann-s，值變了才動樣式 */
       if(annotations.length){
-        const ANN_REF = 15;
+        const ANN_REF = 15, ANN_FAR = 30, ANN_NEAR = 26;
         const tmpV = new THREE.Vector3();
-        const annScale = annotations.map(e => ({a: e.a, ann: e.ann, el: null, last: null}));
+        const annScale = annotations.map(e => ({a: e.a, ann: e.ann, el: null, last: null, far: false}));
         viewer.addEventListener("update", () => {
           const narrow = window.innerWidth <= 640;
           const min = narrow ? 0.5 : 0.55, max = narrow ? 1.25 : 1.6;
@@ -759,7 +763,15 @@
             if(!e.ann.display) continue;
             tmpV.copy(e.ann.position).add(e.ann.offset);
             const size = (typeof e.a.size === "number" && isFinite(e.a.size)) ? clamp(e.a.size, 0.3, 3) : 1;
-            const s = clamp(ANN_REF / Math.max(cam.position.distanceTo(tmpV), 1e-6), min, max) * size;
+            const dist = cam.position.distanceTo(tmpV);
+            /* 遲滯：超過 ANN_FAR 收成點，回到 ANN_NEAR 以內才展開，避免邊界閃爍 */
+            const far = e.far ? dist > ANN_NEAR : dist > ANN_FAR;
+            if(far !== e.far){
+              e.far = far;
+              if(!e.el) e.el = e.ann.domElement[0];
+              e.el.classList.toggle("ann-far", far);
+            }
+            const s = clamp(ANN_REF / Math.max(dist, 1e-6), min, max) * size;
             const sv = s.toFixed(2);
             if(sv !== e.last){
               e.last = sv;
