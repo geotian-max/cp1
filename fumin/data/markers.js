@@ -56,10 +56,10 @@ window.FUMIN_MARKERS = {
     },
     {
       id: "storage-space",
-      position: [6.64, 7.75, 3.27],
+      position: [-2.89, 14.05, 0.58],
       title: { zh: "儲物空間", en: "Storage space" },
       description: { zh: "這裡面是儲物空間，沒有人進去過", en: "It's a storage room inside. No one has ever been in." },
-      view: { position: [-5.43, 15.73, 0.28], target: [-4.61, 15.19, 0.48] }
+      view: { position: [-4.54, 14.26, 0.96], target: [-3.58, 14.13, 0.73] }
     },
     {
       id: "eel-sighting",
