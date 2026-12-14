@@ -1,9 +1,12 @@
 ---
+last_modified_at: 2026-12-14
 title: 【2026年政見】讓水有地方去，也讓人有地方散步：河道再現與城市永續
 slug: urban-sustainability
 date: 2026-11-28
 summary: 城市永續要面對的，是雨水沒有去處、綠帶被水泥取代，以及學校與社區是否真的為災害做好準備。我主張落實城市水撲滿、推動河道再現，並把防災教育做到公共環境裡。
 cover_image: /assets/posts/1永續.jpg
+cover_archive: true
+og_image: /images/og-share.jpg
 tags:
   - 城市永續
   - 河道再現

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-14
 layout: default
 title: 專欄文章｜林柏勛
 description: 林柏勛的交通與城市政策專欄：人本交通、都市樹木保護、議會監督與城市永續，深度探討與政策評論。
@@ -51,25 +52,28 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
             {% include assign-post-image.html %}
             <div class="featured-flow">
                 {% if card_image and card_image != "" %}
-                <a href="{{ featured.url }}" class="featured-cover">
+                <a href="{{ featured.url }}" class="featured-cover relative">
                     <img src="{{ card_image }}" alt="{{ featured.title }}" fetchpriority="high" decoding="async">
+                    {% if featured.cover_archive %}
+                    <span class="absolute bottom-0 left-0 bg-night text-sand text-[13px] px-2 py-0.5">競選文宣（存檔）</span>
+                    {% endif %}
                 </a>
                 {% endif %}
                 {% if featured.tags and featured.tags.size > 0 %}
                 <div class="flex flex-wrap gap-2 mb-2">
                     {% for tag in featured.tags limit: 4 %}
-                    <span class="uppercase tracking-wider text-xs font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
+                    <span class="uppercase tracking-wider text-[13px] font-medium text-accent border border-rule px-2 py-0.5">{{ tag }}</span>
                     {% endfor %}
                 </div>
                 {% endif %}
-                <h2 class="font-display text-2xl leading-snug max-w-none line-clamp-2">
+                <h2 class="card-title font-display text-2xl leading-snug max-w-none line-clamp-2">
                     <a href="{{ featured.url }}" class="hover:text-accent transition-colors">{{ featured.title }}</a>
                 </h2>
                 <div class="flex items-center gap-2 text-sm text-muted flex-wrap mt-2 mb-3">
                     <span>林柏勛</span>
-                    <span>—</span>
+                    <span>·</span>
                     <time class="measured" datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%Y-%m-%d" }}</time>
-                    <span>—</span>
+                    <span>·</span>
                     <span>閱讀時間 {{ featured_mins }} 分鐘</span>
                 </div>
                 <div class="featured-excerpt-wrap">
@@ -82,7 +86,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
 
         {% if popular_size > 0 %}
         <section class="popular-section" aria-labelledby="popular-heading">
-            <h2 id="popular-heading" class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-4 max-w-none">熱門文章</h2>
+            <h2 id="popular-heading" class="text-[13px] uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-4 max-w-none">熱門文章</h2>
             <div class="popular-grid">
                 {% for post_item in popular_posts %}
                 {% include post-card.html %}
@@ -94,7 +98,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
 
         {% if site.posts.size > 1 %}
         <aside class="articles-aside">
-            <h2 class="text-xs uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-1 max-w-none">最新文章</h2>
+            <h2 class="text-[13px] uppercase tracking-wider text-muted font-medium border-b border-rule pb-3 mb-1 max-w-none">最新文章</h2>
             <div class="flex flex-col">
                 {% assign latest_count = 0 %}
                 {% for post_item in site.posts %}
@@ -107,10 +111,10 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
                     </div>
                     {% endif %}
                     <div class="min-w-0 flex-1">
-                        <time class="measured text-muted text-xs block mb-1">{{ post_item.date | date: "%Y-%m-%d" }}</time>
-                        <h3 class="font-display text-base leading-snug group-hover:text-accent transition-colors line-clamp-2 mb-1">{{ post_item.title }}</h3>
+                        <time class="measured text-muted text-[13px] block mb-1">{{ post_item.date | date: "%Y-%m-%d" }}</time>
+                        <h3 class="card-title font-display text-base leading-snug group-hover:text-accent transition-colors line-clamp-2 mb-1">{{ post_item.title }}</h3>
                         {% if post_item.summary %}
-                        <p class="text-xs text-muted line-clamp-1">{{ post_item.summary | strip_html }}</p>
+                        <p class="text-[13px] text-muted line-clamp-1">{{ post_item.summary | strip_html }}</p>
                         {% endif %}
                     </div>
                 </a>
@@ -144,7 +148,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
 .featured-cover {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     margin: 0 0 1rem;
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
@@ -171,7 +175,7 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
     position: relative;
     overflow: hidden;
     font-size: 1rem;
-    max-height: calc(1.7em * 8);
+    max-height: calc(1.7em * 5);
 }
 .excerpt-fade {
     position: absolute;
@@ -187,26 +191,6 @@ description: 林柏勛的交通與城市政策專欄：人本交通、都市樹�
     display: flex;
     width: max-content;
     margin: 0.75rem auto 0;
-}
-@media (min-width: 1024px) {
-    .featured-cover {
-        float: left;
-        width: 370px;
-        max-width: 50%;
-        height: 410px;
-        aspect-ratio: auto;
-        margin: 0 1.25rem 0.85rem 0;
-    }
-    .featured-flow {
-        position: relative;
-        overflow: hidden;
-        /* leave room for the centered 繼續閱讀 button on a 1280×800 first screen */
-        max-height: min(34.5rem, calc(100vh - 16rem));
-    }
-    .featured-excerpt-wrap {
-        overflow: visible;
-        max-height: none;
-    }
 }
 .popular-section {
     margin-top: 2.5rem;
