@@ -16,9 +16,10 @@
   --color-accent: oklch(49% 0.145 40); --color-accent-ink: oklch(97% 0.02 85); --color-accent-soft: oklch(90% 0.04 50); --color-focus: oklch(49% 0.145 40);
   --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(90% 0.03 245);
   --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(92% 0.035 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(92% 0.04 25);
-  
+  --color-night: #0c0b0a; --color-sand: #d9cfbf; --color-sand-dim: #a79d8c; --color-olive: #5d6130; --color-ochre: #b4832e; --color-charcoal: #2b2926;
+
   --font-display: "Noto Serif TC", serif; --font-body: "Noto Sans TC", sans-serif;
-  --font-outlier: "Geist Mono", monospace;
+  --font-outlier: var(--font-body);
   
   --radius-card: 0px; --radius-pill: 0px; --rule-hair: 1px;
   --shadow-card: none;

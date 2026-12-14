@@ -1,9 +1,10 @@
 ---
+last_modified_at: 2026-12-14
 title: 用 CS 視角逛「舊的」富民生態公園：施工前 LiDAR 點雲 3D 專案
 slug: fumin-lidar-3d
 date: 2026-12-10
 summary: 富民生態公園施工前，我把約 2,755 萬個 LiDAR 點雲做成公開的 3D 線上專案，用 WASD 與滑鼠就能逛「舊的」公園，施工後同角度比對稽查。
-cover_image: /assets/posts/螢幕擷取畫面 2026-11-30 111104.jpg
+cover_image: /assets/posts/fumin-lidar-screenshot-2026-11-30.jpg
 tags:
   - 富民生態公園
   - LiDAR
@@ -54,7 +55,7 @@ popular: false
 
 *Muse 邀請碼：R8UKC9，加入後 48 小時內兌換，雙方各得 10 億代幣：[https://muse.ai/join](https://muse.ai/join)*
 
-![](/assets/posts/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-30%20111104.jpg)
+![](/assets/posts/fumin-lidar-screenshot-2026-11-30.jpg)
 
 *本文原刊於林柏勛臉書粉絲專頁，2026 年 12 月 10 日。*  
 

@@ -158,7 +158,69 @@
             });
         </script>
         <style type="text/css">
-          body {margin: 0; padding: 0; overflow: hidden;}
+          html, body {margin: 0; padding: 0; width: 100%; overflow: hidden;}
+          /* Fixed top navigation bar (44px) */
+          .map-topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 44px;
+            z-index: 9000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 8px;
+            box-sizing: border-box;
+            background: #0c0b0a;
+            border-bottom: 1px solid rgba(217,207,191,.18);
+            color: #d9cfbf;
+            font-family: "Noto Sans TC", system-ui, sans-serif;
+          }
+          .map-topbar a {
+            color: #d9cfbf;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            min-width: 44px;
+            padding: 0 4px;
+            white-space: nowrap;
+          }
+          .map-topbar a:hover { color: #f4ede0; }
+          .map-topbar .map-topbar__left { justify-self: start; }
+          .map-topbar .map-topbar__title {
+            justify-self: center;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+          }
+          .map-topbar .map-topbar__right { justify-self: end; }
+          @media (max-width: 359px) {
+            .map-topbar .map-topbar__right { display: none; }
+          }
+          /* Confine the kepler root to the viewport below the top bar */
+          #app {
+            position: fixed;
+            top: 44px; left: 0; right: 0; bottom: 0;
+            width: 100%;
+            overflow: hidden;
+          }
+          /* Keep kepler legend panel and control column inside the viewport */
+          #app .map-control { right: 8px; }
+          #app .map-control-panel,
+          #app .map-control__panel-content,
+          #app .draggable-legend,
+          #app .fixed-legend {
+            max-width: calc(100vw - 16px);
+          }
+          @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+              animation-duration: .01ms !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: .01ms !important;
+            }
+          }
           #kepler-load-screen {
             position: fixed;
             top: 0; left: 0;
@@ -192,6 +254,40 @@
             line-height: 1.5;
           }
           @keyframes kepler-spin { to { transform: rotate(360deg); } }
+          /* Raise kepler.gl UI text to the 13px floor */
+          #app .map-control-button__locale {
+            font-size: 13px !important;
+          }
+          #app [class*="legend"],
+          #app [class*="legend"] * {
+            font-size: 13px !important;
+          }
+          #app .legend--layer_name,
+          #app .legend--layer__title,
+          #app .legend--header,
+          #app .legend-header {
+            font-size: 13px !important;
+          }
+          #app .attrition-logo,
+          #app .attrition-link,
+          #app .mapboxgl-ctrl-attrib,
+          #app .maplibregl-ctrl-attrib,
+          #app .maplibregl-ctrl-attrib a {
+            font-size: 13px !important;
+          }
+          #kepler-load-screen .kepler-load-label {
+            font-size: 13px !important;
+          }
+          #app .map-scale,
+          #app .map-scale text,
+          #app .mapboxgl-ctrl-scale,
+          #app .maplibregl-ctrl-scale {
+            font-size: 13px !important;
+          }
+          .map-control__panel-header, .map-control__panel-header span { font-size: 13px !important; }
+          .maplibre-attribution-container, .maplibre-attribution-container *, .attrition-link, .attrition-link a, .attrition-link .pipe-separator { font-size: 13px !important; }
+          /* Loading text ("載入中…") lives in kepler's data-loading-dialog container */
+          #app .data-loading-dialog, #app .data-loading-dialog * { font-size: 13px !important; }
         </style>
 
         <!--MapBox token-->
@@ -218,6 +314,11 @@
     </script>
 </head>
       <body>
+        <nav class="map-topbar" aria-label="網站導覽">
+          <a class="map-topbar__left" href="/">← 回首頁</a>
+          <span class="map-topbar__title">違停死傷事故地圖</span>
+          <a class="map-topbar__right" href="/articles/">專欄文章</a>
+        </nav>
         <!-- We will put our React component inside this div. -->
         <div id="app">
           <div id="kepler-load-screen">
@@ -374,15 +475,21 @@
 
             return function App() {
               var rootElm = react.useRef(null);
-              var _useState = react.useState({
-                width: window.innerWidth,
-                height: window.innerHeight
-              });
+              // Size kepler from the root container (never from
+              // window.innerWidth, which can grow and zoom the page out).
+              var getRootDimension = function() {
+                var el = document.getElementById('app');
+                return {
+                  width: (el && el.clientWidth) || document.documentElement.clientWidth,
+                  height: (el && el.clientHeight) || document.documentElement.clientHeight
+                };
+              };
+              var _useState = react.useState(getRootDimension());
               var windowDimension = _useState[0];
               var setDimension = _useState[1];
               react.useEffect(function sideEffect(){
                 function handleResize() {
-                  setDimension({width: window.innerWidth, height: window.innerHeight});
+                  setDimension(getRootDimension());
                 };
                 window.addEventListener('resize', handleResize);
                 return function() {window.removeEventListener('resize', handleResize);};
@@ -396,7 +503,7 @@
               }, []);
               return react.createElement(
                 'div',
-                {style: {position: 'absolute', left: 0, width: '100vw', height: '100vh'}},
+                {style: {position: 'fixed', top: '44px', left: 0, right: 0, bottom: 0, width: '100%', overflow: 'hidden'}},
                 LogoSvg(),
                 react.createElement(KeplerGlComponent, {
                   mapboxApiAccessToken: mapboxToken,
@@ -455,6 +562,50 @@
               );
             }, 500);
           }(KeplerGl, store))
+        </script>
+
+        <script>
+          // kepler.gl UMD bundle ships en/es/fi/pt/ca/ja/ru locale messages but
+          // no zh, so rewrite the few English UI strings with exact matches.
+          (function () {
+            var zh = {
+              'Legend': '圖例',
+              'Fill color': '填色',
+              'Stroke color': '邊框色',
+              'Loading...': '載入中…',
+              'Loading map…': '載入中…'
+            };
+            function translateNode(node) {
+              if (node.nodeType !== 3) return;
+              var t = node.nodeValue;
+              if (t && Object.prototype.hasOwnProperty.call(zh, t.trim())) {
+                node.nodeValue = zh[t.trim()];
+              }
+            }
+            function translateElement(el) {
+              var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+              var node;
+              while ((node = walker.nextNode())) translateNode(node);
+            }
+            var root = document.getElementById('app');
+            if (!root || typeof MutationObserver === 'undefined') return;
+            var obs = new MutationObserver(function (mutations) {
+              for (var i = 0; i < mutations.length; i++) {
+                var m = mutations[i];
+                if (m.type === 'characterData') {
+                  translateNode(m.target);
+                } else {
+                  for (var j = 0; j < m.addedNodes.length; j++) {
+                    var n = m.addedNodes[j];
+                    if (n.nodeType === 3) translateNode(n);
+                    else if (n.nodeType === 1) translateElement(n);
+                  }
+                }
+              }
+            });
+            obs.observe(root, { subtree: true, childList: true, characterData: true });
+            translateElement(root);
+          })();
         </script>
       </body>
     </html>

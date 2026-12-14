@@ -2,65 +2,97 @@
 layout: default
 title: 林柏勛｜人本交通倡議
 description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓人行、車行空間合理，出入平安。政策專欄、影音紀錄與數位工具：全國車禍地圖、富民生態公園 LiDAR、台北人行道運勢抽籤。
+last_modified_at: 2026-12-14
+footer_flush: true
 ---
 <main>
     <!-- Hero Section -->
-    <section class="py-24 lg:py-32 px-6 lg:px-16 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 flex flex-col items-start gap-8">
-            <h1 class="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">我是林柏勛</h1>
-            <p class="text-xl md:text-2xl text-ink-2 font-display">跟我一起幹小事吧</p>
-            <p class="text-lg text-muted max-w-lg leading-relaxed">倡議交通改革與行人安全，讓人行車行空間合理，出入平安。</p>
-            <div class="flex flex-wrap items-center gap-4 mt-4">
-                <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener noreferrer" class="btn btn--primary text-lg h-12 px-8">YouTube 頻道</a>
-                <a href="#newsletter" class="btn text-lg h-12 px-8">訂閱電子報</a>
-            </div>
-        </div>
-        <div class="lg:col-span-5">
-            <div class="aspect-square bg-paper-2 border border-rule p-2">
-                <img src="/images/profile-square.jpg" alt="林柏勛" width="1200" height="1200" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
+    <section class="bg-night text-sand py-16 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+            <div class="flex flex-col gap-8 lg:gap-0 lg:flex-row lg:items-start">
+                <div class="lg:w-5/12 flex-none">
+                    <img src="/images/hero-square.jpg" alt="林柏勛" width="840" height="840" fetchpriority="high" decoding="async" class="w-full aspect-square object-cover" />
+                </div>
+                <div class="relative z-10 bg-sand text-night p-8 lg:p-12 lg:-ml-16 lg:mt-24 lg:flex-1">
+                    <h1 class="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight">我是林柏勛</h1>
+                    <p class="mt-6 text-xl md:text-2xl text-ink-2 font-display">跟我一起幹小事吧</p>
+                    <p class="mt-4 text-lg text-ink-2 max-w-lg leading-relaxed">倡議交通改革與行人安全，讓人行車行空間合理，出入平安。</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-8">
+                        <a href="#newsletter" class="btn btn--primary text-lg h-12 px-8">訂閱電子報</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- 最新一則文章速報 -->
+    <div class="bg-charcoal text-sand border-b border-sand/10">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 py-3 flex items-center gap-3 min-w-0">
+            {% assign latest = site.posts.first %}
+            <span class="text-[13px] text-sand-dim whitespace-nowrap flex-none">最新一則</span>
+            <a href="{{ latest.url }}" class="flex-1 min-w-0 truncate overflow-hidden text-ellipsis whitespace-nowrap hover:text-sand-dim transition-colors">{{ latest.title }}</a>
+            <time class="text-sm text-sand-dim whitespace-nowrap flex-none">{{ latest.date | date: "%Y-%m-%d" }}</time>
+            <span aria-hidden="true" class="text-sand-dim flex-none">→</span>
+        </div>
+    </div>
+
     <!-- 關注議題 (Advocacy) -->
-    <section id="advocacy" class="py-24 bg-paper-2 border-y border-rule">
+    <section id="advocacy" class="py-16 lg:py-24 bg-night text-sand border-b border-sand/10">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <header class="mb-16">
-                <h2 class="font-display text-4xl md:text-5xl mb-4">關注議題</h2>
-                <p class="text-muted text-lg">推動永續、安全、透明的城市生活。</p>
+            <header class="mb-12">
+                <h2 class="font-display text-4xl md:text-5xl mb-4 text-sand">關注議題</h2>
+                <p class="text-lg text-sand-dim">推動永續、安全、透明的城市生活。</p>
             </header>
-            <div class="panels grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                <a href="{% post_url 2026-12-05-human-centered-mobility %}" class="group p-8 flex flex-col gap-4 hover:bg-paper-3 transition-colors">
-                    <h3 class="font-display text-2xl text-accent">人本交通</h3>
-                    <p class="text-muted leading-relaxed">推動 2050 交通零死亡願景，把道安改革寫進制度。先提升公車駕駛勞動環境，不急煞、不猛開，讓市民安心搭乘。</p>
-                    <span class="mt-auto text-sm font-medium text-accent group-hover:text-focus transition-colors">閱讀全文 →</span>
+            <div class="flex md:grid overflow-x-auto snap-x snap-mandatory gap-0 -mx-6 px-6 md:mx-0 md:px-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" aria-label="關注議題，可左右滑動">
+                <a href="{% post_url 2026-12-05-human-centered-mobility %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-accent text-accent-ink">
+                    <h3 class="font-display text-2xl text-current">人本交通</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">推動 2050 交通零死亡願景，把道安改革寫進制度。先提升公車駕駛勞動環境，不急煞、不猛開，讓市民安心搭乘。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
                 </a>
-                <a href="{% post_url 2026-12-05-urban-sustainability %}" class="group p-8 flex flex-col gap-4 hover:bg-paper-3 transition-colors">
-                    <h3 class="font-display text-2xl text-accent">城市永續</h3>
-                    <p class="text-muted leading-relaxed">推動「河道再現」，打造生態綠帶。落實水災、旱災、核災、戰爭的校園教育和公共環境準備。</p>
-                    <span class="mt-auto text-sm font-medium text-accent group-hover:text-focus transition-colors">閱讀全文 →</span>
+                <a href="{% post_url 2026-12-05-urban-sustainability %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-olive text-sand">
+                    <h3 class="font-display text-2xl text-current">城市永續</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">推動「河道再現」，打造生態綠帶。落實水災、旱災、核災、戰爭的校園教育和公共環境準備。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
                 </a>
-                <a href="{% post_url 2026-12-05-sidewalk-pedestrian-safety %}" class="group p-8 flex flex-col gap-4 hover:bg-paper-3 transition-colors">
-                    <h3 class="font-display text-2xl text-accent">人行道與步行安全</h3>
-                    <p class="text-muted leading-relaxed">人行、車行空間合理配置，社區老巷人行道拓寬。交通節點設自行車塔，實現無縫轉乘的綠色運輸。</p>
-                    <span class="mt-auto text-sm font-medium text-accent group-hover:text-focus transition-colors">閱讀全文 →</span>
+                <a href="{% post_url 2026-12-05-sidewalk-pedestrian-safety %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-ochre text-night">
+                    <h3 class="font-display text-2xl text-current">人行道與步行安全</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">人行、車行空間合理配置，社區老巷人行道拓寬。交通節點設自行車塔，實現無縫轉乘的綠色運輸。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
                 </a>
-                <a href="{% post_url 2026-12-05-urban-tree-protection %}" class="group p-8 flex flex-col gap-4 hover:bg-paper-3 transition-colors">
-                    <h3 class="font-display text-2xl text-accent">都市樹木保護</h3>
-                    <p class="text-muted leading-relaxed">拒絕水泥時尚的空間思維，監督不當修剪，保護城市生態與綠色資源，讓樹木自然生長。</p>
-                    <span class="mt-auto text-sm font-medium text-accent group-hover:text-focus transition-colors">閱讀全文 →</span>
+                <a href="{% post_url 2026-12-05-urban-tree-protection %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-charcoal text-sand">
+                    <h3 class="font-display text-2xl text-current">都市樹木保護</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">拒絕水泥時尚的空間思維，監督不當修剪，保護城市生態與綠色資源，讓樹木自然生長。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
                 </a>
-                <a href="{% post_url 2026-12-05-council-oversight-transparency %}" class="group p-8 flex flex-col gap-4 hover:bg-paper-3 transition-colors">
-                    <h3 class="font-display text-2xl text-accent">議會監督</h3>
-                    <p class="text-muted leading-relaxed">倡議市議會政黨協商全程直播，杜絕密室黑箱。推動關說透明化，關說必須登記並留存紀錄。</p>
-                    <span class="mt-auto text-sm font-medium text-accent group-hover:text-focus transition-colors">閱讀全文 →</span>
+                <a href="{% post_url 2026-12-05-council-oversight-transparency %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-sand text-night">
+                    <h3 class="font-display text-2xl text-current">議會監督</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">倡議市議會政黨協商全程直播，杜絕密室黑箱。推動關說透明化，關說必須登記並留存紀錄。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
+                </a>
+                <a href="/articles/" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-night text-sand border border-sand/20">
+                    <h3 class="font-display text-2xl text-current">全部專欄文章</h3>
+                    <div class="flex flex-col gap-4 mt-6">
+                        <p class="text-current/80 leading-relaxed">人本交通、城市永續、樹木保護與議會監督的深度文章。</p>
+                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
+                    </div>
                 </a>
             </div>
+            <p class="md:hidden mt-4 text-sm text-sand-dim" aria-hidden="true">← 左右滑動 →</p>
         </div>
     </section>
 
     <!-- 最新文章 (Latest Articles) -->
-    <section class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
+    <section class="py-16 lg:py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
         <header class="mb-16 flex items-end justify-between gap-8">
             <div>
                 <h2 class="font-display text-4xl md:text-5xl mb-4">最新文章</h2>
@@ -77,7 +109,7 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
                 </a>
                 {% endif %}
                 <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
-                <h3 class="font-display text-2xl leading-snug group-hover:text-accent transition-colors"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                <h3 class="card-title font-display text-2xl leading-snug group-hover:text-accent transition-colors"><a href="{{ post.url }}">{{ post.title }}</a></h3>
             </article>
             {% endfor %}
         </div>
@@ -87,92 +119,97 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
     </section>
 
     <!-- 影音 (Videos) -->
-    <section id="videos" class="py-24 bg-paper-2 border-y border-rule">
+    <section id="videos" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <header class="mb-16">
-                <h2 class="font-display text-4xl md:text-5xl mb-4">影音紀錄</h2>
-                <p class="text-muted text-lg">YouTube 頻道 Geotian 與 Podcast 系列 #台北冷芝士、#市議會開箱。</p>
-            </header>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="flex flex-col gap-4">
-                    <div class="aspect-video bg-paper border border-rule p-1">
-                        <div class="yt-facade" data-video-id="ylm3hBMNlfE">
-                            <button type="button" class="yt-facade__button" aria-label="播放影片：樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？">
-                                <img src="https://i.ytimg.com/vi/ylm3hBMNlfE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                            </button>
-                        </div>
-                    </div>
-                    <h3 class="font-display text-lg">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-4 flex flex-col items-start gap-4">
+                    <h2 class="font-display text-4xl md:text-5xl mb-2">影音紀錄</h2>
+                    <p class="text-muted text-lg">YouTube 頻道 Geotian 與 Podcast 系列 #台北冷芝士、#市議會開箱。</p>
+                    <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener noreferrer" class="btn btn--primary text-base h-12 px-8 mt-2">前往 YouTube 頻道</a>
                 </div>
-                <div class="flex flex-col gap-4">
-                    <div class="aspect-video bg-paper border border-rule p-1">
-                        <div class="yt-facade" data-video-id="8wgO2PesFB8">
-                            <button type="button" class="yt-facade__button" aria-label="播放影片：台灣藍鵲的家 祖厝前面狂炸">
-                                <img src="https://i.ytimg.com/vi/8wgO2PesFB8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                            </button>
+                <div class="lg:col-span-8 min-w-0">
+                    <div class="flex lg:grid lg:grid-cols-3 gap-6 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0 pb-2">
+                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
+                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
+                                <div class="yt-facade yt-facade--boxed" data-video-id="ylm3hBMNlfE">
+                                    <button type="button" class="yt-facade__button" aria-label="播放影片：樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？">
+                                        <img src="https://i.ytimg.com/vi/ylm3hBMNlfE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-lg">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
+                        </div>
+                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
+                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
+                                <div class="yt-facade" data-video-id="8wgO2PesFB8">
+                                    <button type="button" class="yt-facade__button" aria-label="播放影片：台灣藍鵲的家 祖厝前面狂炸">
+                                        <img src="https://i.ytimg.com/vi/8wgO2PesFB8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-lg">台灣藍鵲的家 祖厝前面狂炸</h3>
+                        </div>
+                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
+                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
+                                <div class="yt-facade yt-facade--boxed" data-video-id="UKZ9Z1Apit8">
+                                    <button type="button" class="yt-facade__button" aria-label="播放影片：松山區赤蛙生態被都更">
+                                        <img src="https://i.ytimg.com/vi/UKZ9Z1Apit8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-lg">松山區赤蛙生態被都更</h3>
                         </div>
                     </div>
-                    <h3 class="font-display text-lg">台灣藍鵲的家 祖厝前面狂炸</h3>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <div class="aspect-video bg-paper border border-rule p-1">
-                        <div class="yt-facade" data-video-id="UKZ9Z1Apit8">
-                            <button type="button" class="yt-facade__button" aria-label="播放影片：松山區赤蛙生態被都更">
-                                <img src="https://i.ytimg.com/vi/UKZ9Z1Apit8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-                                <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                            </button>
-                        </div>
-                    </div>
-                    <h3 class="font-display text-lg">松山區赤蛙生態被都更</h3>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 工具 (Tools) -->
-    <section id="tools" class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
+    <section id="tools" class="py-16 lg:py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
         <header class="mb-16">
             <h2 class="font-display text-4xl md:text-5xl mb-4">數位工具</h2>
             <p class="text-muted text-lg">資料視覺化與開放資料應用。</p>
         </header>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <a href="/maps.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
-                <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
+        <div class="space-y-16 lg:space-y-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <a href="/maps.html" class="block aspect-video overflow-hidden bg-paper-2">
                     <img src="/images/maps-preview.jpg" alt="全國車禍地圖" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟地圖</span>
-                    </div>
+                </a>
+                <div class="flex flex-col items-start gap-4">
+                    <h3 class="font-display text-2xl">全國車禍地圖</h3>
+                    <p class="text-muted">視覺化呈現交通事故熱點，找出需要優先改善的危險路段。</p>
+                    <a href="/maps.html" class="btn text-base h-12 px-8 mt-2">開啟地圖</a>
                 </div>
-                <h3 class="font-display text-2xl mb-2 text-accent">全國車禍地圖</h3>
-                <p class="text-muted">視覺化呈現交通事故熱點，找出需要優先改善的危險路段。</p>
-            </a>
-            <a href="/fumin/" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
-                <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <a href="/fumin/" class="block aspect-video overflow-hidden bg-paper-2 lg:order-2">
                     <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開啟 3D 檢視</span>
-                    </div>
+                </a>
+                <div class="flex flex-col items-start gap-4 lg:order-1">
+                    <h3 class="font-display text-2xl">富民生態公園 LiDAR</h3>
+                    <p class="text-muted">施工前光達點雲紀錄，保存城市生態的數位雙生資料。</p>
+                    <a href="/fumin/" class="btn text-base h-12 px-8 mt-2">開啟 3D 檢視</a>
                 </div>
-                <h3 class="font-display text-2xl mb-2 text-accent">富民生態公園 LiDAR</h3>
-                <p class="text-muted">施工前光達點雲紀錄，保存城市生態的數位雙生資料。</p>
-            </a>
-            <a href="/fun.html" class="group block border border-rule bg-paper-2 p-4 hover:bg-paper-3 transition-colors">
-                <div class="aspect-video bg-paper border border-rule mb-6 overflow-hidden relative">
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <a href="/fun.html" class="block aspect-video overflow-hidden bg-paper-2">
                     <img src="/images/fortune-preview.jpg" alt="台北人行道街頭運勢" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="bg-paper-2 border border-rule px-4 py-2 font-display text-lg">開始抽籤</span>
-                    </div>
+                </a>
+                <div class="flex flex-col items-start gap-4">
+                    <h3 class="font-display text-2xl">運勢抽籤</h3>
+                    <p class="text-muted">台北人行道街頭運勢。轉動轉盤，看看今天走在路上會抽到什麼。</p>
+                    <a href="/fun.html" class="btn text-base h-12 px-8 mt-2">開始抽籤</a>
                 </div>
-                <h3 class="font-display text-2xl mb-2 text-accent">運勢抽籤</h3>
-                <p class="text-muted">台北人行道街頭運勢。轉動轉盤，看看今天走在路上會抽到什麼。</p>
-            </a>
+            </div>
         </div>
     </section>
 
     <!-- 自我介紹與經歷 (About & Experience) -->
-    <section id="about" class="py-24 bg-paper-2 border-y border-rule">
+    <section id="about" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div>
@@ -180,45 +217,51 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
                         <h2 class="font-display text-4xl mb-4">自我介紹</h2>
                     </header>
                     <div class="space-y-6">
-                        <p class="text-lg text-ink-2 leading-relaxed">我是林柏勛，從小在修車廠長大，長大倡議交通改革，擁有議會研究室與立法院黨團歷練。2026 年曾參選臺北市松山信義區議員，是當時提出將市議會「政黨協商」公開化的候選人，期許打破70年來單一政黨壟斷控制的市議會，並支持「關說公開」。</p>
-                        <p class="text-lg text-ink-2 leading-relaxed">這些主張若落地，也會約束到我自己，因為我相信制度之力。選舉已經結束，倡議還在繼續。</p>
-                        <p class="text-lg text-ink-2 leading-relaxed">早年以筆名素樸勛撰寫影評，經營部落格《流浪漢電影協會》逾十年，文章散見金馬影展、關鍵評論網等媒體。現以本名林柏勛從事人本交通倡議與城市監督寫作。</p>
+                        <p class="text-lg text-ink-2 leading-relaxed">我是林柏勛，從小在修車廠長大，長大倡議交通改革，擁有市議會與立法院的歷練。2026 年曾參選臺北市松山信義區議員，是當時唯一提出「關說公開」並將市議會「政黨協商」公開化的戰將，目的就是想要打破70年來單一政黨壟斷控制的市議會。</p>
+                        <p class="text-lg text-ink-2 leading-relaxed">這些主張若落地，也會約束到我自己，因為我相信制度之力。</p>
+                        <p class="text-lg text-ink-2 leading-relaxed">公共事務之外，柏勛早年以筆名素樸勛撰寫影評，經營部落格《流浪漢電影協會》逾十年，文章散見金馬影展、關鍵評論網、想想論壇等媒體。現以本名林柏勛從事人本交通倡議與城市監督寫作。</p>
                     </div>
                     <figure class="mt-8">
                         <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" width="1600" height="1067" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover object-center border border-rule" />
                     </figure>
                 </div>
                 <div>
-                    <div class="panels grid-cols-1">
-                        <div class="p-6 flex flex-col gap-2">
-                            <h3 class="font-bold text-ink">學歷</h3>
-                            <ul class="text-muted space-y-1 list-disc list-inside ml-4">
-                                <li>臺灣大學法律學分班</li>
-                                <li>政治大學東亞研究所 碩士</li>
-                                <li>東吳大學政治學系 學士</li>
-                                <li>立德管理學院營建規劃</li>
-                                <li>東山高中</li>
-                                <li>延平中學夜間部</li>
-                                <li>介壽國中</li>
-                                <li>民權國小</li>
-                                <li>菁桐國小</li>
-                            </ul>
+                    <details class="group border border-rule bg-paper">
+                        <summary class="cursor-pointer px-6 py-4 font-display text-xl flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
+                            學經歷
+                            <svg aria-hidden="true" class="w-5 h-5 flex-none transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <div class="px-6 pb-6 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-bold text-ink">學歷</h3>
+                                <ul class="text-muted space-y-1 list-disc list-inside ml-4">
+                                    <li>臺灣大學法律學分班</li>
+                                    <li>政治大學東亞研究所 碩士</li>
+                                    <li>東吳大學政治學系 學士</li>
+                                    <li>立德管理學院營建規劃</li>
+                                    <li>東山高中</li>
+                                    <li>延平中學夜間部</li>
+                                    <li>介壽國中</li>
+                                    <li>民權國小</li>
+                                    <li>菁桐國小</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-bold text-ink">經歷</h3>
+                                <ul class="text-muted space-y-1 list-disc list-inside ml-4">
+                                    <li>立法院黨團法案助理</li>
+                                    <li>台北市議會研究室法案主任</li>
+                                    <li>行人零死亡推動聯盟 理事</li>
+                                    <li>前娛樂記者</li>
+                                    <li>鳴人堂、關鍵評論等平台 交通專欄作家</li>
+                                    <li>新北市長選舉游錫堃新媒體副組長</li>
+                                    <li>金馬影展亞洲電影觀察團</li>
+                                    <li>餐飲集團資深文案</li>
+                                    <li>阿富汗難民營國際志工</li>
+                                </ul>
+                            </div>
                         </div>
-                        <div class="p-6 flex flex-col gap-2">
-                            <h3 class="font-bold text-ink">經歷</h3>
-                            <ul class="text-muted space-y-1 list-disc list-inside ml-4">
-                                <li>立法院黨團法案助理</li>
-                                <li>台北市議會研究室法案主任</li>
-                                <li>行人零死亡推動聯盟 理事</li>
-                                <li>前娛樂記者</li>
-                                <li>鳴人堂、關鍵評論等平台 交通專欄作家</li>
-                                <li>新北市長選舉游錫堃新媒體副組長</li>
-                                <li>金馬影展亞洲電影觀察團</li>
-                                <li>餐飲集團資深文案</li>
-                                <li>阿富汗難民營國際志工</li>
-                            </ul>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </div>
 
@@ -247,19 +290,19 @@ description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓�
     </section>
 
     <!-- 電子報 (Newsletter) -->
-    <section id="newsletter" class="py-24 max-w-[1440px] mx-auto px-6 lg:px-16 text-center">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="font-display text-4xl md:text-5xl mb-6">訂閱電子報</h2>
-            <p class="text-muted text-lg mb-10">每月定期發送政策重點摘要與在地資訊，政策控的心頭好。</p>
-            
-            <form action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify" method="POST" target="popupwindow" onsubmit="window.open('','popupwindow','scrollbars=yes,width=800,height=600'); return true;" aria-label="訂閱電子報" aria-describedby="newsletter-note" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+    <section id="newsletter" class="bg-sand text-night py-20 lg:py-28">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="font-display text-4xl md:text-6xl mb-6">訂閱電子報</h2>
+            <p class="text-lg text-ink-2 mb-10">每月定期發送政策重點摘要與在地資訊，政策控的心頭好。</p>
+
+            <form action="https://api-backend.app.newsleopard.com/api/contacts/subscribe/40289a2aa0b785da01a0e43efd0020d0/verify" method="POST" target="popupwindow" onsubmit="window.open('','popupwindow','scrollbars=yes,width=800,height=600'); return true;" aria-label="訂閱電子報" aria-describedby="newsletter-note" class="flex flex-col gap-4 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:items-center">
                 <label class="visually-hidden" for="newsletter-name">您的姓名</label>
-                <input type="text" id="newsletter-name" name="name" placeholder="您的姓名" autocomplete="name" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
+                <input type="text" id="newsletter-name" name="name" placeholder="您的姓名" autocomplete="name" required class="flex-1 min-w-0 bg-paper text-night border border-night/30 px-4 py-3 focus:outline-none focus:border-accent transition-colors" />
                 <label class="visually-hidden" for="newsletter-email">電子信箱</label>
-                <input type="email" id="newsletter-email" name="email" placeholder="電子信箱" autocomplete="email" inputmode="email" required class="flex-1 bg-paper border border-rule px-4 py-3 text-ink focus:outline-none focus:border-accent transition-colors" />
-                <button type="submit" class="btn btn--primary py-3 px-8">訂閱</button>
+                <input type="email" id="newsletter-email" name="email" placeholder="電子信箱" autocomplete="email" inputmode="email" required class="flex-1 min-w-0 bg-paper text-night border border-night/30 px-4 py-3 focus:outline-none focus:border-accent transition-colors" />
+                <button type="submit" class="btn btn--primary h-12 px-8 whitespace-nowrap shrink-0 sm:col-span-2">訂閱</button>
             </form>
-            <p id="newsletter-note" class="text-sm text-muted mt-4">送出後請到信箱點確認信，才算完成訂閱。電子信箱只用於寄送電子報，可隨時取消訂閱。</p>
+            <p id="newsletter-note" class="text-sm text-ink-2 mt-4">送出後請到信箱點確認信，才算完成訂閱。電子信箱只用於寄送電子報，可隨時取消訂閱。</p>
         </div>
     </section>
 </main>
