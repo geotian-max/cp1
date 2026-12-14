@@ -6,7 +6,6 @@ date: 2026-11-28
 summary: 議會監督的重點是讓過程被看見：政黨協商全程直播、關說登記並留存紀錄，以及強化基層參與，讓市民看到的不只是帳單。
 cover_image: /assets/posts/3里政升級.jpg
 cover_archive: true
-og_image: /images/og-share.jpg
 tags:
   - 議會監督
   - 政黨協商
