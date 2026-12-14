@@ -128,7 +128,7 @@ button, input, select, textarea { font: inherit; }
 /* 手機版導覽選單（details/summary） */
 #mobile-nav summary { list-style: none; }
 #mobile-nav summary::-webkit-details-marker { display: none; }
-#mobile-nav[open] summary { background: var(--color-paper-3); }
+#mobile-nav[open] summary { background: var(--color-night); }
 
 /* YouTube 輕量嵌入（點擊後才載入播放器） */
 .yt-facade { position: relative; width: 100%; height: 100%; }

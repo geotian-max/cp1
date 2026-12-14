@@ -254,6 +254,36 @@
             line-height: 1.5;
           }
           @keyframes kepler-spin { to { transform: rotate(360deg); } }
+          /* Raise kepler.gl UI text to the 13px floor */
+          #app .map-control-button__locale {
+            font-size: 13px !important;
+          }
+          #app [class*="legend"],
+          #app [class*="legend"] * {
+            font-size: 13px !important;
+          }
+          #app .legend--layer_name,
+          #app .legend--layer__title,
+          #app .legend--header,
+          #app .legend-header {
+            font-size: 13px !important;
+          }
+          #app .attrition-logo,
+          #app .attrition-link,
+          #app .mapboxgl-ctrl-attrib,
+          #app .maplibregl-ctrl-attrib,
+          #app .maplibregl-ctrl-attrib a {
+            font-size: 13px !important;
+          }
+          #kepler-load-screen .kepler-load-label {
+            font-size: 13px !important;
+          }
+          #app .map-scale,
+          #app .map-scale text,
+          #app .mapboxgl-ctrl-scale,
+          #app .maplibregl-ctrl-scale {
+            font-size: 13px !important;
+          }
         </style>
 
         <!--MapBox token-->
