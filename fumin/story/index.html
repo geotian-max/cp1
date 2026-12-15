@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="公園正在施工，在怪手進來之前，林柏勛先把富民生態公園用 LiDAR「掃」了下來：27,554,466 個點，捲動就能走進舊的公園。" />
+<link rel="canonical" href="https://www.teddy4tpe.tw/fumin/story/" />
+<link rel="icon" href="/favicon.ico" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="用鍵盤逛公園｜富民生態公園捲動故事" />
+<meta property="og:description" content="在怪手進來之前，先把整座公園掃下來。捲動走過生態池、步道與將被移除的白千層。" />
+<meta property="og:url" content="https://www.teddy4tpe.tw/fumin/story/" />
+<meta property="og:image" content="https://www.teddy4tpe.tw/fumin/story/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JVQXRYP4WK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JVQXRYP4WK');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(h.indexOf('/fumin/')!==-1&&h.indexOf('/story')===-1)gtag('event','fumin_3d_click',{link_url:h});
+else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{link_url:h});});</script>
+
+<title>用鍵盤逛公園｜富民生態公園捲動故事｜林柏勛</title>
+<style>
+  :root{
+    --bg:#06090a; --ink:#f2f5ef; --muted:#b9c4b4; --accent:#a8d86e; --accent2:#e8c15a;
+    --card:rgba(8,14,10,.56); --line:rgba(242,245,239,.22);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,a{min-height:2.25rem}
+
+  /* ---------- sticky visual stage ---------- */
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0}
+  .scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+  .scene.on{opacity:1}
+  .scene img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+  /* 00: excavator sits on the right of the photo; crop toward it so it
+     moves left into frame, then JS pans the crop further right with
+     scroll (same technique as 01) */
+  .scene[data-scene="0"] img{object-position:72% 56%}
+  /* 04 top view: zoomed in close, scroll pans it top to bottom (JS drives translateY) */
+  .scene.top{background:#e9e6da}
+  .scene.top img{position:absolute;left:50%;top:0;width:auto;height:175svh;max-width:none}
+  .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,10,.55),transparent 30%,transparent 55%,rgba(6,9,10,.72));pointer-events:none}
+  .scene-tag{position:absolute;left:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:.8rem;letter-spacing:.14em;color:var(--muted);background:rgba(6,9,10,.55);
+    padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(6px)}
+
+  /* ---------- progress rail ---------- */
+  .rail{position:fixed;right:.7rem;top:50%;transform:translateY(-50%);z-index:20;
+    display:flex;flex-direction:column;gap:.35rem}
+  .rail a{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;
+    border-radius:999px;border:1px solid var(--line);background:rgba(6,9,10,.55);backdrop-filter:blur(6px);
+    color:var(--muted);text-decoration:none;font-size:.72rem;font-variant-numeric:tabular-nums;
+    transition:background .3s,color .3s,border-color .3s}
+  .rail a.on{background:var(--accent);color:#101a08;border-color:var(--accent);font-weight:700}
+  .bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:0;z-index:21}
+
+  /* ---------- scrolling copy ---------- */
+  .flow{position:relative;z-index:10;margin-top:-100svh}
+  section{min-height:135svh;display:flex;align-items:center;padding:12svh 3.4rem 12svh 1.1rem}
+  section.hero{min-height:100svh;align-items:flex-end;padding-bottom:14svh}
+  .card{max-width:34rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;
+    padding:1.4rem 1.35rem 1.5rem;backdrop-filter:blur(10px);text-shadow:0 1px 10px rgba(0,0,0,.55);
+    opacity:.25;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  section.on .card{opacity:1;transform:none}
+  .no{font-size:.85rem;letter-spacing:.35em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  h1{font-size:clamp(2.1rem,8.5vw,4.2rem);line-height:1.15;margin:0 0 .8rem;font-weight:900}
+  h2{font-size:clamp(1.55rem,6vw,2.4rem);line-height:1.25;margin:0 0 .8rem;font-weight:900}
+  p{font-size:1.02rem;line-height:1.85;color:#e6ece1;margin:0 0 .9rem}
+  p:last-child{margin-bottom:0}
+  .lede{font-size:1.12rem}
+  .hint{margin-top:1.6rem;display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.9rem;letter-spacing:.2em}
+  .hint .arr{display:inline-block;animation:bob 1.8s ease-in-out infinite;font-size:1.1rem;color:var(--accent)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  .bignum{font-size:clamp(2.2rem,10vw,4rem);font-weight:900;color:var(--accent2);
+    font-variant-numeric:tabular-nums;line-height:1.1;margin:.2rem 0 .1rem;letter-spacing:.01em}
+  .bignum small{font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:.2em;margin-left:.4rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
+  .fact{border:1px solid var(--line);border-radius:.8rem;padding:.8rem .9rem;background:rgba(242,245,239,.05)}
+  .fact b{display:block;font-size:1.25rem;color:var(--ink)}
+  .fact span{font-size:.82rem;color:var(--muted);line-height:1.5}
+  .keys{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .2rem}
+  .key{border:1px solid var(--line);border-bottom-width:3px;border-radius:.5rem;padding:.3rem .65rem;
+    font-size:.85rem;background:rgba(242,245,239,.07);font-variant-numeric:tabular-nums}
+  .cta{display:flex;flex-direction:column;gap:.7rem;margin-top:1.3rem}
+  .cta a{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.2rem;
+    border-radius:.9rem;text-decoration:none;font-weight:800;font-size:1.05rem;min-height:3.4rem}
+  .cta .go{background:var(--accent);color:#101a08}
+  .cta .sub{border:1px solid var(--line);color:var(--ink);background:rgba(242,245,239,.06);font-weight:600}
+  .muse-note{margin-top:1rem;border:1px solid var(--line);border-radius:.9rem;
+    padding:1rem 1.1rem;background:rgba(232,193,90,.08);font-size:.98rem}
+  .muse-note a{color:var(--accent2);font-weight:800;text-decoration:none;white-space:nowrap;
+    letter-spacing:.04em;padding:.4rem 0;display:inline-block}
+  .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.7rem}
+  .copy-btn{appearance:none;border:1px solid var(--accent2);background:var(--accent2);color:#1a1405;
+    font:inherit;font-weight:800;font-size:.98rem;border-radius:.7rem;padding:.65rem 1rem;cursor:pointer;
+    min-height:2.75rem;transition:background .25s,color .25s,border-color .25s}
+  .copy-btn:active{transform:translateY(1px)}
+  .copy-btn.done{background:var(--accent);border-color:var(--accent);color:#101a08}
+  .copy-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;letter-spacing:.14em;
+    border:1px dashed rgba(232,193,90,.55);border-radius:.6rem;padding:.55rem .8rem;color:var(--accent2)}
+  .join-link{font-size:.95rem}
+  .credit{font-size:.85rem;color:var(--muted);margin-top:1.2rem;line-height:1.7}
+  .credit a{color:var(--accent);padding:.4rem 0;display:inline-block}
+
+  /* ---------- scroll-scrub walk segment ---------- */
+  .scene canvas{width:100%;height:100%;display:block}
+  section.walk{min-height:460svh;display:block;padding:0;position:relative}
+  section.walk .card{position:absolute;left:1.1rem;right:3.4rem;top:12svh;max-width:34rem}
+  .mile{position:absolute;left:1.1rem;right:3.4rem;max-width:26rem;background:var(--card);
+    border:1px solid var(--line);border-radius:1rem;padding:1rem 1.15rem;backdrop-filter:blur(10px);
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+  .mile.show{opacity:1;transform:none}
+  .mile p{margin:0;font-size:1rem}
+  .walk-load{color:var(--accent2);font-size:.88rem;letter-spacing:.08em;margin-top:.9rem;min-height:1.4em}
+
+  /* ---------- 06: scroll-scrub tree clip, copy split top/bottom ---------- */
+  .scene.tree{background:#232b20 url(assets/tree-poster.jpg) center/cover no-repeat}
+  /* ---------- 01: scroll-scrub pond clip, card sticks while it plays ---------- */
+  .scene.pond{background:#232b20 url(assets/pond-poster.jpg) center/cover no-repeat}
+  section.pond{min-height:360svh;display:block;padding-top:16svh}
+  section.pond .card{position:sticky;top:16svh}
+  section.end{min-height:360svh;display:block;padding:0;position:relative}
+  .end-intro{position:absolute;left:1.1rem;right:3.4rem;top:10svh}
+  .end-cta{position:absolute;left:1.1rem;right:3.4rem;bottom:calc(6svh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .end-cta .cta{margin-top:0}
+  @media (min-width:900px){
+    .end-intro,.end-cta{left:8vw;right:auto;width:min(34rem,calc(100vw - 8vw - 4rem))}
+  }
+
+  /* ---------- 04: tall section, card sticks while the map pans ---------- */
+  section.pan{min-height:380svh;display:block;padding-top:16svh}
+  section.pan .card{position:sticky;top:16svh}
+  @media (min-width:900px){
+    section.walk .card{left:8vw;right:auto}
+    .mile{left:8vw;right:auto}
+  }
+  @media (min-width:900px){
+    .scene.top img{height:235svh}
+    section{padding-left:8vw;padding-right:8vw}
+    section:nth-of-type(even){justify-content:flex-end}
+    .cta{flex-direction:row}
+    .cta a{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .scene{transition:none}
+    .card{transition:none;opacity:1;transform:none}
+    .hint .arr{animation:none}
+    section.walk{min-height:100svh}
+    .mile{display:none}
+    section.end{min-height:0;display:flex;flex-direction:column;gap:1rem;padding:12svh 3.4rem 12svh 1.1rem}
+    .end-intro,.end-cta{position:static}
+    section.pan{min-height:100svh}
+    section.pond{min-height:100svh}
+    .scene.top img{left:0;width:100%;height:100%;object-fit:contain}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar"></div>
+
+<!-- sticky stage: scenes crossfade + push in as you scroll -->
+<div class="stage" aria-hidden="true">
+  <div class="scene" data-scene="0"><img src="assets/excavator.jpg" alt="" /></div>
+  <div class="scene pond" data-scene="1"><canvas id="pondCanvas" aria-hidden="true"></canvas></div>
+  <div class="scene" data-scene="2"><canvas id="walkCanvas" aria-hidden="true"></canvas></div>
+  <div class="scene" data-scene="3"><img src="assets/pavilion.jpg" alt="" /></div>
+  <div class="scene top" data-scene="4"><img src="assets/hero.jpg" alt="" /></div>
+  <div class="scene" data-scene="5"><img src="assets/lidar.jpg" alt="" /></div>
+  <div class="scene tree" data-scene="6"><canvas id="treeCanvas" aria-hidden="true"></canvas></div>
+  <div class="veil"></div>
+  <div class="scene-tag" id="sceneTag">富民生態公園施工現場</div>
+</div>
+
+<nav class="rail" aria-label="章節">
+  <a href="#s0" data-rail="0">00</a>
+  <a href="#s1" data-rail="1">01</a>
+  <a href="#s2" data-rail="2">02</a>
+  <a href="#s3" data-rail="3">03</a>
+  <a href="#s4" data-rail="4">04</a>
+  <a href="#s5" data-rail="5">05</a>
+  <a href="#s6" data-rail="6">06</a>
+</nav>
+
+<main class="flow">
+
+  <section class="hero" id="s0" data-i="0">
+    <div class="card">
+      <p class="no">民生社區・富民生態公園</p>
+      <h1 style="white-space:nowrap">用鍵盤逛公園</h1>
+      <p class="lede">公園正在施工，在怪手進來之前，我先把富民生態公園「掃」了下來，歡迎一起跟我走進這個舊的公園。</p>
+      <div class="hint" aria-hidden="true"><span class="arr" style="font-size:1.8rem">↓</span></div>
+    </div>
+  </section>
+
+  <section class="pond" id="s1" data-i="1">
+    <div class="card">
+      <p class="no">01 — 施工開始了</p>
+      <h2>樹木、地景、步道，<br />都會改變</h2>
+      <p>公共工程最難稽查的地方，是施工前後的對照往往只剩幾張照片：角度不同、位置不明，事後很難證明「原本長什麼樣子」。</p>
+      <p>所以在地景被改掉之前，先把整座公園完整記錄下來。</p>
+      <div class="hint"><span class="arr">↓</span> 往下滑，走過鳥語生態池</div>
+      <p class="walk-load" id="pondLoad">影格載入中…</p>
+    </div>
+  </section>
+
+  <section class="walk" id="s2" data-i="2">
+    <div class="card">
+      <p class="no">02 — 捲動走公園</p>
+      <h2>這一段，你自己走</h2>
+      <p>往下滑，你就往前走；停下來，畫面就停。步道、涼亭、樹蔭——這是施工前公園的點雲實景，一格一格拆自漫遊影片。</p>
+      <div class="hint"><span class="arr">↓</span> 慢慢滑，走進去</div>
+      <p class="walk-load" id="walkLoad">影格載入中…</p>
+    </div>
+    <div class="mile" data-mile="0" style="top:38%"><p>步道兩旁，是掃描當天的樹。滑快一點，就像快走。</p></div>
+    <div class="mile" data-mile="1" style="top:62%"><p>走到舞台前廣場，停在這邊看一看也沒關係。感受公園裡的風。</p></div>
+    <div class="mile" data-mile="2" style="top:86%"><p>再回頭，回到步道，再一次被樹木包圍。</p></div>
+  </section>
+
+  <section id="s3" data-i="3">
+    <div class="card">
+      <p class="no">03 — 二千七百五十五萬個點</p>
+      <div class="bignum"><span id="count">0</span><small>個點</small></div>
+      <p>LiDAR 點雲記錄的是每一個點的真實座標。樹木的相對位置、涼亭的高度、步道的走向，全都被保留下來——不是照片，是可以走進去的空間。</p>
+      <div class="facts">
+        <div class="fact"><b>免安裝</b><span>點開連結，瀏覽器裡就能逛</span></div>
+        <div class="fact"><b style="white-space:nowrap">100MB 以下</b><span>主要檔案大小，公開放在網路上</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pan" id="s4" data-i="4">
+    <div class="card">
+      <p class="no">04 — 從天上看</p>
+      <h2>紅線，是我走過的路</h2>
+      <p>這是點雲的俯視圖：藍框是公園範圍，紅線是掃描時一步一步走出來的步行軌跡，格線間隔 20 公尺。</p>
+      <div class="hint"><span class="arr">↓</span> 往下滑，慢慢看完整座公園</div>
+    </div>
+  </section>
+
+  <section id="s5" data-i="5">
+    <div class="card">
+      <p class="no">05 — 怎麼逛</p>
+      <h2>跟第一人稱遊戲一樣</h2>
+      <p>不用安裝任何軟體，點開連結就能逛。電腦版點一下畫面開始：</p>
+      <div class="keys">
+        <span class="key">W A S D 移動</span>
+        <span class="key">滑鼠＝視線</span>
+        <span class="key">Shift 快走</span>
+        <span class="key">Esc 釋放滑鼠</span>
+      </div>
+      <p>手機版單指拖曳轉頭，左下角搖桿移動。</p>
+    </div>
+  </section>
+
+  <section class="end" id="s6" data-i="6">
+    <div class="card end-intro">
+      <p class="no">06 — 施工後，同一個視角</p>
+      <h2>一棵樹一棵樹地對照</h2>
+      <p>公園施工會改變地景，但改變不該是黑箱。等施工完成，任何人都能回到同一個視角，比對哪些樹還在、哪些地景被改掉，讓稽查有憑有據。</p>
+      <p>現在，先進去逛逛舊的富民生態公園。</p>
+      <div class="hint"><span class="arr">↓</span> 往下滑，從解說牌看到樹冠</div>
+      <p class="walk-load" id="treeLoad">影格載入中…</p>
+    </div>
+    <div class="card end-cta">
+      <div class="cta">
+        <a class="go" href="https://www.teddy4tpe.tw/fumin/" target="_blank" rel="noopener">進入互動 3D 公園 →</a>
+        <a class="sub" href="https://www.teddy4tpe.tw/2026/12/10/fumin-lidar-3d.html" target="_blank" rel="noopener">看完整介紹文</a>
+      </div>
+      <div class="muse-note">
+        <p style="margin:0">本專案，是我跟AI一起查核製作的。歡迎獲取推薦碼：</p>
+        <div class="copy-row">
+          <span class="copy-code" aria-label="邀請碼 R8UKC9">R8UKC9</span>
+          <button type="button" class="copy-btn" id="copyCode" aria-live="polite">點我複製邀請碼</button>
+          <a class="join-link" href="https://muse.ai/join" target="_blank" rel="noopener">前往加入 Muse →</a>
+        </div>
+      </div>
+      <p class="credit">掃描與製作：林柏勛。完整版也做成了影片——《台北冷芝士》S3E1，每週二、週五有新集數。<br />
+      更多作品在 <a href="https://www.teddy4tpe.tw/" target="_blank" rel="noopener">teddy4tpe.tw</a></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var sections=[].slice.call(document.querySelectorAll('section[data-i]'));
+  var rails=[].slice.call(document.querySelectorAll('[data-rail]'));
+  var tag=document.getElementById('sceneTag');
+  var bar=document.getElementById('bar');
+  var tags=[
+    '富民生態公園施工現場',
+    '鳥語生態池木棧道與受保樹木',
+    '捲動走公園・點雲漫遊影格',
+    '點雲裡的涼亭',
+    '點雲俯視圖・紅線為掃描步行軌跡',
+    '點雲裡的舞台廣場',
+    '將被移除的白千層大樹'
+  ];
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var active=-1, counted=false;
+
+  function countUp(){
+    if(counted) return; counted=true;
+    var el=document.getElementById('count'), target=27554466;
+    if(reduced){ el.textContent=target.toLocaleString('en-US'); return; }
+    var t0=null, dur=1800;
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function setActive(i){
+    if(i===active)return; active=i;
+    scenes.forEach(function(s,j){s.classList.toggle('on',j===i);});
+    sections.forEach(function(s,j){s.classList.toggle('on',j===i);});
+    rails.forEach(function(r,j){r.classList.toggle('on',j===i);});
+    tag.textContent=tags[i];
+    if(i===3)countUp();
+  }
+
+  function onScroll(){
+    var mid=window.innerHeight*0.5, best=0, bestDist=1e12;
+    sections.forEach(function(s,i){
+      var r=s.getBoundingClientRect();
+      var c=r.top+r.height/2, d=Math.abs(c-mid);
+      if(r.top<=mid&&r.bottom>=mid){best=i;bestDist=-1;}
+      else if(bestDist>=0&&d<bestDist){bestDist=d;best=i;}
+      // push-in: scale the active scene by progress through its section
+      if(!reduced){
+        var p=Math.min(1,Math.max(0,(window.innerHeight-r.top)/(window.innerHeight+r.height)));
+        var img=scenes[i].querySelector('img');
+        if(img&&scenes[i].classList.contains('top')){
+          // 04: zoomed top view, pan from the top of the map to the bottom
+          // as the tall section scrolls through (park sits right of center,
+          // so anchor the 60% column to the middle of the screen)
+          var range=r.height-window.innerHeight;
+          var q=range>0?Math.min(1,Math.max(0,-r.top/range)):0;
+          var maxPan=Math.max(0,img.offsetHeight-window.innerHeight);
+          img.style.transform='translateX(-60%) translateY('+(-q*maxPan).toFixed(1)+'px)';
+        }else if(img&&i===0){
+          // 00: same scroll-driven horizontal pan as 01 — crop window
+          // sweeps right across the excavator photo as you scroll away
+          // from the hero (p starts at .5 at the top, q 0→1), plus a
+          // matching leftward slide so wide screens pan too. Starts at
+          // the approved framing (excavator left in frame) and pans
+          // further onto it.
+          var q0=Math.min(1,Math.max(0,(p-0.5)/0.3));
+          img.style.objectPosition=(72+26*q0).toFixed(1)+'% 56%';
+          var s0=1.14+p*0.10;
+          img.style.transform='scale('+s0.toFixed(3)+') translateX('+(-3-5*q0).toFixed(2)+'%) translateY('+((p-0.5)*-2.2).toFixed(2)+'%)';
+        }else if(img){
+          var scale=1.06+p*0.14;
+          img.style.transform='scale('+scale.toFixed(3)+') translateY('+((p-0.5)*-2.2).toFixed(2)+'%)';
+        }
+      }
+    });
+    setActive(best);
+    pondScrub.update();
+    walkScrub.update();
+    treeScrub.update();
+    var h=document.documentElement;
+    var max=h.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+  }
+
+  /* ---------- scroll scrubbing: frame sequences (02 walk, 06 tree) ---------- */
+  function makeScrubber(opts){
+    var sec=opts.sec, canvas=opts.canvas, ctx=canvas.getContext('2d'),
+        loadEl=opts.loadEl, N=opts.N,
+        dir=(window.innerWidth>=900?opts.dirHd:opts.dir),
+        frames=new Array(N), loaded=new Array(N), loadedCount=0,
+        preloadStarted=false, near=false, looping=false,
+        targetFrame=0, currentFrame=0, drawnFrame=-1;
+
+    function frameSrc(i){ return dir+'f'+('00'+(i+1)).slice(-3)+'.webp'; }
+    function size(){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.round(window.innerWidth*dpr);
+      canvas.height=Math.round(window.innerHeight*dpr);
+      drawnFrame=-1;
+    }
+    function drawFrame(i){
+      if(i===drawnFrame||!loaded[i])return;
+      var img=frames[i], cw=canvas.width, ch=canvas.height;
+      var r=opts.frameRect(img,cw,ch);
+      ctx.drawImage(img,r[0],r[1],r[2],r[3]);
+      drawnFrame=i;
+    }
+    function nearestLoaded(i){
+      if(loaded[i])return i;
+      for(var d=1;d<N;d++){
+        if(i-d>=0&&loaded[i-d])return i-d;
+        if(i+d<N&&loaded[i+d])return i+d;
+      }
+      return -1;
+    }
+    function loadFrame(i){
+      if(frames[i])return;
+      var img=new Image();
+      img.onload=function(){
+        loaded[i]=true; loadedCount++;
+        if(loadEl){
+          loadEl.textContent=loadedCount>=N?'':('影格載入中 '+Math.round(loadedCount/N*100)+'%');
+        }
+        if(drawnFrame<0)drawFrame(nearestLoaded(Math.round(currentFrame)));
+      };
+      img.src=frameSrc(i);
+      frames[i]=img;
+    }
+    function startPreload(){
+      if(preloadStarted)return; preloadStarted=true;
+      if(reduced){ loadFrame(opts.stillFrame); if(loadEl)loadEl.textContent=''; return; }
+      // first frame + spread anchors first, then fill in order
+      loadFrame(0);
+      for(var a=10;a<N;a+=10)loadFrame(a);
+      var i=1;
+      (function next(){
+        while(i<N&&frames[i])i++;
+        if(i>=N)return;
+        loadFrame(i); i++;
+        setTimeout(next,30);
+      })();
+    }
+    function progress(){
+      var r=sec.getBoundingClientRect();
+      var range=r.height-window.innerHeight;
+      if(range<=0)return 0;
+      return Math.min(1,Math.max(0,-r.top/range));
+    }
+    function loop(){
+      if(!near){looping=false;return;}
+      currentFrame+=(targetFrame-currentFrame)*0.16;
+      if(Math.abs(targetFrame-currentFrame)<0.05)currentFrame=targetFrame;
+      var idx=nearestLoaded(Math.round(currentFrame));
+      if(idx>=0)drawFrame(idx);
+      requestAnimationFrame(loop);
+    }
+    function update(){
+      var r=sec.getBoundingClientRect();
+      near=r.bottom>-window.innerHeight&&r.top<window.innerHeight*2;
+      if(r.top<window.innerHeight*2.5)startPreload();
+      if(reduced){
+        if(loaded[opts.stillFrame])drawFrame(opts.stillFrame);
+        return;
+      }
+      var p=progress();
+      targetFrame=p*(N-1);
+      if(opts.onProgress)opts.onProgress(p);
+      if(near&&!looping){looping=true;requestAnimationFrame(loop);}
+    }
+    size();
+    if(opts.autoPreloadDelay)setTimeout(startPreload,opts.autoPreloadDelay);
+    return {update:update,size:size};
+  }
+
+  // 01: highlight of 鳥語生態池_受保樹木.MOV (330-339.6s, boardwalk past
+  // the eco pond and the big protected tree), 72 frames; poster covers
+  // the wait while frames preload as the chapter nears.
+  var pondScrub=makeScrubber({
+    sec:sections[1], canvas:document.getElementById('pondCanvas'),
+    loadEl:document.getElementById('pondLoad'), N:36,
+    dir:'assets/pond/', dirHd:'assets/pond-hd/', stillFrame:15,
+    frameRect:function(img,cw,ch){
+      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*1.02;
+      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
+      // nudge the crop window left so the pond stays in frame on phones
+      var shift=Math.min(cw*0.14,Math.max(0,(w-cw)/2*0.9));
+      return [(cw-w)/2+shift,(ch-h)/2,w,h];
+    }
+  });
+
+  var miles=[].slice.call(document.querySelectorAll('.mile')),
+      mileRange=[[0.21,0.49],[0.51,0.79],[0.82,1.01]];
+  var walkScrub=makeScrubber({
+    sec:sections[2], canvas:document.getElementById('walkCanvas'),
+    loadEl:document.getElementById('walkLoad'), N:60,
+    dir:'assets/frames/', dirHd:'assets/frames-hd/', stillFrame:29,
+    autoPreloadDelay:2500,
+    frameRect:function(img,cw,ch){
+      // camera panned left, further than before: zoom for headroom (wide
+      // screens otherwise have no horizontal overflow), then shift the crop
+      // window left so more of the left side enters and the subject sits right.
+      var zoom=(window.innerWidth>=900?1.22:1.14);
+      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*zoom;
+      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
+      var shift=Math.min(cw*0.23,(w-cw)/2*0.95);
+      return [(cw-w)/2+shift,(ch-h)/2,w,h];
+    },
+    onProgress:function(p){
+      miles.forEach(function(m,j){
+        m.classList.toggle('show',p>=mileRange[j][0]&&p<=mileRange[j][1]);
+      });
+    }
+  });
+
+  // 06: highlight of 要被移除_大樹.MOV (0.5-10s, sign -> trunk -> canopy),
+  // 72 frames; preloads only when the chapter nears, poster covers the wait.
+  var treeScrub=makeScrubber({
+    sec:sections[6], canvas:document.getElementById('treeCanvas'),
+    loadEl:document.getElementById('treeLoad'), N:36,
+    dir:'assets/tree/', dirHd:'assets/tree-hd/', stillFrame:28,
+    frameRect:function(img,cw,ch){
+      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*1.02;
+      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
+      return [(cw-w)/2,(ch-h)/2,w,h];
+    }
+  });
+  window.addEventListener('resize',function(){
+    pondScrub.size(); walkScrub.size(); treeScrub.size();
+    pondScrub.update(); walkScrub.update(); treeScrub.update();
+  });
+
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false;});}
+  },{passive:true});
+  window.addEventListener('resize',onScroll);
+  window.addEventListener('load',onScroll);
+  onScroll();
+
+  /* ---------- copy invite code ---------- */
+  var copyBtn=document.getElementById('copyCode');
+  if(copyBtn){
+    var copyTimer=null, copyLabel=copyBtn.textContent;
+    function copyDone(ok){
+      copyBtn.textContent=ok?'已複製 ✓':'複製失敗，請長按上方邀請碼';
+      copyBtn.classList.toggle('done',ok);
+      clearTimeout(copyTimer);
+      copyTimer=setTimeout(function(){
+        copyBtn.textContent=copyLabel;
+        copyBtn.classList.remove('done');
+      },2000);
+    }
+    function fallbackCopy(text){
+      var ta=document.createElement('textarea');
+      ta.value=text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select();ta.setSelectionRange(0,text.length);
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){ok=false;}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    copyBtn.addEventListener('click',function(){
+      var code='R8UKC9';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(
+          function(){copyDone(true);},
+          function(){copyDone(fallbackCopy(code));}
+        );
+      }else{
+        copyDone(fallbackCopy(code));
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
