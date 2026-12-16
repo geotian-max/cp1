@@ -1,5 +1,5 @@
 ---
-title: 《空槍》香港票房奇慘但在中國賣爆了：片頭字幕的香港困境(上篇)
+title: 《空槍》香港票房奇慘但在中國賣爆了：片頭的括號（上篇）
 slug: kongqiang-hong-kong-cinema
 date: 2026-12-11
 summary: >-
@@ -62,3 +62,6 @@ Netflix 最近有新電影上架了，《空槍》。
 ### 延伸閱讀
 
 - [觀點投書：川普《西藏旅行對等法》與金馬陶晶瑩](https://www.storm.mg/article/741825)（風傳媒，2018）——2018 年金馬獎後寫的：市場開放不能是單行道，面對極權國家，必須擁有籌碼。
+
+---
+下篇：[《空槍》聊天室的火氣比槍聲大（下篇）](https://www.teddy4tpe.tw/2026/12/16/kongqiang-chatroom-fire.html)
