@@ -2,8 +2,7 @@
 title: 《空槍》聊天室的火氣比槍聲大（下篇）
 slug: kongqiang-chatroom-fire
 date: 2026-12-16
-summary: >-
-  《空槍》片頭字幕貼上 Threads，香港觀眾的火氣全在留言區：點開、看到（中國香港）、關掉。從「偽港產片」、宏福苑到九家制片方，這是下篇的帳本。
+summary: 《空槍》片頭字幕貼上 Threads，香港觀眾的火氣全在留言區：點開、看到（中國香港）、關掉。從「偽港產片」、宏福苑到九家制片方，這是下篇的帳本。
 cover_image: /assets/posts/2026-12-11-kongqiang-hong-kong-cinema.jpg
 tags:
   - 香港電影
@@ -12,13 +11,9 @@ tags:
   - 台灣電影
 popular: false
 ---
-上篇：[《空槍》（中國香港）：香港票房不到百分之一，括號就先戴好（上篇）](https://www.teddy4tpe.tw/2026/12/11/kongqiang-hong-kong-cinema.html)
-
-上一篇開胃菜，這一篇火力全開，這火氣比槍聲還要大。
-
 上一篇說香港在這部片只值百分之一的話語權。留言區打開，我找到百分之九十九的火氣，居然全在這裡。
 
-12 月 11 日晚上，我把片頭字幕貼上 Threads。至今 45,766 次觀看、226 則回覆。留言原文都在這裡：https://www.threads.com/@td3small/post/Dgzz7rUILM5 最熱的一則 1,602 個讚，整則就一句話：「電影開始時看到這幾句字幕，香港人都會明白，這部電影不看也罷！」
+12 月 11 日晚上，我把片頭字幕貼上 Threads。至今 45,766 次觀看、226 則回覆。留言原文都在這裡：[https://www.threads.com/@td3small/post/Dgzz7rUILM5](https://www.threads.com/@td3small/post/Dgzz7rUILM5) 最熱的一則 1,602 個讚，整則就一句話：「電影開始時看到這幾句字幕，香港人都會明白，這部電影不看也罷！」
 
 槍都還沒開，看到字幕就關掉，比政客翻臉還要快。
 
@@ -52,7 +47,6 @@ popular: false
 
 吃人連骨頭都不吐，吃了你的飯，還要你收碗。
 
-
 有人只留一句：「宏福苑大火之後，話 97 前秩序崩壞。」
 
 ![Threads 留言截圖（帳號已馬賽克）「宏福苑大火之後話 97 前秩序崩壞」](/assets/posts/2026-12-16-kongqiang-chatroom-fire-comment-08.jpg)
@@ -60,7 +54,6 @@ popular: false
 這一句，不用解釋。宏福苑事件，現實的香港在燒，電影的香港在交作業。
 
 還有人提《十年》：「『十年』就係港產片，不過回歸後，真港產片已經唔可以喺香港播。」預言的十年已經到了。現實比預言，走得還快。
-
 
 ![Threads 留言截圖（帳號已馬賽克）「『十年』就係港產片，不過回歸後，真港產片已經唔可以喺香港播」](/assets/posts/2026-12-16-kongqiang-chatroom-fire-comment-09.jpg)
 
@@ -94,7 +87,8 @@ popular: false
 
 台灣人，想像一下
 
-
 留言區最後一種聲音，是感謝。「感謝台灣的明白人。」還有一則六個字：「想像一下，中國台灣。」
 
-台灣觀眾，你想像得出來嗎？
+台灣觀眾，你想像得出來嗎？  
+  
+上篇：[《空槍》（中國香港）：香港票房不到百分之一，括號就先戴好（上篇）](https://www.teddy4tpe.tw/2026/12/11/kongqiang-hong-kong-cinema.html)
