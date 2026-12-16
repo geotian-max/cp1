@@ -4,26 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="公園正在施工，在怪手進來之前，林柏勛先把富民生態公園用 LiDAR「掃」了下來：27,554,466 個點，捲動就能走進舊的公園。" />
-<link rel="canonical" href="https://www.teddy4tpe.tw/fumin/story/" />
-<link rel="icon" href="/favicon.ico" />
-<meta property="og:type" content="article" />
-<meta property="og:title" content="用鍵盤逛公園｜富民生態公園捲動故事" />
-<meta property="og:description" content="在怪手進來之前，先把整座公園掃下來。捲動走過生態池、步道與將被移除的白千層。" />
-<meta property="og:url" content="https://www.teddy4tpe.tw/fumin/story/" />
-<meta property="og:image" content="https://www.teddy4tpe.tw/fumin/story/assets/og.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JVQXRYP4WK"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JVQXRYP4WK');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
-if(h.indexOf('/fumin/')!==-1&&h.indexOf('/story')===-1)gtag('event','fumin_3d_click',{link_url:h});
-else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{link_url:h});});</script>
-
-<title>用鍵盤逛公園｜富民生態公園捲動故事｜林柏勛</title>
+<link rel="icon" href="data:," />
+<title>富民生態公園捲動敘事試看版</title>
 <style>
   :root{
     --bg:#06090a; --ink:#f2f5ef; --muted:#b9c4b4; --accent:#a8d86e; --accent2:#e8c15a;
-    --card:rgba(8,14,10,.56); --line:rgba(242,245,239,.22);
+    --card:rgba(8,14,10,.66); --line:rgba(242,245,239,.22);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -34,37 +20,44 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
 
   /* ---------- sticky visual stage ---------- */
   .stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0}
-  .scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+  .scene{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
   .scene.on{opacity:1}
   .scene img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
-  /* 00: excavator sits on the right of the photo; crop toward it so it
-     moves left into frame, then JS pans the crop further right with
-     scroll (same technique as 01) */
-  .scene[data-scene="0"] img{object-position:72% 56%}
+  /* 00: excavator frames (1214 00.mp4, camera pans from the dirt
+     pile to the yellow excavator, past the wrapped tree, then back) */
+  .scene.exc{background:#2a2f28}
   /* 04 top view: zoomed in close, scroll pans it top to bottom (JS drives translateY) */
   .scene.top{background:#e9e6da}
   .scene.top img{position:absolute;left:50%;top:0;width:auto;height:175svh;max-width:none}
   .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,10,.55),transparent 30%,transparent 55%,rgba(6,9,10,.72));pointer-events:none}
   .scene-tag{position:absolute;left:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    font-size:.8rem;letter-spacing:.14em;color:var(--muted);background:rgba(6,9,10,.55);
-    padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(6px)}
+    font-size:.8rem;letter-spacing:.14em;color:var(--muted);background:rgba(6,9,10,.72);
+    padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px}
 
   /* ---------- progress rail ---------- */
   .rail{position:fixed;right:.7rem;top:50%;transform:translateY(-50%);z-index:20;
     display:flex;flex-direction:column;gap:.35rem}
   .rail a{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;
-    border-radius:999px;border:1px solid var(--line);background:rgba(6,9,10,.55);backdrop-filter:blur(6px);
+    border-radius:999px;border:1px solid var(--line);background:rgba(6,9,10,.72);
     color:var(--muted);text-decoration:none;font-size:.72rem;font-variant-numeric:tabular-nums;
     transition:background .3s,color .3s,border-color .3s}
   .rail a.on{background:var(--accent);color:#101a08;border-color:var(--accent);font-weight:700}
-  .bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:0;z-index:21}
+  .bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:21}
 
   /* ---------- scrolling copy ---------- */
   .flow{position:relative;z-index:10;margin-top:-100svh}
   section{min-height:135svh;display:flex;align-items:center;padding:12svh 3.4rem 12svh 1.1rem}
-  section.hero{min-height:100svh;align-items:flex-end;padding-bottom:14svh}
+  /* frame-sequence scrub chapters: section height is the scroll
+     distance that plays the chapter's frames forward and back,
+     reallocated by the frame counts (00:27 01:50 02:51 03:48
+     05:65 06:48) at roughly 3.7-4.4svh of scroll per frame. 02 plays
+     frames 1-51 only: source frames 52-70 are a near-identical
+     stopped camera, so the chapter was cut from 280svh to
+     200svh instead of ending on a long static tail. */
+  section.hero{min-height:170svh;display:block;padding-top:0;padding-bottom:0}
+  .hero-hold{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding-bottom:14svh}
   .card{max-width:34rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;
-    padding:1.4rem 1.35rem 1.5rem;backdrop-filter:blur(10px);text-shadow:0 1px 10px rgba(0,0,0,.55);
+    padding:1.4rem 1.35rem 1.5rem;text-shadow:0 1px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6);
     opacity:.25;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
   section.on .card{opacity:1;transform:none}
   .no{font-size:.85rem;letter-spacing:.35em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
@@ -107,35 +100,88 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
   .join-link{font-size:.95rem}
   .credit{font-size:.85rem;color:var(--muted);margin-top:1.2rem;line-height:1.7}
   .credit a{color:var(--accent);padding:.4rem 0;display:inline-block}
+  /* home link: house icon at the very start and the very end */
+  .home-link{display:inline-flex;align-items:center;gap:.45rem;color:var(--ink);
+    text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.06em;
+    background:rgba(6,9,10,.72);border:1px solid var(--line);border-radius:999px;
+    padding:.5rem .9rem;min-height:2.75rem}
+  .home-link svg{width:1.15rem;height:1.15rem;flex:none;color:var(--accent)}
+  section.hero{position:relative}
+  .hero-home{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));left:0;z-index:5}
+  .home-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
 
-  /* ---------- scroll-scrub walk segment ---------- */
-  .scene canvas{width:100%;height:100%;display:block}
-  section.walk{min-height:460svh;display:block;padding:0;position:relative}
+  /* ---------- frame-sequence scrub chapters (00 01 02 03 05 06) ----------
+     Poster img (the chapter's first frame) underneath until the
+     canvas draws, then the poster fades out so only
+     scroll-driven frames show. */
+  .scene.scrub img{position:absolute;inset:0;transition:opacity .3s ease}
+  .scene.scrub.live img{opacity:0}
+  .scene.scrub canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* v44 frames are portrait 1080x1920 and fill the stage as shot:
+     centered cover, no side crop and no extra zoom (the old
+     landscape frames were cropped/zoomed to fit) */
+  .scene.scrub img{object-position:50% 50%}
+  .scene.pond{background:#0a0f0a}
+  .scene.walk{background:#0a0f0a}
+  .scene.fpv{background:#050807}
+  .ver{border:1px solid var(--accent);color:var(--accent);border-radius:999px;
+    padding:.12rem .55rem;font-size:.72rem;letter-spacing:.08em;white-space:nowrap}
+  section.walk{min-height:200svh;display:block;padding:0;position:relative}
   section.walk .card{position:absolute;left:1.1rem;right:3.4rem;top:12svh;max-width:34rem}
   .mile{position:absolute;left:1.1rem;right:3.4rem;max-width:26rem;background:var(--card);
-    border:1px solid var(--line);border-radius:1rem;padding:1rem 1.15rem;backdrop-filter:blur(10px);
-    text-shadow:0 1px 10px rgba(0,0,0,.55);
+    border:1px solid var(--line);border-radius:1rem;padding:1rem 1.15rem;
+    text-shadow:0 1px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6);
     opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
   .mile.show{opacity:1;transform:none}
   .mile p{margin:0;font-size:1rem}
   .walk-load{color:var(--accent2);font-size:.88rem;letter-spacing:.08em;margin-top:.9rem;min-height:1.4em}
+  /* 00: loading progress sits beside the down arrow */
+  .load-inline{color:var(--accent2);font-size:.92rem;letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .load-inline.done{color:var(--accent)}
 
-  /* ---------- 06: scroll-scrub tree clip, copy split top/bottom ---------- */
-  .scene.tree{background:#232b20 url(assets/tree-poster.jpg) center/cover no-repeat}
-  /* ---------- 01: scroll-scrub pond clip, card sticks while it plays ---------- */
-  .scene.pond{background:#232b20 url(assets/pond-poster.jpg) center/cover no-repeat}
-  section.pond{min-height:360svh;display:block;padding-top:16svh}
+  /* ---------- 06: white-bark tree frames, copy split top/bottom ---------- */
+  .scene.tree{background:#232b20}
+  /* ---------- 01: walk-in frames, card sticks while scrubbing ---------- */
+  section.pond{min-height:200svh;display:block;padding-top:0}
+  /* card pins only for the first stretch, then scrolls away so the
+     pond frames finish unobstructed */
+  .card-hold{height:120svh;padding-top:16svh}
+  section.pond .card-hold{height:130svh}
   section.pond .card{position:sticky;top:16svh}
-  section.end{min-height:360svh;display:block;padding:0;position:relative}
+  /* ---------- 03: point-cloud orbit frames ----------
+     48 frames from the 03數字章 clip (the whole park turning on
+     black), scrubbed by scroll like the other frame chapters:
+     190svh of scroll for 48 frames (~4svh per frame), so the
+     last frame lands exactly as 04 takes over — no static tail.
+     The number card pins for the first stretch, then scrolls
+     away so the turn finishes unobstructed. */
+  .scene.lidar{background:#000}
+  section.lidar{min-height:190svh;display:block;padding-top:0}
+  section.lidar .card-hold{height:120svh}
+  section.lidar .card{position:sticky;top:16svh}
+  /* ---------- 05: first-person point-cloud walk frames ---------- */
+  section.fpv{min-height:240svh;display:block;padding-top:0}
+  section.fpv .card{position:sticky;top:16svh}
+  /* 05 card only pins briefly: read it, then it scrolls away */
+  section.fpv .card-hold{height:110svh}
+  section.end{min-height:230svh;display:block;padding:0;position:relative}
   .end-intro{position:absolute;left:1.1rem;right:3.4rem;top:10svh}
-  .end-cta{position:absolute;left:1.1rem;right:3.4rem;bottom:calc(6svh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* bottom offset clears the scene-tag pill ("圖為幾乎達到受保標準的白千層")
+     pinned at bottom-left, so the CTA card never covers it */
+  .end-cta{position:absolute;left:1.1rem;right:3.4rem;bottom:calc(4.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .end-cta .cta{margin-top:0}
+  /* CTA enters near the end of the section scroll (JS toggles .show) */
+  section.end .end-cta{opacity:0;transform:translateY(48px);visibility:hidden;
+    transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s}
+  section.end .end-cta.show{opacity:1;transform:none;visibility:visible;
+    transition:opacity .8s ease,transform .8s ease}
   @media (min-width:900px){
     .end-intro,.end-cta{left:8vw;right:auto;width:min(34rem,calc(100vw - 8vw - 4rem))}
   }
 
   /* ---------- 04: tall section, card sticks while the map pans ---------- */
-  section.pan{min-height:380svh;display:block;padding-top:16svh}
+  section.pan{min-height:380svh;display:block;padding-top:0}
   section.pan .card{position:sticky;top:16svh}
   @media (min-width:900px){
     section.walk .card{left:8vw;right:auto}
@@ -148,17 +194,44 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
     .cta{flex-direction:row}
     .cta a{flex:1}
   }
+  /* ---------- desktop: WEBTOON-style centered column ----------
+     Wider than a phone, the story stops stretching edge to edge:
+     stage, copy, rail and progress bar all live in one 720px
+     column centered on the dark page, so frames keep their
+     phone framing and are never upscaled to a wide monitor.
+     Phone layout (<=820px) is untouched. This block sits after
+     the old >=900px full-width rules to override them, and
+     before reduced-motion so those rules still win. */
+  @media (min-width:821px){
+    .stage{width:720px;margin-inline:auto;
+      box-shadow:0 0 0 1px var(--line),0 0 70px rgba(0,0,0,.85)}
+    .flow{width:720px;margin-inline:auto}
+    .rail{right:calc((100vw - 720px)/2 + .7rem)}
+    .bar{left:calc((100vw - 720px)/2);width:720px}
+    section{padding-left:1.1rem;padding-right:3.4rem}
+    section:nth-of-type(even){justify-content:flex-start}
+    section.walk .card{left:1.1rem;right:3.4rem}
+    .mile{left:1.1rem;right:3.4rem}
+    .end-intro,.end-cta{left:1.1rem;right:3.4rem;width:auto}
+    /* phone framing inside the column, not a wide-screen crop */
+    .scene.top img{height:175svh}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .scene{transition:none}
     .card{transition:none;opacity:1;transform:none}
     .hint .arr{animation:none}
+    section.hero{min-height:100svh}
     section.walk{min-height:100svh}
     .mile{display:none}
     section.end{min-height:0;display:flex;flex-direction:column;gap:1rem;padding:12svh 3.4rem 12svh 1.1rem}
     .end-intro,.end-cta{position:static}
+    section.end .end-cta{opacity:1;transform:none;visibility:visible}
     section.pan{min-height:100svh}
     section.pond{min-height:100svh}
+    .card-hold{height:auto}
+    section.lidar{min-height:100svh}
+    section.fpv{min-height:100svh}
     .scene.top img{left:0;width:100%;height:100%;object-fit:contain}
   }
 </style>
@@ -169,13 +242,13 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
 
 <!-- sticky stage: scenes crossfade + push in as you scroll -->
 <div class="stage" aria-hidden="true">
-  <div class="scene" data-scene="0"><img src="assets/excavator.jpg" alt="" /></div>
-  <div class="scene pond" data-scene="1"><canvas id="pondCanvas" aria-hidden="true"></canvas></div>
-  <div class="scene" data-scene="2"><canvas id="walkCanvas" aria-hidden="true"></canvas></div>
-  <div class="scene" data-scene="3"><img src="assets/pavilion.jpg" alt="" /></div>
-  <div class="scene top" data-scene="4"><img src="assets/hero.jpg" alt="" /></div>
-  <div class="scene" data-scene="5"><img src="assets/lidar.jpg" alt="" /></div>
-  <div class="scene tree" data-scene="6"><canvas id="treeCanvas" aria-hidden="true"></canvas></div>
+  <div class="scene scrub exc" data-scene="0"><img src="assets/ch00-poster-v44.webp" alt="" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+  <div class="scene scrub pond" data-scene="1"><img src="assets/ch01-poster-v44.webp" alt="" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+  <div class="scene scrub walk" data-scene="2"><img src="assets/ch02-poster-v44.webp" alt="" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+  <div class="scene scrub lidar" data-scene="3"><img src="assets/ch03-frames-v51/f001.webp" alt="" fetchpriority="low" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+  <div class="scene top" data-scene="4"><img src="assets/hero.jpg" alt="" fetchpriority="low" decoding="async" /></div>
+  <div class="scene scrub fpv" data-scene="5"><img src="assets/ch05-poster-v44.webp" alt="" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+  <div class="scene scrub tree" data-scene="6"><img src="assets/ch06-poster-v44.webp" alt="" decoding="async" /><canvas aria-hidden="true"></canvas></div>
   <div class="veil"></div>
   <div class="scene-tag" id="sceneTag">富民生態公園施工現場</div>
 </div>
@@ -193,60 +266,69 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
 <main class="flow">
 
   <section class="hero" id="s0" data-i="0">
+    <div class="hero-hold">
+    <div class="hero-home"><a class="home-link" href="https://www.teddy4tpe.tw/" aria-label="回主頁 teddy4tpe.tw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>回主頁</span></a></div>
     <div class="card">
       <p class="no">民生社區・富民生態公園</p>
-      <h1 style="white-space:nowrap">用鍵盤逛公園</h1>
-      <p class="lede">公園正在施工，在怪手進來之前，我先把富民生態公園「掃」了下來，歡迎一起跟我走進這個舊的公園。</p>
-      <div class="hint" aria-hidden="true"><span class="arr" style="font-size:1.8rem">↓</span></div>
+      <h1 style="white-space:nowrap">線上逛公園</h1>
+      <p class="lede">公園正施工，我在怪手之前先把公園「掃」了下來。</p>
+      <div class="hint"><span class="arr" style="font-size:1.8rem" aria-hidden="true">↓</span><span class="load-inline" id="excLoad">影格載入中 0%（0/27 格）</span></div>
+    </div>
     </div>
   </section>
 
   <section class="pond" id="s1" data-i="1">
+    <div class="card-hold">
     <div class="card">
       <p class="no">01 — 施工開始了</p>
-      <h2>樹木、地景、步道，<br />都會改變</h2>
-      <p>公共工程最難稽查的地方，是施工前後的對照往往只剩幾張照片：角度不同、位置不明，事後很難證明「原本長什麼樣子」。</p>
-      <p>所以在地景被改掉之前，先把整座公園完整記錄下來。</p>
-      <div class="hint"><span class="arr">↓</span> 往下滑，走過鳥語生態池</div>
+      <p class="lede">樹木 景物 生態 都會變</p>
+      <div class="hint"><span class="arr">↓</span> 往下滑，涼亭與濕壁生態</div>
       <p class="walk-load" id="pondLoad">影格載入中…</p>
+    </div>
     </div>
   </section>
 
   <section class="walk" id="s2" data-i="2">
     <div class="card">
-      <p class="no">02 — 捲動走公園</p>
-      <h2>這一段，你自己走</h2>
-      <p>往下滑，你就往前走；停下來，畫面就停。步道、涼亭、樹蔭——這是施工前公園的點雲實景，一格一格拆自漫遊影片。</p>
-      <div class="hint"><span class="arr">↓</span> 慢慢滑，走進去</div>
+      <p class="no">02 — 走進公園</p>
+      <h2>慢慢走</h2>
+      <p>步道、樹蔭都這是施工前公園的點雲實景，用手指滑，慢慢走，往上滑，也可以倒退走。</p>
+      <div class="hint"><span class="arr">↓</span> 用手指，策馬入林</div>
       <p class="walk-load" id="walkLoad">影格載入中…</p>
     </div>
-    <div class="mile" data-mile="0" style="top:38%"><p>步道兩旁，是掃描當天的樹。滑快一點，就像快走。</p></div>
-    <div class="mile" data-mile="1" style="top:62%"><p>走到舞台前廣場，停在這邊看一看也沒關係。感受公園裡的風。</p></div>
-    <div class="mile" data-mile="2" style="top:86%"><p>再回頭，回到步道，再一次被樹木包圍。</p></div>
+    <div class="mile" data-mile="0" style="top:38%"><p>步道兩旁，是掃描當天的樹。</p></div>
+    <div class="mile" data-mile="1" style="top:86%"><p>用手指回到步道，好像再次被樹木包圍。</p></div>
   </section>
 
-  <section id="s3" data-i="3">
+  <section class="lidar" id="s3" data-i="3">
+    <div class="card-hold">
     <div class="card">
-      <p class="no">03 — 二千七百五十五萬個點</p>
+      <p class="no">03 二千七百五十五萬個點</p>
       <div class="bignum"><span id="count">0</span><small>個點</small></div>
       <p>LiDAR 點雲記錄的是每一個點的真實座標。樹木的相對位置、涼亭的高度、步道的走向，全都被保留下來——不是照片，是可以走進去的空間。</p>
       <div class="facts">
         <div class="fact"><b>免安裝</b><span>點開連結，瀏覽器裡就能逛</span></div>
         <div class="fact"><b style="white-space:nowrap">100MB 以下</b><span>主要檔案大小，公開放在網路上</span></div>
       </div>
+      <div class="hint"><span class="arr">↓</span> 用手指滑，整座公園慢慢轉</div>
+      <p class="walk-load" id="lidarLoad">影格載入中…</p>
+    </div>
     </div>
   </section>
 
   <section class="pan" id="s4" data-i="4">
+    <div class="card-hold">
     <div class="card">
       <p class="no">04 — 從天上看</p>
       <h2>紅線，是我走過的路</h2>
-      <p>這是點雲的俯視圖：藍框是公園範圍，紅線是掃描時一步一步走出來的步行軌跡，格線間隔 20 公尺。</p>
+      <p>這是點雲的俯視圖：藍框是公園範圍，紅線是掃描時我用雙腳走出來的步行軌跡。</p>
       <div class="hint"><span class="arr">↓</span> 往下滑，慢慢看完整座公園</div>
+    </div>
     </div>
   </section>
 
-  <section id="s5" data-i="5">
+  <section class="fpv" id="s5" data-i="5">
+    <div class="card-hold">
     <div class="card">
       <p class="no">05 — 怎麼逛</p>
       <h2>跟第一人稱遊戲一樣</h2>
@@ -258,22 +340,21 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
         <span class="key">Esc 釋放滑鼠</span>
       </div>
       <p>手機版單指拖曳轉頭，左下角搖桿移動。</p>
+      <p class="walk-load" id="fpvLoad">影格載入中…</p>
+    </div>
     </div>
   </section>
 
   <section class="end" id="s6" data-i="6">
     <div class="card end-intro">
       <p class="no">06 — 施工後，同一個視角</p>
-      <h2>一棵樹一棵樹地對照</h2>
-      <p>公園施工會改變地景，但改變不該是黑箱。等施工完成，任何人都能回到同一個視角，比對哪些樹還在、哪些地景被改掉，讓稽查有憑有據。</p>
-      <p>現在，先進去逛逛舊的富民生態公園。</p>
+      <h2>一棵樹 一棵樹 對照</h2>
       <div class="hint"><span class="arr">↓</span> 往下滑，從解說牌看到樹冠</div>
       <p class="walk-load" id="treeLoad">影格載入中…</p>
     </div>
     <div class="card end-cta">
       <div class="cta">
-        <a class="go" href="https://www.teddy4tpe.tw/fumin/" target="_blank" rel="noopener">進入互動 3D 公園 →</a>
-        <a class="sub" href="https://www.teddy4tpe.tw/2026/12/10/fumin-lidar-3d.html" target="_blank" rel="noopener">看完整介紹文</a>
+        <a class="go" href="https://www.teddy4tpe.tw/fumin/" target="_blank" rel="noopener">馬上 PLAY 3D公園</a>
       </div>
       <div class="muse-note">
         <p style="margin:0">本專案，是我跟AI一起查核製作的。歡迎獲取推薦碼：</p>
@@ -283,8 +364,8 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
           <a class="join-link" href="https://muse.ai/join" target="_blank" rel="noopener">前往加入 Muse →</a>
         </div>
       </div>
-      <p class="credit">掃描與製作：林柏勛。完整版也做成了影片——《台北冷芝士》S3E1，每週二、週五有新集數。<br />
-      更多作品在 <a href="https://www.teddy4tpe.tw/" target="_blank" rel="noopener">teddy4tpe.tw</a></p>
+      <p class="credit">掃描與製作：林柏勛。完整版也做成了影片——《台北冷芝士》S3E1，每週二、週五有新集數。</p>
+      <p class="home-row"><a class="home-link" href="https://www.teddy4tpe.tw/" aria-label="回主頁 teddy4tpe.tw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>回主頁</span></a><a class="home-link" href="https://www.teddy4tpe.tw/2026/12/10/fumin-lidar-3d.html" target="_blank" rel="noopener" aria-label="看完整文章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg><span>看完整文章</span></a></p>
     </div>
   </section>
 
@@ -299,28 +380,45 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
   var bar=document.getElementById('bar');
   var tags=[
     '富民生態公園施工現場',
-    '鳥語生態池木棧道與受保樹木',
-    '捲動走公園・點雲漫遊影格',
-    '點雲裡的涼亭',
+    '涼亭與濕壁生態',
+    '走進公園・點雲漫遊',
+    '整座公園・點雲旋轉',
     '點雲俯視圖・紅線為掃描步行軌跡',
-    '點雲裡的舞台廣場',
-    '將被移除的白千層大樹'
+    '點雲裡的第一人稱視角',
+    '圖為幾乎達到受保標準的白千層'
   ];
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var active=-1, counted=false;
+  var topImg=scenes[4].querySelector('img');
+  var active=-1, countState='idle', countRaf=null;
 
   function countUp(){
-    if(counted) return; counted=true;
+    if(countState!=='idle') return; countState='running';
     var el=document.getElementById('count'), target=27554466;
-    if(reduced){ el.textContent=target.toLocaleString('en-US'); return; }
-    var t0=null, dur=1800;
+    if(reduced){ el.textContent=target.toLocaleString('en-US'); countState='done'; return; }
+    var t0=null, dur=2800;
     function step(t){
+      if(countState!=='running')return;
       if(!t0)t0=t;
-      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,2.2);
       el.textContent=Math.round(target*e).toLocaleString('en-US');
-      if(p<1)requestAnimationFrame(step);
+      if(p<1){countRaf=requestAnimationFrame(step);}
+      else{el.textContent=target.toLocaleString('en-US');countState='done';}
     }
-    requestAnimationFrame(step);
+    countRaf=requestAnimationFrame(step);
+  }
+  // entering 03 (either direction) rolls the number; leaving the
+  // chapter entirely re-arms it so the next entry rolls again
+  function countWatch(){
+    var r=sections[3].getBoundingClientRect(), vh=window.innerHeight;
+    if(r.top>vh*1.05||r.bottom<-vh*0.05){
+      if(countState!=='idle'){
+        countState='idle';
+        if(countRaf)cancelAnimationFrame(countRaf);
+        document.getElementById('count').textContent='0';
+      }
+    }else if(r.top<=vh*0.55&&r.bottom>=vh*0.45){
+      countUp();
+    }
   }
 
   function setActive(i){
@@ -329,7 +427,6 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
     sections.forEach(function(s,j){s.classList.toggle('on',j===i);});
     rails.forEach(function(r,j){r.classList.toggle('on',j===i);});
     tag.textContent=tags[i];
-    if(i===3)countUp();
   }
 
   function onScroll(){
@@ -340,10 +437,9 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
       if(r.top<=mid&&r.bottom>=mid){best=i;bestDist=-1;}
       else if(bestDist>=0&&d<bestDist){bestDist=d;best=i;}
       // push-in: scale the active scene by progress through its section
-      if(!reduced){
-        var p=Math.min(1,Math.max(0,(window.innerHeight-r.top)/(window.innerHeight+r.height)));
-        var img=scenes[i].querySelector('img');
-        if(img&&scenes[i].classList.contains('top')){
+      if(!reduced&&i===4){
+        var img=topImg;
+        if(img){
           // 04: zoomed top view, pan from the top of the map to the bottom
           // as the tall section scrolls through (park sits right of center,
           // so anchor the 60% column to the middle of the screen)
@@ -351,183 +447,254 @@ else if(h.indexOf('fumin-lidar-3d')!==-1)gtag('event','fumin_article_click',{lin
           var q=range>0?Math.min(1,Math.max(0,-r.top/range)):0;
           var maxPan=Math.max(0,img.offsetHeight-window.innerHeight);
           img.style.transform='translateX(-60%) translateY('+(-q*maxPan).toFixed(1)+'px)';
-        }else if(img&&i===0){
-          // 00: same scroll-driven horizontal pan as 01 — crop window
-          // sweeps right across the excavator photo as you scroll away
-          // from the hero (p starts at .5 at the top, q 0→1), plus a
-          // matching leftward slide so wide screens pan too. Starts at
-          // the approved framing (excavator left in frame) and pans
-          // further onto it.
-          var q0=Math.min(1,Math.max(0,(p-0.5)/0.3));
-          img.style.objectPosition=(72+26*q0).toFixed(1)+'% 56%';
-          var s0=1.14+p*0.10;
-          img.style.transform='scale('+s0.toFixed(3)+') translateX('+(-3-5*q0).toFixed(2)+'%) translateY('+((p-0.5)*-2.2).toFixed(2)+'%)';
-        }else if(img){
-          var scale=1.06+p*0.14;
-          img.style.transform='scale('+scale.toFixed(3)+') translateY('+((p-0.5)*-2.2).toFixed(2)+'%)';
         }
       }
     });
     setActive(best);
-    pondScrub.update();
-    walkScrub.update();
-    treeScrub.update();
+    scheduleLoads(best);
+    countWatch();
+    scrubs.forEach(function(sc){sc.update();});
+    scrollCards();
     var h=document.documentElement;
     var max=h.scrollHeight-window.innerHeight;
-    bar.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+    bar.style.transform='scaleX('+(max>0?(window.scrollY/max):0)+')';
   }
 
-  /* ---------- scroll scrubbing: frame sequences (02 walk, 06 tree) ---------- */
-  function makeScrubber(opts){
-    var sec=opts.sec, canvas=opts.canvas, ctx=canvas.getContext('2d'),
-        loadEl=opts.loadEl, N=opts.N,
-        dir=(window.innerWidth>=900?opts.dirHd:opts.dir),
-        frames=new Array(N), loaded=new Array(N), loadedCount=0,
-        preloadStarted=false, near=false, looping=false,
-        targetFrame=0, currentFrame=0, drawnFrame=-1;
-
-    function frameSrc(i){ return dir+'f'+('00'+(i+1)).slice(-3)+'.webp'; }
-    function size(){
-      var dpr=Math.min(window.devicePixelRatio||1,2);
-      canvas.width=Math.round(window.innerWidth*dpr);
-      canvas.height=Math.round(window.innerHeight*dpr);
-      drawnFrame=-1;
+  /* ---------- frame-sequence scrub chapters (00 01 02 03 05 06) ----------
+     v44: frames re-extracted from the 1214 portrait 1080x1920
+     clips (00:27 01:50 02:51 of 70, tail trimmed, 05:65 06:48 frames, WebP q75,
+     ~96MB for the five chapters). 03 rejoined as frames in v51
+     (48 frames, 4.7MB, replacing the GLB viewer); 04 stays the
+     top-view pan.
+     Loading follows the reader: the first chapter loads first,
+     and only the next frame chapter preloads ahead (01 during
+     00, 02 during 01, 03 during 02, 05 during 04, 06 during 05), starting
+     once the chapter on screen has finished loading so the
+     opening is never competing with a 28MB preload. Jumping
+     straight to a chapter via the rail starts it immediately.
+     Within a chapter, frames load coarse-to-fine (every 4th
+     first, then the gaps) in small batches, pre-decoded as
+     plain <img> elements; scrolling only swaps an already
+     decoded image onto the canvas, forward and reverse alike,
+     and nearest() falls back to the closest loaded frame.
+     Deliberately NOT fetch()+createImageBitmap: inside the
+     sandboxed iframe fetch() is CORS-blocked (opaque origin)
+     while <img> loads fine, and iOS WebKit cannot reliably
+     redraw an ImageBitmap it has already drawn — which is
+     exactly what scrolling back up needs.
+     Progress spans exactly the stretch where the chapter is
+     the active scene, so frames move for the whole scroll
+     with no static tail and none left unseen: middle chapters
+     run from their top edge at mid-viewport (activation) to
+     their bottom edge at mid-viewport (next activation); the
+     hero starts on screen so it runs from scroll 0 to the 01
+     activation; 06 is the last chapter, so it runs from its
+     activation to the very end of the page. */
+  function makeScrub(cfg){
+    var N=cfg.n, i=cfg.i, sec=sections[i], scene=scenes[i],
+        canvas=scene.querySelector('canvas'), ctx=canvas.getContext('2d'),
+        loadEl=document.getElementById(cfg.loadId),
+        frames=new Array(N), loaded=0, settledCount=0, started=false,
+        drawn=-1, lastW=0, lastH=0, expect=reduced?1:N,
+        settledCbs=[];
+    // versioned directory names double as cache-busters: a stale
+    // cached page can never pair this build's HTML with old frames
+    function url(k){
+      var n=k+1;
+      return 'assets/'+cfg.dir+'-frames-'+(cfg.ver||'v44')+'/f'+(n<10?'00':n<100?'0':'')+n+'.webp';
     }
-    function drawFrame(i){
-      if(i===drawnFrame||!loaded[i])return;
-      var img=frames[i], cw=canvas.width, ch=canvas.height;
-      var r=opts.frameRect(img,cw,ch);
-      ctx.drawImage(img,r[0],r[1],r[2],r[3]);
-      drawnFrame=i;
+    function showLoad(){
+      if(!loadEl)return;
+      if(i===0){
+        // 00: progress beside the down arrow, driven by the real
+        // count of this chapter's frames that have loaded
+        if(settledCount>=expect){
+          if(loaded>=expect){
+            // reduced motion loads only the first frame, so no count there
+            loadEl.textContent=reduced?'載入完成，往下滑'
+              :'載入完成 100%（'+loaded+'/'+expect+' 格），往下滑';
+            loadEl.classList.add('done');
+          }else{
+            loadEl.textContent='已載入 '+loaded+'/'+expect+' 格，部分影格載入失敗';
+          }
+          return;
+        }
+        loadEl.textContent='影格載入中 '+Math.round(loaded/expect*100)+'%（'+loaded+'/'+expect+' 格）';
+        return;
+      }
+      if(settledCount>=expect){loadEl.textContent=loaded?'':'影格載入失敗';return;}
+      loadEl.textContent='影格載入中 '+loaded+'/'+expect;
     }
-    function nearestLoaded(i){
-      if(loaded[i])return i;
+    function settled(){
+      settledCount++;showLoad();update();
+      if(settledCount>=expect&&settledCbs.length){
+        var cbs=settledCbs;settledCbs=[];
+        cbs.forEach(function(cb){cb();});
+      }
+    }
+    function loadFrame(k){
+      var img=new Image(), done=false;
+      function ok(){
+        if(done)return; done=true;
+        if(img.naturalWidth>0){frames[k]=img;loaded++;}
+        settled();
+      }
+      function fail(){
+        if(done)return; done=true;
+        settled();
+      }
+      img.decoding='async';
+      img.onload=function(){
+        // Store the frame the moment it loads. decode() is only a
+        // fire-and-forget warm-up: gating on its promise left the
+        // canvas blank on iOS (the promise can hang for detached
+        // images), so the poster showed through and the chapter
+        // looked like a plain video instead of a scrub.
+        if(img.decode){var dp=img.decode();if(dp&&dp.catch)dp.catch(function(){});}
+        ok();
+      };
+      img.onerror=fail;
+      img.src=url(k);
+    }
+    function start(){
+      if(started)return; started=true;
+      if(reduced){loadFrame(0);return;}
+      // coarse-to-fine batches: stride-4 skeleton first (plus the
+      // last frame), then stride-2 gaps, then the odd frames —
+      // 8 at a time, 50ms apart, so hi-res frames never decode
+      // in one burst and block the scroll
+      var order=[],seen={},k;
+      function push(k){if(!seen[k]){seen[k]=1;order.push(k);}}
+      for(k=0;k<N;k+=4)push(k);
+      push(N-1);
+      for(k=2;k<N;k+=4)push(k);
+      for(k=1;k<N;k+=2)push(k);
+      var pos=0;
+      (function batch(){
+        var end=Math.min(order.length,pos+8);
+        for(;pos<end;pos++)loadFrame(order[pos]);
+        if(pos<order.length)setTimeout(batch,50);
+      })();
+      showLoad();
+    }
+    function nearest(idx){
+      if(frames[idx])return idx;
       for(var d=1;d<N;d++){
-        if(i-d>=0&&loaded[i-d])return i-d;
-        if(i+d<N&&loaded[i+d])return i+d;
+        if(idx-d>=0&&frames[idx-d])return idx-d;
+        if(idx+d<N&&frames[idx+d])return idx+d;
       }
       return -1;
     }
-    function loadFrame(i){
-      if(frames[i])return;
-      var img=new Image();
-      img.onload=function(){
-        loaded[i]=true; loadedCount++;
-        if(loadEl){
-          loadEl.textContent=loadedCount>=N?'':('影格載入中 '+Math.round(loadedCount/N*100)+'%');
-        }
-        if(drawnFrame<0)drawFrame(nearestLoaded(Math.round(currentFrame)));
-      };
-      img.src=frameSrc(i);
-      frames[i]=img;
-    }
-    function startPreload(){
-      if(preloadStarted)return; preloadStarted=true;
-      if(reduced){ loadFrame(opts.stillFrame); if(loadEl)loadEl.textContent=''; return; }
-      // first frame + spread anchors first, then fill in order
-      loadFrame(0);
-      for(var a=10;a<N;a+=10)loadFrame(a);
-      var i=1;
-      (function next(){
-        while(i<N&&frames[i])i++;
-        if(i>=N)return;
-        loadFrame(i); i++;
-        setTimeout(next,30);
-      })();
-    }
-    function progress(){
-      var r=sec.getBoundingClientRect();
-      var range=r.height-window.innerHeight;
-      if(range<=0)return 0;
-      return Math.min(1,Math.max(0,-r.top/range));
-    }
-    function loop(){
-      if(!near){looping=false;return;}
-      currentFrame+=(targetFrame-currentFrame)*0.16;
-      if(Math.abs(targetFrame-currentFrame)<0.05)currentFrame=targetFrame;
-      var idx=nearestLoaded(Math.round(currentFrame));
-      if(idx>=0)drawFrame(idx);
-      requestAnimationFrame(loop);
+    function draw(idx){
+      var bmp=frames[idx]; if(!bmp)return;
+      var W=canvas.clientWidth,H=canvas.clientHeight;
+      if(!W||!H)return;
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+        canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+      }
+      lastW=W;lastH=H;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      // centered cover of the portrait frame, as shot: no side
+      // crop, no zoom (the old landscape crops are gone)
+      var s=Math.max(W/bmp.width,H/bmp.height);
+      var dw=bmp.width*s,dh=bmp.height*s;
+      ctx.drawImage(bmp,(W-dw)/2,(H-dh)/2,dw,dh);
+      drawn=idx;
+      scene.classList.add('live');
     }
     function update(){
-      var r=sec.getBoundingClientRect();
-      near=r.bottom>-window.innerHeight&&r.top<window.innerHeight*2;
-      if(r.top<window.innerHeight*2.5)startPreload();
+      if(!started)return;
+      var r=sec.getBoundingClientRect(),vh=window.innerHeight;
+      if(canvas.clientWidth!==lastW||canvas.clientHeight!==lastH)drawn=-1;
       if(reduced){
-        if(loaded[opts.stillFrame])drawFrame(opts.stillFrame);
+        if(frames[0]&&drawn!==0)draw(0);
         return;
       }
-      var p=progress();
-      targetFrame=p*(N-1);
-      if(opts.onProgress)opts.onProgress(p);
-      if(near&&!looping){looping=true;requestAnimationFrame(loop);}
+      var p;
+      if(cfg.span==='hero'){
+        // scroll 0 -> 01 activation (hero bottom at mid-viewport)
+        p=-r.top/(r.height-vh*0.5);
+      }else if(cfg.span==='end'){
+        // 06 activation -> page end (section bottom at viewport bottom)
+        p=(vh*0.5-r.top)/(r.height-vh*0.5);
+      }else{
+        // own activation -> next activation
+        p=(vh*0.5-r.top)/r.height;
+      }
+      p=Math.min(1,Math.max(0,p));
+      var idx=nearest(Math.round(p*(N-1)));
+      if(idx>=0&&idx!==drawn)draw(idx);
+      // live frame counter in the scene tag: scrolling back up must
+      // visibly count down, proving the canvas (not a video) is
+      // following the finger in both directions
+      if(active===i&&drawn>=0)
+        tag.textContent=tags[i]+'・影格 '+(drawn+1<10?'0':'')+(drawn+1)+'/'+N;
     }
-    size();
-    if(opts.autoPreloadDelay)setTimeout(startPreload,opts.autoPreloadDelay);
-    return {update:update,size:size};
+    return {
+      update:update,
+      start:start,
+      isSettled:function(){return settledCount>=expect;},
+      onSettled:function(cb){
+        if(settledCount>=expect)cb();else settledCbs.push(cb);
+      }
+    };
+  }
+  var scrubs=[
+    {i:0,dir:'ch00',n:27,loadId:'excLoad', span:'hero'},
+    {i:1,dir:'ch01',n:50,loadId:'pondLoad',span:'mid'},
+    {i:2,dir:'ch02',n:51,loadId:'walkLoad',span:'mid'},
+    {i:3,dir:'ch03',n:48,loadId:'lidarLoad',span:'mid',ver:'v51'},
+    {i:5,dir:'ch05',n:65,loadId:'fpvLoad', span:'mid'},
+    {i:6,dir:'ch06',n:48,loadId:'treeLoad',span:'end'}
+  ].map(makeScrub);
+  var scrubByChapter={0:scrubs[0],1:scrubs[1],2:scrubs[2],3:scrubs[3],5:scrubs[4],6:scrubs[5]};
+  // active chapter -> the one frame chapter allowed to preload.
+  // 03 preloads nothing (04 is the top-view image, already in the
+  // stage); 05 preloads while the reader is on 04.
+  var preloadAfter={0:1,1:2,2:3,4:5,5:6};
+  function scheduleLoads(activeIdx){
+    var cur=scrubByChapter[activeIdx];
+    if(cur)cur.start();
+    var nxt=preloadAfter[activeIdx];
+    if(nxt===undefined)return;
+    var target=scrubByChapter[nxt];
+    // first chapter first: the preload waits until the chapter
+    // on screen has fully loaded, unless the reader arrives
+    // there first (then cur.start() above fires immediately)
+    if(cur&&!cur.isSettled()){
+      if(!target.queued){target.queued=true;
+        cur.onSettled(function(){target.start();});}
+    }else target.start();
   }
 
-  // 01: highlight of 鳥語生態池_受保樹木.MOV (330-339.6s, boardwalk past
-  // the eco pond and the big protected tree), 72 frames; poster covers
-  // the wait while frames preload as the chapter nears.
-  var pondScrub=makeScrubber({
-    sec:sections[1], canvas:document.getElementById('pondCanvas'),
-    loadEl:document.getElementById('pondLoad'), N:36,
-    dir:'assets/pond/', dirHd:'assets/pond-hd/', stillFrame:15,
-    frameRect:function(img,cw,ch){
-      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*1.02;
-      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
-      // nudge the crop window left so the pond stays in frame on phones
-      var shift=Math.min(cw*0.14,Math.max(0,(w-cw)/2*0.9));
-      return [(cw-w)/2+shift,(ch-h)/2,w,h];
-    }
-  });
-
+  /* ---------- cards that follow scroll position ----------
+     02 milestone cards and the 06 CTA appear by how far their
+     section has scrolled through. */
   var miles=[].slice.call(document.querySelectorAll('.mile')),
-      mileRange=[[0.21,0.49],[0.51,0.79],[0.82,1.01]];
-  var walkScrub=makeScrubber({
-    sec:sections[2], canvas:document.getElementById('walkCanvas'),
-    loadEl:document.getElementById('walkLoad'), N:60,
-    dir:'assets/frames/', dirHd:'assets/frames-hd/', stillFrame:29,
-    autoPreloadDelay:2500,
-    frameRect:function(img,cw,ch){
-      // camera panned left, further than before: zoom for headroom (wide
-      // screens otherwise have no horizontal overflow), then shift the crop
-      // window left so more of the left side enters and the subject sits right.
-      var zoom=(window.innerWidth>=900?1.22:1.14);
-      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*zoom;
-      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
-      var shift=Math.min(cw*0.23,(w-cw)/2*0.95);
-      return [(cw-w)/2+shift,(ch-h)/2,w,h];
-    },
-    onProgress:function(p){
-      miles.forEach(function(m,j){
-        m.classList.toggle('show',p>=mileRange[j][0]&&p<=mileRange[j][1]);
-      });
-    }
-  });
-
-  // 06: highlight of 要被移除_大樹.MOV (0.5-10s, sign -> trunk -> canopy),
-  // 72 frames; preloads only when the chapter nears, poster covers the wait.
-  var treeScrub=makeScrubber({
-    sec:sections[6], canvas:document.getElementById('treeCanvas'),
-    loadEl:document.getElementById('treeLoad'), N:36,
-    dir:'assets/tree/', dirHd:'assets/tree-hd/', stillFrame:28,
-    frameRect:function(img,cw,ch){
-      var scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*1.02;
-      var w=img.naturalWidth*scale, h=img.naturalHeight*scale;
-      return [(cw-w)/2,(ch-h)/2,w,h];
-    }
-  });
-  window.addEventListener('resize',function(){
-    pondScrub.size(); walkScrub.size(); treeScrub.size();
-    pondScrub.update(); walkScrub.update(); treeScrub.update();
-  });
+      mileRange=[[0.18,0.68],[0.72,1.01]];
+  var endCta=document.querySelector('.end-cta');
+  function sectionProgress(sec){
+    var r=sec.getBoundingClientRect(), range=r.height-window.innerHeight;
+    if(range<=0)return 0;
+    return Math.min(1,Math.max(0,-r.top/range));
+  }
+  function scrollCards(){
+    var wp=sectionProgress(sections[2]);
+    miles.forEach(function(m,j){
+      m.classList.toggle('show',wp>=mileRange[j][0]&&wp<=mileRange[j][1]);
+    });
+    endCta.classList.toggle('show',sectionProgress(sections[6])>=0.8);
+  }
 
   var ticking=false;
-  window.addEventListener('scroll',function(){
+  function schedule(){
     if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false;});}
-  },{passive:true});
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  // iOS can throttle scroll events mid-drag; touchmove keeps the
+  // frame scrub glued to the finger while it is still down
+  window.addEventListener('touchmove',schedule,{passive:true});
   window.addEventListener('resize',onScroll);
   window.addEventListener('load',onScroll);
   onScroll();
