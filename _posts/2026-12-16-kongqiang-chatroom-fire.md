@@ -3,7 +3,7 @@ title: 《空槍》聊天室的火氣比槍聲大（下篇）
 slug: kongqiang-chatroom-fire
 date: 2026-12-16
 summary: 《空槍》片頭字幕貼上 Threads，香港觀眾的火氣全在留言區：點開、看到（中國香港）、關掉。從「偽港產片」、宏福苑到九家制片方，這是下篇的帳本。
-cover_image: /assets/posts/2026-12-11-kongqiang-hong-kong-cinema.jpg
+cover_image: /assets/posts/2026-12-16-kongqiang-chatroom-fire-cover-liang.jpg
 tags:
   - 香港電影
   - 空槍
