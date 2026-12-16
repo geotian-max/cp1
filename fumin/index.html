@@ -188,7 +188,6 @@
     </div>
     <label class="chk"><input type="checkbox" id="edl" checked> 立體陰影（EDL）</label>
     <label class="chk"><input type="checkbox" id="floor" checked> 實心地板</label>
-    <label class="chk"><input type="checkbox" id="showPoints" checked> 顯示點雲</label>
     <label class="chk"><input type="checkbox" id="showMarkers" checked> 顯示標示</label>
     <div class="row">
       <button id="reset">重設環繞視角</button><button id="top">俯視</button>
@@ -242,7 +241,6 @@
     optSpectral: "By height · rainbow",
     edl: "3D shading (EDL)",
     floor: "Solid ground",
-    points: "Show point cloud",
     markers: "Show markers",
     reset: "Reset orbit view",
     top: "Top view",
@@ -291,7 +289,6 @@
   }
   zhText.edl = checkTextNode($("edl")).textContent;
   zhText.floor = checkTextNode($("floor")).textContent;
-  zhText.points = checkTextNode($("showPoints")).textContent;
   zhText.markers = checkTextNode($("showMarkers")).textContent;
   zhText.credit = $("credit").textContent;
   const creditName = zhText.credit.slice(zhText.credit.indexOf("／") + 1, zhText.credit.lastIndexOf("辦公室"));
@@ -333,7 +330,6 @@
     }
     checkTextNode($("edl")).textContent = en ? " " + EN.edl : zhText.edl;
     checkTextNode($("floor")).textContent = en ? " " + EN.floor : zhText.floor;
-    checkTextNode($("showPoints")).textContent = en ? " " + EN.points : zhText.points;
     checkTextNode($("showMarkers")).textContent = en ? " " + EN.markers : zhText.markers;
     $("credit").textContent = en ? creditEn : zhText.credit;
     $("lang").setAttribute("aria-label", en ? EN.langGroup : "語言");
@@ -732,8 +728,8 @@
     joy.addEventListener("pointerup", end); joy.addEventListener("pointercancel", end);
   })();
 
-  /* 點雲與標示開關（面板核取方塊；標示掛載前先記狀態，mount 時套用） */
-  let pointsOn = true, markersOn = true;
+  /* 標示開關（面板核取方塊；標示掛載前先記狀態，mount 時套用） */
+  let markersOn = true;
 
   /* ---------- 標記與方框（資料：data/markers.js；載入失敗或為空時完全不作用） ---------- */
   (function initMarkers(){
@@ -908,7 +904,6 @@
     : "data/pointcloud/metadata.json";
   Potree.loadPointCloud(cloudURL, "park", e => {
     pc = e.pointcloud;
-    pc.visible = pointsOn;
     viewer.scene.addPointCloud(pc);
     applyMaterial();
     pcReady = true; maybeStart();
@@ -946,7 +941,6 @@
   $("pal").onchange = applyMaterial;
   $("edl").onchange = e => viewer.setEDLEnabled(e.target.checked);
   $("floor").onchange = e => setFloorVisible(e.target.checked);
-  $("showPoints").onchange = e => { pointsOn = e.target.checked; if(pc) pc.visible = pointsOn; };
   $("showMarkers").onchange = e => {
     markersOn = e.target.checked;
     if(typeof window.__setMarkersVisible === "function") window.__setMarkersVisible(markersOn);
