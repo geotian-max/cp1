@@ -115,10 +115,29 @@
     font-size:16px;cursor:pointer;padding:0 0 0 12px;}
   #boxTip .x:hover{color:var(--accent);}
   @media (max-width:640px){
-    #title{left:10px;top:10px;padding:14px 16px;}
-    #title h1{font-size:min(32px, 5.2vw);white-space:nowrap;} #panel{left:10px;top:160px;width:min(496px, calc(100vw - 20px));font-size:24px;max-height:max(140px, calc(100vh - 510px));} #hint{display:none;}
-    #stats{right:10px;bottom:10px;padding:6px 10px;} #walkhint{font-size:24px;white-space:normal;width:78vw;text-align:center;border-radius:14px;bottom:170px;}
-    #lang{right:10px;top:10px;}
+    #title{left:10px;top:10px;padding:10px 14px;max-width:calc(100vw - 130px);box-sizing:border-box;}
+    #title h1{font-size:19px;letter-spacing:.08em;line-height:1.5;}
+    #title p{font-size:12px;margin-top:2px;}
+    #title a.home{font-size:15px;margin-top:4px;}
+    #title a.home svg{width:16px;height:16px;}
+    #panel{left:10px;top:150px;width:min(496px, calc(100vw - 20px));font-size:16px;padding:10px 12px;
+      max-height:max(140px, calc(100dvh - 330px));}
+    #panel .head{font-size:16px;}
+    #panel .row{margin-top:8px;}
+    #panel label{font-size:14px;}
+    #panel label.chk{font-size:16px;margin-top:6px;}
+    #panel .chk input{width:22px;height:22px;}
+    #panel button{font-size:16px;padding:5px 9px;}
+    #panel select{font-size:16px;}
+    #hint{display:none;}
+    #stats{right:10px;bottom:10px;padding:5px 8px;font-size:10px;max-width:62vw;}
+    #walkhint{font-size:15px;letter-spacing:.05em;white-space:normal;width:72vw;text-align:center;
+      border-radius:14px;bottom:158px;padding:7px 12px;}
+    #walkhint.min{font-size:13px;}
+    #panel:not(.collapsed) ~ #walkhint{display:none;}
+    #lang{right:10px;top:10px;font-size:14px;}
+    #lang button{padding:6px 10px;}
+    #joy{width:104px;height:104px;left:16px;bottom:26px;}
   }
 </style>
     <!-- Google Analytics 4 -->
