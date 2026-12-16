@@ -1,5 +1,5 @@
 ---
-title: 《空槍》香港票房奇慘但在中國賣爆了：片頭的括號（上篇）
+title: 《空槍》香港票房奇慘但在中國賣爆了（上篇）
 slug: kongqiang-hong-kong-cinema
 date: 2026-12-11
 summary: >-
