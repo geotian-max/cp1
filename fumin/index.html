@@ -474,15 +474,27 @@
       this.keys = {};
       this.joy = { x: 0, y: 0 };
       this.ready = false;
-      this.lastTouch = null;
-      this.addEventListener("touchstart", e => { this.lastTouch = e.touches.length === 1 ? [e.touches[0].pageX, e.touches[0].pageY] : null; });
-      this.addEventListener("touchmove", e => {
-        if(!this.enabled || e.touches.length !== 1 || !this.lastTouch) return;
-        const t = [e.touches[0].pageX, e.touches[0].pageY];
-        this.look((t[0] - this.lastTouch[0]) * 1.4, (t[1] - this.lastTouch[1]) * 1.4);
-        this.lastTouch = t;
+      this.lookTouch = null;   // {id,x,y}：只追蹤拖曳轉頭那根手指，與搖桿手指互不干擾
+      this.addEventListener("touchstart", e => {
+        for(const t of e.changedTouches){
+          if(t.target && t.target.closest && t.target.closest("#joy")) continue;
+          if(!this.lookTouch) this.lookTouch = {id: t.identifier, x: t.pageX, y: t.pageY};
+        }
       });
-      this.addEventListener("touchend", () => { this.lastTouch = null; });
+      this.addEventListener("touchmove", e => {
+        if(!this.enabled || !this.lookTouch) return;
+        for(const t of e.changedTouches){
+          if(t.identifier !== this.lookTouch.id) continue;
+          this.look((t.pageX - this.lookTouch.x) * 1.4, (t.pageY - this.lookTouch.y) * 1.4);
+          this.lookTouch.x = t.pageX; this.lookTouch.y = t.pageY;
+        }
+      });
+      const endLook = e => {
+        for(const t of e.changedTouches)
+          if(this.lookTouch && t.identifier === this.lookTouch.id) this.lookTouch = null;
+      };
+      this.addEventListener("touchend", endLook);
+      this.addEventListener("touchcancel", endLook);
     }
     setScene(s){ this.scene = s; }
     reset(){
