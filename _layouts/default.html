@@ -12,6 +12,7 @@
       {% assign canonical_path = canonical_path | replace: '/index.html', '/' %}
     {% endif %}
     <link rel="canonical" href="{{ canonical_path | absolute_url }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS" href="{{ '/feed.xml' | absolute_url }}">
     {% assign meta_title = page.title | default: site.title %}
     {% assign meta_description = page.description | default: page.summary | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
     {% assign meta_image = page.og_image | default: page.cover_image | default: '/images/og-share.jpg' %}
@@ -163,6 +164,7 @@
                 <div class="flex items-center gap-6 mt-2">
                     <a href="/fun.html" class="text-sand-dim hover:text-sand transition-colors text-sm font-medium">街頭運勢遊戲</a>
                     <a href="https://kusdom.com/td3small" target="_blank" rel="noopener noreferrer" class="text-sand-dim hover:text-sand transition-colors text-sm font-medium">渺商店</a>
+                    <a href="/feed.xml" class="text-sand-dim hover:text-sand transition-colors text-sm font-medium">RSS 訂閱</a>
                 </div>
             </div>
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
