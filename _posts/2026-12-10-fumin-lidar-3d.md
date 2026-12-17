@@ -62,3 +62,5 @@ popular: false
 專案入口：[富民生態公園 3D 線上專案](https://www.teddy4tpe.tw/fumin/)（也可以從網站「數位工具」區塊進入）。
 
 影片版在 YouTube：[用鍵盤逛一座公園：富民生態公園施工前，我把整座公園掃下來了](https://youtu.be/746MSBLD4aY)，看完記得[訂閱頻道](https://www.youtube.com/@geotian?sub_confirmation=1)。
+
+延伸閱讀：[富民生態公園捲動敘事（長故事）](https://www.teddy4tpe.tw/fumin/story/)，滑著慢慢走一遍施工前的公園。
