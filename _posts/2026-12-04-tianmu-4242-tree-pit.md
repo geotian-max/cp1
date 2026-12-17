@@ -56,3 +56,5 @@ tags:
 </div>
 
 *本文原刊於 [林柏勛臉書粉絲專頁](https://www.facebook.com/teddy3small/posts/pfbid02KuFyzRAJ7x3WdvcQqa17eN5j3GcmbG5wj7YKWUPtgHQhUXuSiaY7rvwyQxpbaRHhl)，2026 年 12 月 4 日。*
+
+延伸閱讀：[富民生態公園捲動敘事（長故事）](https://www.teddy4tpe.tw/fumin/story/)，一棵樹一棵樹對照施工前的公園。
