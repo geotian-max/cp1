@@ -230,6 +230,28 @@
     /* phone framing inside the column, not a wide-screen crop */
     .scene.top img{height:175svh}
   }
+
+  /* ---------- desktop left promo rail (2026-12-17) ----------
+     Wide screens only; phone layout untouched. */
+  .left-rail{display:none}
+  @media (min-width:1280px){
+    .left-rail{display:block;position:fixed;z-index:6;top:50%;transform:translateY(-50%);
+      left:2.2rem;width:min(24rem,calc((100vw - 720px)/2 - 4.4rem));
+      color:var(--ink)}
+    .left-rail .lr-kicker{color:var(--accent);font-size:.95rem;letter-spacing:.35em;margin:0 0 .6rem}
+    .left-rail h2{font-family:"Noto Serif TC","Songti TC",serif;font-size:2.6rem;line-height:1.15;margin:0}
+    .left-rail .lr-points{color:var(--accent2);font-size:1.5rem;margin:.35rem 0 1rem;font-weight:700}
+    .left-rail .lr-copy{color:var(--muted);line-height:1.7;margin:0 0 1.4rem;font-size:1.05rem}
+    .left-rail .lr-qr{background:#fff;padding:.55rem;width:10.5rem;height:10.5rem;border-radius:.4rem}
+    .left-rail .lr-qr svg{width:100%;height:100%;display:block}
+    .left-rail .lr-scan{margin:.8rem 0 .15rem;font-size:1.05rem}
+    .left-rail .lr-url{color:var(--muted);font-size:.9rem;margin:0 0 1.4rem}
+    .left-rail .lr-btn{display:block;width:min(20rem,100%);padding:.65rem 1.2rem;margin:0 0 .7rem;
+      border:1px solid var(--accent);border-radius:999px;color:var(--ink);
+      text-decoration:none;background:transparent;font-size:1rem;text-align:left;cursor:pointer;
+      font-family:inherit}
+    .left-rail .lr-btn:hover{background:rgba(168,216,110,.14)}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .scene{transition:none}
@@ -251,6 +273,30 @@
 </style>
 </head>
 <body>
+
+<aside class="left-rail" aria-label="富民生態公園推廣欄">
+  <p class="lr-kicker">長故事</p>
+  <h2>富民生態公園</h2>
+  <p class="lr-points">27,554,466 個點</p>
+  <p class="lr-copy">公園正施工。<br />我在怪手之前，<br />先把公園「掃」了下來。</p>
+  <div class="lr-qr" role="img" aria-label="QR Code，掃描開啟富民生態公園捲動敘事"><svg xmlns="http://www.w3.org/2000/svg" width="264" height="264" class="segno"><g transform="scale(8)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111" d="M2 2.5h7m2 0h5m5 0h2m1 0h7m-29 1h1m5 0h1m2 0h2m1 0h5m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m7 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m7 0h1m-21 1h1m1 0h5m2 0h4m2 0h4m3 0h5m-26 1h5m5 0h3m2 0h5m1 0h3m3 0h1m-28 1h1m4 0h1m1 0h2m2 0h6m-18 1h4m1 0h1m2 0h4m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-26 1h5m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m4 0h2m-26 1h1m1 0h1m3 0h3m1 0h1m4 0h1m1 0h5m1 0h1m3 0h1m-27 1h2m2 0h2m4 0h1m2 0h1m1 0h1m5 0h1m1 0h2m-27 1h3m1 0h1m2 0h2m1 0h3m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m-25 1h1m1 0h2m1 0h2m1 0h1m3 0h3m2 0h1m2 0h1m1 0h2m-27 1h6m7 0h2m1 0h1m2 0h6m1 0h1m1 0h1m-29 1h1m1 0h2m2 0h1m1 0h3m2 0h4m6 0h1m2 0h1m-27 1h1m3 0h2m1 0h3m1 0h3m6 0h2m1 0h2m2 0h1m-28 1h1m4 0h2m1 0h3m1 0h1m1 0h4m2 0h5m1 0h3m-21 1h3m5 0h5m3 0h5m-29 1h7m3 0h3m2 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m4 0h2m2 0h3m3 0h1m1 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h8m-28 1h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m-28 1h7m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4"/></g></svg></div>
+  <p class="lr-scan">掃 QR，用手機滑著逛</p>
+  <p class="lr-url">teddy4tpe.tw/fumin/story</p>
+  <button class="lr-btn" type="button" id="lr-share">分享這頁</button>
+  <a class="lr-btn" href="https://sndn.link/coldcheese/NB8NIJ" target="_blank" rel="noopener">聽 S3E1 富民集</a>
+  <a class="lr-btn" href="https://www.teddy4tpe.tw/">回主頁</a>
+</aside>
+<script>
+(function(){
+  var b=document.getElementById('lr-share');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var data={title:document.title,text:'公園正施工，我在怪手之前先把公園「掃」了下來。27,554,466 個點，線上逛公園。',url:'https://www.teddy4tpe.tw/fumin/story/'};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){b.textContent='連結已複製';setTimeout(function(){b.textContent='分享這頁';},2000);});}
+  });
+})();
+</script>
 
 <div class="bar" id="bar"></div>
 
