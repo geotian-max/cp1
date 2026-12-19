@@ -17,7 +17,7 @@ popular: false
 
 ![三重客運985路後門：左為脫落傾斜，門上紅色廣告「適性發展 全人教育」；右為整扇門平放地板](/assets/posts/2026-12-19-sanchong-bus-door-combined.jpg)
 
-*照片：左，同車乘客 Threads @xuunao 拍攝，[原貼文](https://www.threads.com/@xuunao/post/DhDF3ObmE7G)；右，同車學生 Threads @s.j.h_0811 拍攝。兩張拍的是同一扇門：先傾斜脫落，後來整扇拔下平放。*
+*照片：左，同車乘客 Threads @xuunao 拍攝，[原貼文](https://www.threads.com/@xuunao/post/DhDF3ObmE7G)；右，同車學生 Threads @s.j.h_0811 拍攝，[原貼文](https://www.threads.com/@s.j.h_0811/post/DhCEDS3k_Ol)。兩張拍的是同一扇門：先傾斜脫落，後來整扇拔下平放。*
 
 業者自己說原因，三重客運稽查課副理顧卓倫受訪說：「把車門打開讓乘客下車的時候，那車門這個連接桿的一個螺絲斷裂，所以有脫落卡住。」公司強調，未來會加強檢修，不再讓類似狀況發生。
 
@@ -101,7 +101,7 @@ popular: false
 
 該集團市占率強勢過半，雙北地區，大都會營收市佔16.0%、臺北客運17.7%、三重客運14.5%、首都客運12.7%，四家加起來60.9%。雙北公車營收，六成進同一個集團。車輛數市佔四家合計55.5%，3,179輛，雙北總共5,722輛。
 
-![雙北公車市場佔有率表：首都集團四家營收市佔合計60.9%](/assets/posts/2026-12-19-sanchong-bus-door-market-share.jpg)
+![雙北公車市場佔有率表：首都集團四家營收市佔合計60.9%](/assets/posts/2026-12-19-sanchong-bus-door-market-share.png)
 
 *圖：大都會客運送臺北市議會工作報告，115年1至4月雙北市場佔有率表，首都集團四家已標示。*
 
