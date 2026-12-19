@@ -3,12 +3,12 @@ title: "達賴喇嘛卡《沙丘3》？"
 slug: dune3-dalai-lama-robe
 date: 2026-12-21
 summary: "服裝設計師一句靈感來自達賴喇嘛，《沙丘3》在中國搶先特映取消、首映會取消。電影還沒上映，戲先演。"
-cover_image: /assets/posts/2026-12-21-dune3-cover-v2.png
+cover_image: /assets/posts/2026-12-21-dune3-cover-v3.jpg
 tags: [電影, 沙丘, 中國]
 popular: false
 ---
 
-![《沙丘3》中國海報與長袍劇照](/assets/posts/2026-12-21-dune3-cover-v2.png)
+![《沙丘3》中國海報與長袍劇照](/assets/posts/2026-12-21-dune3-cover-v3.jpg)
 
 圖說：《沙丘3》官方微博取消公告截圖。原貼文 https://weibo.com/7412351656/5377844062720419
 
