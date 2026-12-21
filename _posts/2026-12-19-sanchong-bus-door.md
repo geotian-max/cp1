@@ -3,7 +3,7 @@ title: 在地車門 評鑑過人：大到不能倒的「三重客運」
 slug: sanchong-bus-door
 date: 2026-12-19
 summary: 三重客運985路後門整扇掉下來，乘客用腳踩著。2023年那半年，它違規139件、肇事2件傷2人，新北市評鑑96.08分，全新北第一。道交條例滿分4分拿1.21，配合政策加滿8分，優等就這樣來的。
-cover_image: /images/sanchong-bus-door-cover-20261221.jpg
+cover_image: /assets/posts/2026-12-19-sanchong-bus-door-cover-v2.jpg
 tags:
   - 三重客運
   - 首都集團
