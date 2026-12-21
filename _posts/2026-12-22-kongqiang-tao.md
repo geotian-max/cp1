@@ -3,7 +3,7 @@ title: 用《空槍》的霸榜回應陶晶瑩們
 slug: kongqiang-tao
 date: 2026-12-21
 summary: 中國電影串流衝第一，台灣影視過不去。單行道還一直喊要拓寬，拓寬的只有西台灣那一邊。
-cover_image: /images/kongqiang-tao-cover-yikou-20261221.jpg
+cover_image: /assets/posts/2026-12-21-kongqiang-tao-cover-v2.jpg
 tags:
   - 電影
   - 中國
