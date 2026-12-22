@@ -690,7 +690,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .map-topbar a:hover{color:#f4ede0}.map-topbar__left{justify-self:start}
 .map-topbar__title{justify-self:center;font-size:14px;letter-spacing:.5px;white-space:nowrap}
 .map-topbar__right{justify-self:end}
-@media(max-width:359px){.map-topbar__right{display:none}}
+@media(max-width:359px){.map-topbar__title{display:none}}
 #map{position:fixed;top:44px;left:0;right:0;bottom:0}
 .pt-icon{background:none;border:none;text-align:center;line-height:1;filter:drop-shadow(0 0 2px #1a0a0a) drop-shadow(0 1px 1px rgba(0,0,0,.8)) brightness(.72) contrast(1.25)}
 .legend{background:rgba(12,11,10,.88);color:#f4ede0;padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.9;box-shadow:0 2px 8px rgba(0,0,0,.4)}
@@ -707,8 +707,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <nav class="map-topbar" aria-label="網站導覽">
 <a class="map-topbar__left" href="/">← 回首頁</a>
 <span class="map-topbar__title">違停死傷事故地圖</span>
-<a class="map-topbar__right" href="/articles/">專欄文章</a>
-<a class="map-topbar__right" href="https://sndn.link/coldcheese">Podcast《台北冷芝士》</a>
+<a class="map-topbar__right" href="/articles/">專欄</a>
+<a class="map-topbar__right" href="/#newsletter" onclick="gtag('event','newsletter_click')">訂閱電子報</a>
+<a class="map-topbar__right" href="https://solink.soundon.fm/coldcheese" onclick="gtag('event','podcast_click')">聽 Podcast</a>
 </nav>
 <div id="map"></div>
 <script>
