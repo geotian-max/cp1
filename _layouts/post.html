@@ -39,6 +39,24 @@ layout: default
                     {{ content }}
                 </div>
 
+                {% assign podcast_ep = "" %}{% assign podcast_title = "" %}
+                {% case page.url %}
+                {% when "/2026/12/10/fumin-lidar-3d.html" %}{% assign podcast_ep = "e7f1b859-73dc-4634-afc4-c1a5813cc527" %}{% assign podcast_title = "S3E1｜用鍵盤逛一座公園：富民生態公園的施工前掃描" %}
+                {% when "/2026/12/04/tianmu-4242-tree-pit.html" %}{% assign podcast_ep = "dea60e69-abe7-43b1-9252-c2a2b505c446" %}{% assign podcast_title = "S3E3｜連花生都種不了：天母東路超薄樹穴" %}
+                {% when "/2026/08/04/wbc-anthem-cut.html" %}{% assign podcast_ep = "62a4f7e4-11ac-46be-aa60-929f7524bfc8" %}{% assign podcast_title = "S3E4｜四百萬的消音事件：WBC 國歌被剪了" %}
+                {% when "/2026/12/11/kongqiang-hong-kong-cinema.html" %}{% assign podcast_ep = "24474f0d-ff7d-4284-8883-25ee81f16250" %}{% assign podcast_title = "S3E5｜槍還沒開，括號先出場：電影【空槍】" %}
+                {% when "/2026/12/16/kongqiang-chatroom-fire.html" %}{% assign podcast_ep = "24474f0d-ff7d-4284-8883-25ee81f16250" %}{% assign podcast_title = "S3E5｜槍還沒開，括號先出場：電影【空槍】" %}
+                {% when "/2026/12/19/sanchong-bus-door.html" %}{% assign podcast_ep = "c7e0ce6c-8591-46b2-9b22-cdc6fc40102d" %}{% assign podcast_title = "S3E6｜車門掉下來，評鑑還是優等：三重客運" %}
+                {% when "/2026/12/21/kongqiang-tao.html" %}{% assign podcast_ep = "61999319-6645-4cb2-a406-bfb3fec9218a" %}{% assign podcast_title = "S3E7｜中國電影早就進來了：用《空槍》的霸榜回應陶晶瑩們" %}
+                {% endcase %}
+                {% if podcast_ep != "" %}
+                <div class="mt-16 pt-8 border-t border-rule">
+                    <h3 class="font-display text-xl mb-2 text-ink">聽這一集：《台北冷芝士》</h3>
+                    <p class="text-sm text-ink-2 leading-relaxed mb-5">{{ podcast_title }}</p>
+                    <iframe src="https://player.soundon.fm/embed/?podcast=a5b8cd26-b5ba-4c2a-94fc-d8eec13ca8f4&episode={{ podcast_ep }}" title="{{ podcast_title }}" width="100%" height="180" frameborder="0" loading="lazy" allow="autoplay; encrypted-media" style="border:0;max-width:100%"></iframe>
+                </div>
+                {% endif %}
+
                 <div class="mt-16 pt-8 border-t border-rule">
                     <div class="flex flex-wrap items-center gap-4">
                         <span class="text-sm text-muted">分享這篇文章</span>
