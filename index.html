@@ -79,14 +79,14 @@ footer_flush: true
     <!-- 自我介紹與經歷 (About & Experience) -->
     <section id="about" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-[calc((100%_-_5rem)/3_+_20px)_1fr_1fr] gap-x-10 lg:gap-y-12 gap-y-8">
-                    <figure class="w-full max-w-[360px] lg:max-w-none bg-night lg:self-start">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_calc((100%_-_5rem)/3_+_20px)_1fr] gap-x-10 lg:gap-y-12 gap-y-8">
+                    <figure class="w-full max-w-[360px] lg:max-w-none bg-night lg:self-start lg:col-start-2 lg:row-start-1">
                     
                             <source type="image/webp" srcset="/images/about-portrait-bw.webp" />
                             <img src="/images/about-portrait-bw.jpg" alt="林柏勛黑白形象照" width="1000" height="885" loading="lazy" decoding="async" class="w-full h-auto" />
                         </picture>
                     </figure>
-                    <div class="min-w-0">
+                    <div class="min-w-0 lg:col-start-1 lg:row-start-1">
                     <header class="mb-12">
                         <h2 class="font-display text-4xl mb-4">自我介紹</h2>
                     </header>
@@ -97,7 +97,7 @@ footer_flush: true
                     </div>
                     </div>
                 <div class="contents">
-                    <details id="bio-details" class="group border border-rule bg-paper lg:border-0 lg:bg-transparent">
+                    <details id="bio-details" class="lg:col-start-3 lg:row-start-1 group border border-rule bg-paper lg:border-0 lg:bg-transparent">
                         <summary class="cursor-pointer px-6 py-4 lg:px-0 lg:pt-0 lg:cursor-default lg:pointer-events-none font-display text-xl flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
                             學經歷
                             <svg aria-hidden="true" class="w-5 h-5 flex-none transition-transform group-open:rotate-180 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
