@@ -1,7 +1,8 @@
 ---
 layout: default
 title: 林柏勛｜人本交通倡議
-description: 跟我一起幹小事吧。倡議交通改革與行人安全，讓人行、車行空間合理，出入平安。政策專欄、影音紀錄與數位工具：全國車禍地圖、富民生態公園 LiDAR、台北人行道運勢抽籤。
+description: 夾縫中生存，寫作中對抗。林柏勛，人本交通倡議者、交通與電影專欄作家，用寫作監督台北市政。
+og_image: /images/og-share-bw-traffic.jpg
 last_modified_at: 2026-12-14
 footer_flush: true
 ---
@@ -30,7 +31,7 @@ footer_flush: true
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16 py-8 lg:py-10">
             <div class="flex items-baseline justify-between gap-4 mb-5">
                 <h2 class="font-display text-2xl md:text-3xl text-sand">媒體露出</h2>
-                <a href="#on-site" class="text-sm text-sand-dim hover:text-sand transition-colors whitespace-nowrap">看更多現場 →</a>
+                
             </div>
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
                 <a href="https://www.facebook.com/reel/4602014980071544" target="_blank" rel="noopener" class="group flex flex-col bg-night overflow-hidden">
@@ -70,227 +71,6 @@ footer_flush: true
         </div>
     </section>
 
-    <!-- 最新一則文章速報 -->
-    <div class="bg-charcoal text-sand border-b border-sand/10">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 py-3 flex items-center gap-3 min-w-0">
-            {% assign latest = site.posts.first %}
-            <span class="text-[13px] text-sand-dim whitespace-nowrap flex-none">最新一則</span>
-            <a href="{{ latest.url }}" class="flex-1 min-w-0 truncate overflow-hidden text-ellipsis whitespace-nowrap hover:text-sand-dim transition-colors">{{ latest.title }}</a>
-            <time class="text-sm text-sand-dim whitespace-nowrap flex-none">{{ latest.date | date: "%Y-%m-%d" }}</time>
-            <span aria-hidden="true" class="text-sand-dim flex-none">→</span>
-        </div>
-    </div>
-
-    <!-- 關注議題 (Advocacy) -->
-    <section id="advocacy" class="py-16 lg:py-24 bg-night text-sand border-b border-sand/10">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <header class="mb-12">
-                <h2 class="font-display text-4xl md:text-5xl mb-4 text-sand">關注議題</h2>
-                <p class="text-lg text-sand-dim">推動永續、安全、透明的城市生活。</p>
-            </header>
-            <div class="flex md:grid overflow-x-auto snap-x snap-mandatory gap-0 -mx-6 px-6 md:mx-0 md:px-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" aria-label="關注議題，可左右滑動">
-                <a href="{% post_url 2026-12-05-human-centered-mobility %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-accent text-accent-ink">
-                    <h3 class="font-display text-2xl text-current">人本交通</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">推動 2050 交通零死亡願景，把道安改革寫進制度。先提升公車駕駛勞動環境，不急煞、不猛開，讓市民安心搭乘。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-                <a href="{% post_url 2026-12-05-urban-sustainability %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-olive text-sand">
-                    <h3 class="font-display text-2xl text-current">城市永續</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">推動「河道再現」，打造生態綠帶。落實水災、旱災、核災、戰爭的校園教育和公共環境準備。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-                <a href="{% post_url 2026-12-05-sidewalk-pedestrian-safety %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-ochre text-night">
-                    <h3 class="font-display text-2xl text-current">人行道與步行安全</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">人行、車行空間合理配置，社區老巷人行道拓寬。交通節點設自行車塔，實現無縫轉乘的綠色運輸。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-                <a href="{% post_url 2026-12-05-urban-tree-protection %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-charcoal text-sand">
-                    <h3 class="font-display text-2xl text-current">都市樹木保護</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">拒絕水泥時尚的空間思維，監督不當修剪，保護城市生態與綠色資源，讓樹木自然生長。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-                <a href="{% post_url 2026-12-05-council-oversight-transparency %}" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-sand text-night">
-                    <h3 class="font-display text-2xl text-current">議會監督</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">倡議市議會政黨協商全程直播，杜絕密室黑箱。推動關說透明化，關說必須登記並留存紀錄。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-                <a href="/articles/" class="group min-w-[78%] snap-start md:min-w-0 min-h-[240px] p-8 flex flex-col justify-between bg-night text-sand border border-sand/20">
-                    <h3 class="font-display text-2xl text-current">全部專欄文章</h3>
-                    <div class="flex flex-col gap-4 mt-6">
-                        <p class="text-current/80 leading-relaxed">人本交通、城市永續、樹木保護與議會監督的深度文章。</p>
-                        <span class="text-sm font-medium text-current underline-offset-4 group-hover:underline">閱讀全文 →</span>
-                    </div>
-                </a>
-            </div>
-            <p class="md:hidden mt-4 text-sm text-sand-dim" aria-hidden="true">← 左右滑動 →</p>
-        </div>
-    </section>
-
-    <!-- 最新文章 (Latest Articles) -->
-    <section class="py-16 lg:py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
-        <header class="mb-16 flex items-end justify-between gap-8">
-            <div>
-                <h2 class="font-display text-4xl md:text-5xl mb-4">最新文章</h2>
-                <p class="text-muted text-lg">深度探討與政策評論。</p>
-            </div>
-            <a href="/articles/" class="text-accent hover:text-focus font-medium mb-1 hidden md:block">閱讀所有文章</a>
-        </header>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {% for post in site.posts limit:3 %}
-            <article class="group flex flex-col gap-4">
-                {% if post.cover_image %}
-                <a href="{{ post.url }}" class="block aspect-video overflow-hidden border border-rule bg-paper-2">
-                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition duration-500" />
-                </a>
-                {% endif %}
-                <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
-                <h3 class="card-title font-display text-2xl leading-snug group-hover:text-accent transition-colors"><a href="{{ post.url }}">{{ post.title }}</a></h3>
-            </article>
-            {% endfor %}
-        </div>
-        <div class="mt-12 md:hidden">
-            <a href="/articles/" class="btn w-full">閱讀所有文章</a>
-        </div>
-    </section>
-
-    <!-- 影音 (Videos) -->
-    <section id="videos" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                <div class="lg:col-span-4 flex flex-col items-start gap-4">
-                    <h2 class="font-display text-4xl md:text-5xl mb-2">影音紀錄</h2>
-                    <p class="text-muted text-lg">YouTube 頻道 Geotian 與 Podcast 系列 #台北冷芝士、#市議會開箱。</p>
-                    <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener noreferrer" class="btn btn--primary text-base h-12 px-8 mt-2">前往 YouTube 頻道</a>
-                </div>
-                <div class="lg:col-span-8 min-w-0">
-                    <div class="flex lg:grid lg:grid-cols-3 gap-6 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0 pb-2">
-                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
-                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
-                                <div class="yt-facade yt-facade--boxed" data-video-id="ylm3hBMNlfE">
-                                    <button type="button" class="yt-facade__button" aria-label="播放影片：樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？">
-                                        <img src="https://i.ytimg.com/vi/ylm3hBMNlfE/hqdefault.jpg" alt="影片縮圖：樹根灌水泥等於慢性毀掉半條命，如何打造城市綠" width="480" height="360" loading="lazy" decoding="async">
-                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                                    </button>
-                                </div>
-                            </div>
-                            <h3 class="font-display text-lg">樹根灌水泥 等於慢性毀掉半條命 如何打造城市綠？</h3>
-                        </div>
-                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
-                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
-                                <div class="yt-facade" data-video-id="8wgO2PesFB8">
-                                    <button type="button" class="yt-facade__button" aria-label="播放影片：台灣藍鵲的家 祖厝前面狂炸">
-                                        <img src="https://i.ytimg.com/vi/8wgO2PesFB8/hqdefault.jpg" alt="影片縮圖：台灣藍鵲的家，祖厝前面狂炸" width="480" height="360" loading="lazy" decoding="async">
-                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                                    </button>
-                                </div>
-                            </div>
-                            <h3 class="font-display text-lg">台灣藍鵲的家 祖厝前面狂炸</h3>
-                        </div>
-                        <div class="flex-none w-[80%] snap-start lg:w-auto flex flex-col gap-4">
-                            <div class="aspect-video bg-paper border border-rule overflow-hidden">
-                                <div class="yt-facade yt-facade--boxed" data-video-id="UKZ9Z1Apit8">
-                                    <button type="button" class="yt-facade__button" aria-label="播放影片：松山區赤蛙生態被都更">
-                                        <img src="https://i.ytimg.com/vi/UKZ9Z1Apit8/hqdefault.jpg" alt="影片縮圖：松山區赤蛙生態被都更" width="480" height="360" loading="lazy" decoding="async">
-                                        <span class="yt-facade__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                                    </button>
-                                </div>
-                            </div>
-                            <h3 class="font-display text-lg">松山區赤蛙生態被都更</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 工具 (Tools) -->
-    <section id="tools" class="py-16 lg:py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
-        <header class="mb-16">
-            <h2 class="font-display text-4xl md:text-5xl mb-4">數位工具</h2>
-            <p class="text-muted text-lg">資料視覺化與開放資料應用。</p>
-        </header>
-        <div class="space-y-16 lg:space-y-24">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                <a href="/fumin/" class="block aspect-video overflow-hidden bg-paper-2">
-                    <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                </a>
-                <div class="flex flex-col items-start gap-4">
-                    <h3 class="font-display text-2xl">富民生態公園 LiDAR</h3>
-                    <p class="text-muted">施工前光達點雲紀錄，保存城市生態的數位雙生資料。</p>
-                    <a href="/fumin/" class="btn text-base h-12 px-8 mt-2">開啟富民生態公園 3D 點雲</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                <a href="/stories/" class="block aspect-video overflow-hidden bg-paper-2">
-                    <img src="/fumin/story/assets/og.jpg" alt="長故事：用鍵盤逛公園" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-                </a>
-                <div class="flex flex-col items-start gap-4">
-                    <h3 class="font-display text-2xl">長故事</h3>
-                    <p class="text-muted">捲動敘事，一步一畫面。第一篇：用鍵盤逛富民生態公園。</p>
-                    <a href="/stories/" class="btn text-base h-12 px-8 mt-2">開始捲動</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                <a href="/fun.html" class="block aspect-video overflow-hidden bg-paper-2">
-                    <img src="/images/fortune-preview.jpg" alt="台北人行道街頭運勢" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                </a>
-                <div class="flex flex-col items-start gap-4">
-                    <h3 class="font-display text-2xl">運勢抽籤</h3>
-                    <p class="text-muted">台北人行道街頭運勢。轉動轉盤，看看今天走在路上會抽到什麼。</p>
-                    <a href="/fun.html" class="btn text-base h-12 px-8 mt-2">開始抽籤</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 柏勛現場照片牆 -->
-    <section id="on-site" class="py-16 lg:py-24 bg-night text-sand">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <header class="mb-10">
-                <h2 class="font-display text-4xl md:text-5xl mb-4">柏勛現場</h2>
-                <p class="text-lg text-sand-dim">站過路口、量過樹穴，交通改革第一線。照片，都有故事。</p>
-            </header>
-            <div class="flex gap-4 overflow-x-auto pb-4 snap-x lg:grid lg:grid-cols-4 lg:overflow-visible">
-                <a href="https://www.ftvnews.com.tw/news/detail/2026804L02M1" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-wbc2.jpg" alt="林柏勛接受民視訪問談 WBC 國歌消音" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">WBC 國歌被消音，我上民視踢爆 →</span>
-                </a>
-                <a href="https://www.facebook.com/100046311952138/posts/pfbid0dz1XkgTQm5RpqfkQTouc6kvqM9W4crxQouZyRKLYBzw4Sutfuv8mxrn2TqKLs72pl/" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-protest.jpg" alt="林柏勛舉牌抗議警察歧視執法" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover object-top transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">同志大遊行上街：對警察羞辱市民、歧視執法，我很過敏 →</span></a>
-                <a href="https://www.facebook.com/reel/4602014980071544" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-ftv.jpg" alt="林柏勛接受民視街頭訪問" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">民視街頭受訪：民眾確實拿到一個很不公平的霸王條款 →</span></a>
-                <a href="https://www.tvza.org.tw/" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">座談會分享：把證據攤在桌上講 →</span></a>
-                <a href="https://www.facebook.com/reel/1043668581321285" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden"><img src="/images/wall-frog.jpg" alt="林柏勛在富民生態公園涼亭旁徒手吃火龍果" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" /><span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">富民公園赤蛙生態池：拒絕刀叉吃人肉，徒手抗議吃果肉 →</span></a>
-                <a href="https://www.facebook.com/teddy3small/posts/pfbid02XwLQ6h6vLXHcKjGc4ZvbkUgeNeY4vquVAPTxWUuUDh7zLnVXNoiLFyTXFj9BZ8cbl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-tainan2.jpg" alt="林柏勛在台南記者會受訪" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover object-top transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">台南記者會：斑馬線退縮、設庇護島 →</span>
-                </a>
-                <a href="https://www.facebook.com/teddy3small/posts/pfbid02X9U1dn5rJnP9gCZQqLH46cM8bJtpSdTNvvUpHWvfs5juEcq1JYdPmipAwvLaqySl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-gold2.jpg" alt="立法院金色駕照公聽會" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">立法院金色駕照公聽會：優良駕駛該被獎勵 →</span>
-                </a>
-                <a href="https://www.facebook.com/teddy3small/posts/pfbid0U1XM39dDBws8JAXmZvabGu1DQoZUCnqRErCWN6bwX6nM175wn5c2gxsNNA7Wr7VFl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
-                    <img src="/images/wall-roundabout2.jpg" alt="公館圓環記者會抗議強拆圓環" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
-                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">公館圓環最後一次走讀：蔣不聽，強拆不是改革 →</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- 自我介紹與經歷 (About & Experience) -->
     <section id="about" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
@@ -308,7 +88,7 @@ footer_flush: true
                         <h2 class="font-display text-4xl mb-4">自我介紹</h2>
                     </header>
                     <div class="space-y-6">
-                        <p class="text-lg text-ink-2 leading-relaxed">我是林柏勛，從小在修車廠長大，長大倡議交通改革，擁有市議會與立法院的歷練。2026 年曾參選臺北市松山信義區議員，是當時唯一提出「關說公開」並將市議會「政黨協商」公開化的戰將，目的就是想要打破70年來單一政黨壟斷控制的市議會。</p>
+                        <p class="text-lg text-ink-2 leading-relaxed">我是林柏勛，從小在修車廠長大，長大倡議交通改革，擁有市議會與立法院的歷練。2026 年曾參選臺北市松山信義區議員，當時唯一提出「關說公開」，並主張市議會「政黨協商」公開化，希望改變長期由單一政黨主導的市議會。</p>
                         <p class="text-lg text-ink-2 leading-relaxed">這些主張若落地，也會約束到我自己，因為我相信制度之力。</p>
                         <p class="text-lg text-ink-2 leading-relaxed">公共事務之外，柏勛早年以筆名素樸勛撰寫影評，經營部落格《流浪漢電影協會》逾十年，文章散見金馬影展、關鍵評論網、想想論壇等媒體。現以本名林柏勛從事人本交通倡議與城市監督寫作。</p>
                     </div>
@@ -389,6 +169,71 @@ footer_flush: true
                         <h3 class="font-display text-xl group-hover:text-accent transition-colors">踢爆七條之一修法漏洞：教科書等級議事技巧，交通部騙過整個立法院？</h3>
                     </a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 最新文章 (Latest Articles) -->
+    <section class="py-16 lg:py-24 max-w-[1440px] mx-auto px-6 lg:px-16">
+        <header class="mb-16 flex items-end justify-between gap-8">
+            <div>
+                <h2 class="font-display text-4xl md:text-5xl mb-4">最新文章</h2>
+                <p class="text-muted text-lg">深度探討與政策評論。</p>
+            </div>
+            <a href="/articles/" class="text-accent hover:text-focus font-medium mb-1 hidden md:block">閱讀所有文章</a>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for post in site.posts limit:3 %}
+            <article class="group flex flex-col gap-4">
+                {% if post.cover_image %}
+                <a href="{{ post.url }}" class="block aspect-video overflow-hidden border border-rule bg-paper-2">
+                    <img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition duration-500" />
+                </a>
+                {% endif %}
+                <time class="measured text-muted text-sm">{{ post.date | date: "%Y-%m-%d" }}</time>
+                <h3 class="card-title font-display text-2xl leading-snug group-hover:text-accent transition-colors"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="mt-12 md:hidden">
+            <a href="/articles/" class="btn w-full">閱讀所有文章</a>
+        </div>
+    </section>
+
+    <!-- 柏勛現場照片牆 -->
+    <section id="on-site" class="py-16 lg:py-24 bg-night text-sand">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+            <header class="mb-10">
+                <h2 class="font-display text-4xl md:text-5xl mb-4">柏勛現場</h2>
+                <p class="text-lg text-sand-dim">站過路口、量過樹穴，交通改革第一線。照片，都有故事。</p>
+            </header>
+            <div class="flex gap-4 overflow-x-auto pb-4 snap-x lg:grid lg:grid-cols-4 lg:overflow-visible">
+                <a href="https://www.ftvnews.com.tw/news/detail/2026804L02M1" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-wbc2.jpg" alt="林柏勛接受民視訪問談 WBC 國歌消音" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">WBC 國歌被消音，我上民視踢爆 →</span>
+                </a>
+                <a href="https://www.facebook.com/100046311952138/posts/pfbid0dz1XkgTQm5RpqfkQTouc6kvqM9W4crxQouZyRKLYBzw4Sutfuv8mxrn2TqKLs72pl/" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-protest.jpg" alt="林柏勛舉牌抗議警察歧視執法" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover object-top transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">同志大遊行上街：對警察羞辱市民、歧視執法，我很過敏 →</span></a>
+                <a href="https://www.facebook.com/reel/4602014980071544" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-ftv.jpg" alt="林柏勛接受民視街頭訪問" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">民視街頭受訪：民眾確實拿到一個很不公平的霸王條款 →</span></a>
+                <a href="https://www.tvza.org.tw/" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">座談會分享：把證據攤在桌上講 →</span></a>
+                <a href="https://www.facebook.com/reel/1043668581321285" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden"><img src="/images/wall-frog.jpg" alt="林柏勛在富民生態公園涼亭旁徒手吃火龍果" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" /><span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">富民公園赤蛙生態池：拒絕刀叉吃人肉，徒手抗議吃果肉 →</span></a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid02XwLQ6h6vLXHcKjGc4ZvbkUgeNeY4vquVAPTxWUuUDh7zLnVXNoiLFyTXFj9BZ8cbl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-tainan2.jpg" alt="林柏勛在台南記者會受訪" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover object-top transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">台南記者會：斑馬線退縮、設庇護島 →</span>
+                </a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid02X9U1dn5rJnP9gCZQqLH46cM8bJtpSdTNvvUpHWvfs5juEcq1JYdPmipAwvLaqySl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-gold2.jpg" alt="立法院金色駕照公聽會" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">立法院金色駕照公聽會：優良駕駛該被獎勵 →</span>
+                </a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid0U1XM39dDBws8JAXmZvabGu1DQoZUCnqRErCWN6bwX6nM175wn5c2gxsNNA7Wr7VFl" target="_blank" rel="noopener" class="group relative flex-none w-[78%] sm:w-[45%] lg:w-auto snap-start overflow-hidden">
+                    <img src="/images/wall-roundabout2.jpg" alt="公館圓環記者會抗議強拆圓環" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute inset-x-0 bottom-0 bg-night/80 text-sand px-4 py-3 text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">公館圓環最後一次走讀：蔣不聽，強拆不是改革 →</span>
+                </a>
             </div>
         </div>
     </section>
