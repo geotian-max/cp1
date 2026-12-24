@@ -7,19 +7,65 @@ footer_flush: true
 ---
 <main>
     <!-- Hero Section -->
-    <section class="bg-night text-sand py-16 lg:py-24">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <div class="flex flex-col gap-8 lg:gap-0 lg:flex-row lg:items-start">
-                <div class="lg:w-5/12 flex-none">
-                    <img src="/images/hero-wide2.jpg" alt="林柏勛" width="840" height="840" fetchpriority="high" decoding="async" class="w-full aspect-square object-cover" />
+    <section class="relative bg-night text-sand overflow-hidden">
+        <picture>
+            <source type="image/webp" srcset="/images/hero-protest-night.webp" />
+            <img src="/images/hero-protest-night.jpg" alt="林柏勛在公館圓環抗議現場手持麥克風發言" width="1080" height="720" fetchpriority="high" decoding="async" class="absolute inset-x-0 top-0 w-full h-[62%] lg:h-full object-cover object-[62%_22%] lg:object-[50%_35%]" />
+        </picture>
+        <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(12,11,10,0)_30%,rgba(12,11,10,0.85)_56%,#0c0b0a_64%)] lg:bg-gradient-to-r lg:from-night/90 lg:via-night/55 lg:to-night/0"></div>
+        <div class="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-16 min-h-[680px] flex items-end lg:items-center pb-10 pt-[400px] lg:py-20">
+            <div class="max-w-xl">
+                <h1 class="font-display text-5xl lg:text-7xl leading-[1.05] tracking-tight text-sand drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">我是林柏勛</h1>
+                <p class="mt-5 text-2xl lg:text-3xl text-sand font-display drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">跟我一起幹小事吧</p>
+                <p class="mt-4 text-lg text-sand/90 max-w-lg leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">倡議交通改革與行人安全，讓人行車行空間合理，出入平安。</p>
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
+                    <a href="https://t.me/teddy_street" target="_blank" rel="noopener" class="btn btn--primary text-lg h-12 px-6 sm:px-8">訂閱街頭小報</a>
+                    <a href="https://www.youtube.com/@geotian" target="_blank" rel="noopener" class="btn text-lg h-12 px-6 sm:px-8 bg-sand text-night border-sand hover:bg-paper">看最新影片</a>
                 </div>
-                <div class="relative z-10 bg-sand text-night p-8 lg:p-12 lg:-ml-16 lg:mt-24 lg:flex-1">
-                    <h1 class="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight">我是林柏勛</h1>
-                    <p class="mt-6 text-xl md:text-2xl text-ink-2 font-display">跟我一起幹小事吧</p>
-                    <p class="mt-4 text-lg text-ink-2 max-w-lg leading-relaxed">倡議交通改革與行人安全，讓人行車行空間合理，出入平安。</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-8">
-                        <a href="#newsletter" class="btn btn--primary text-lg h-12 px-8">訂閱電子報</a>
-                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 媒體露出 -->
+    <section id="media" class="bg-charcoal text-sand border-b border-sand/10">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16 py-8 lg:py-10">
+            <div class="flex items-baseline justify-between gap-4 mb-5">
+                <h2 class="font-display text-2xl md:text-3xl text-sand">媒體露出</h2>
+                <a href="#on-site" class="text-sm text-sand-dim hover:text-sand transition-colors whitespace-nowrap">看更多現場 →</a>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+                <a href="https://www.facebook.com/reel/4602014980071544" target="_blank" rel="noopener" class="group flex flex-col bg-night overflow-hidden">
+                    <img src="/images/wall-ftv.jpg" alt="林柏勛接受民視街頭訪問" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="px-3 py-3 text-sm md:text-base leading-snug text-sand group-hover:text-sand-dim transition-colors">民視街頭受訪：民眾確實拿到一個很不公平的霸王條款 →</span>
+                </a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid02X9U1dn5rJnP9gCZQqLH46cM8bJtpSdTNvvUpHWvfs5juEcq1JYdPmipAwvLaqySl" target="_blank" rel="noopener" class="group flex flex-col bg-night overflow-hidden">
+                    <img src="/images/wall-gold2.jpg" alt="立法院金色駕照公聽會" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="px-3 py-3 text-sm md:text-base leading-snug text-sand group-hover:text-sand-dim transition-colors">立法院金色駕照公聽會：優良駕駛該被獎勵 →</span>
+                </a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid0U1XM39dDBws8JAXmZvabGu1DQoZUCnqRErCWN6bwX6nM175wn5c2gxsNNA7Wr7VFl" target="_blank" rel="noopener" class="group flex flex-col bg-night overflow-hidden">
+                    <img src="/images/wall-roundabout2.jpg" alt="公館圓環記者會抗議強拆圓環" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="px-3 py-3 text-sm md:text-base leading-snug text-sand group-hover:text-sand-dim transition-colors">公館圓環最後一次走讀：蔣不聽，強拆不是改革 →</span>
+                </a>
+                <a href="https://www.facebook.com/teddy3small/posts/pfbid02XwLQ6h6vLXHcKjGc4ZvbkUgeNeY4vquVAPTxWUuUDh7zLnVXNoiLFyTXFj9BZ8cbl" target="_blank" rel="noopener" class="group flex flex-col bg-night overflow-hidden">
+                    <img src="/images/wall-tainan2.jpg" alt="林柏勛在台南記者會受訪" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover object-top transition duration-500 group-hover:scale-105" />
+                    <span class="px-3 py-3 text-sm md:text-base leading-snug text-sand group-hover:text-sand-dim transition-colors">台南記者會：斑馬線退縮、設庇護島 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 全國車禍地圖（首頁前置） -->
+    <section id="crash-map" class="py-12 lg:py-16 bg-paper">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <a href="/maps.html" class="block aspect-video overflow-hidden bg-paper-2">
+                    <img src="/images/maps-preview.jpg" alt="全國車禍地圖" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+                </a>
+                <div class="flex flex-col items-start gap-4">
+                    <p class="text-sm tracking-widest text-accent font-medium">數位工具</p>
+                    <h2 class="font-display text-3xl md:text-4xl">全國車禍地圖</h2>
+                    <p class="text-muted text-lg">視覺化呈現交通事故熱點，找出需要優先改善的危險路段。</p>
+                    <a href="/maps.html" class="btn text-base h-12 px-8 mt-2">開啟違停死傷事故地圖</a>
                 </div>
             </div>
         </div>
@@ -175,16 +221,6 @@ footer_flush: true
             <p class="text-muted text-lg">資料視覺化與開放資料應用。</p>
         </header>
         <div class="space-y-16 lg:space-y-24">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                <a href="/maps.html" class="block aspect-video overflow-hidden bg-paper-2">
-                    <img src="/images/maps-preview.jpg" alt="全國車禍地圖" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-                </a>
-                <div class="flex flex-col items-start gap-4">
-                    <h3 class="font-display text-2xl">全國車禍地圖</h3>
-                    <p class="text-muted">視覺化呈現交通事故熱點，找出需要優先改善的危險路段。</p>
-                    <a href="/maps.html" class="btn text-base h-12 px-8 mt-2">開啟違停死傷事故地圖</a>
-                </div>
-            </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
                 <a href="/fumin/" class="block aspect-video overflow-hidden bg-paper-2">
                     <img src="/images/fumin-preview.jpg" alt="富民生態公園 LiDAR 檢視器" width="1000" height="562" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
