@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="zh-Hant" translate="no">
 <head>
@@ -34,7 +36,7 @@
   html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);}
   #potree_render_area{position:absolute;inset:0;background:var(--bg);}
-  #title{position:fixed;left:20px;top:16px;z-index:10;pointer-events:none;text-shadow:0 1px 8px #000;
+  #title{position:absolute;left:20px;top:16px;z-index:10;pointer-events:none;text-shadow:0 1px 8px #000;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:16px 20px;}
   #title h1{margin:0;font-size:40px;font-weight:300;letter-spacing:.2em;}
@@ -45,7 +47,7 @@
     margin:8px 0 0;font-size:24px;letter-spacing:.12em;color:var(--fg);text-decoration:none;}
   #title a.home:hover{color:var(--accent);}
   #title a.home svg{width:24px;height:24px;display:block;flex:none;filter:drop-shadow(0 1px 2px #000);}
-  #panel{position:fixed;left:20px;top:180px;z-index:10;width:496px;box-sizing:border-box;
+  #panel{position:absolute;left:20px;top:180px;z-index:10;width:496px;box-sizing:border-box;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:12px 14px;font-size:26px;max-height:max(140px, calc(100vh - 370px));overflow:auto;}
   #panel.collapsed .body{display:none;}
@@ -62,26 +64,26 @@
   #panel button.on{border-color:var(--accent);color:var(--accent);background:rgba(184,146,95,.12);}
   #panel select{width:100%;background:#16140f;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit;font-size:24px;}
   #hint{margin-top:12px;font-size:22px;line-height:1.7;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;}
-  #stats{position:fixed;right:16px;bottom:14px;z-index:10;font-size:11px;letter-spacing:.08em;color:var(--dim);
+  #stats{position:absolute;right:16px;bottom:14px;z-index:10;font-size:11px;letter-spacing:.08em;color:var(--dim);
     text-align:right;pointer-events:none;text-shadow:0 1px 6px #000;line-height:1.7;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:8px 12px;}
-  #walkhint{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);z-index:11;pointer-events:none;
+  #walkhint{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);z-index:11;pointer-events:none;
     background:rgba(12,11,10,.72);border:1px solid var(--line);border-radius:999px;padding:9px 22px;
     font-size:28px;letter-spacing:.12em;color:var(--fg);text-shadow:0 1px 6px #000;white-space:nowrap;
     transition:opacity .5s;}
   #walkhint.min{opacity:.55;font-size:24px;padding:6px 16px;}
   #walkhint.hidden{opacity:0;}
-  #cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  #cross{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
     background:rgba(217,207,191,.55);z-index:9;pointer-events:none;display:none;}
-  #joy{position:fixed;left:22px;bottom:34px;width:120px;height:120px;border-radius:50%;z-index:12;display:none;
+  #joy{position:absolute;left:22px;bottom:34px;width:120px;height:120px;border-radius:50%;z-index:12;display:none;
     background:rgba(12,11,10,.45);border:1px solid var(--line);touch-action:none;}
   #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;
     background:rgba(184,146,95,.45);border:1px solid var(--accent);}
-  #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  #loading{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
     background:var(--bg);font-size:32px;letter-spacing:.3em;font-weight:300;transition:opacity .8s;}
   #loading.done{opacity:0;pointer-events:none;}
-  #lang{position:fixed;right:20px;top:16px;z-index:25;display:flex;
+  #lang{position:absolute;right:20px;top:16px;z-index:25;display:flex;
     background:rgba(12,11,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;overflow:hidden;font-size:16px;letter-spacing:.08em;}
   #lang button{appearance:none;background:transparent;color:var(--dim);border:0;margin:0;
@@ -106,7 +108,7 @@
   .annotation.ann-far .annotation-titlebar{width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--accent);border:2px solid rgba(12,11,10,.85);box-shadow:0 0 0 1px rgba(184,146,95,.5);overflow:hidden;}
   .annotation.ann-far .annotation-label,.annotation.ann-far .annotation-description{display:none !important;}
   /* 方框標籤（點方框顯示） */
-  #boxTip{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:26;display:none;
+  #boxTip{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);z-index:26;display:none;
     box-sizing:border-box;max-width:min(480px,calc(100vw - 20px));
     background:rgba(12,11,10,.85);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:10px 16px;font-size:16px;line-height:1.7;}
@@ -148,8 +150,81 @@
       gtag('js', new Date());
       gtag('config', 'G-JVQXRYP4WK');
     </script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: 'oklch(93% 0.022 85)',
+                        'paper-2': 'oklch(89% 0.028 80)',
+                        'paper-3': 'oklch(85% 0.032 75)',
+                        ink: 'oklch(28% 0.055 50)',
+                        'ink-2': 'oklch(38% 0.045 52)',
+                        muted: 'oklch(46% 0.035 55)',
+                        rule: 'oklch(80% 0.025 75)',
+                        'rule-2': 'oklch(70% 0.030 70)',
+                        accent: 'oklch(49% 0.145 40)',
+                        'accent-ink': 'oklch(97% 0.02 85)',
+                        'accent-soft': 'oklch(90% 0.04 50)',
+                        focus: 'oklch(49% 0.145 40)',
+                        night: '#0c0b0a',
+                        sand: '#d9cfbf',
+                        'sand-dim': '#a79d8c',
+                        olive: '#5d6130',
+                        ochre: '#b4832e',
+                        charcoal: '#2b2926',
+                        rust: 'oklch(49% 0.145 40)',
+                    },
+                    fontSize: {
+                        xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+                        sm: ['0.875rem', { lineHeight: '1.375rem' }],
+                    },
+                    fontFamily: {
+                        display: ['"Noto Serif TC"', 'serif'],
+                        body: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JVQXRYP4WK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JVQXRYP4WK');
+    </script>
+    <script>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.href || '';
+        if (href.indexOf('kusdom.com') !== -1) gtag('event', 'shop_click', { link_url: href });
+        else if (href.indexOf('open.spotify.com') !== -1 || href.indexOf('soundon.fm') !== -1) gtag('event', 'podcast_click', { link_url: href });
+      });
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.action && f.action.indexOf('newsleopard.com') !== -1 && typeof gtag === 'function') {
+          gtag('event', 'newsletter_signup');
+        }
+      }, true);
+    </script>
+<style>
+  /* site header added above the 3D viewer */
+  body{display:flex;flex-direction:column;}
+  body > header{flex:none;}
+  #fumin-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;}
+  #fumin-stage #potree_render_area{position:absolute;inset:0;}
+  header h1, header h2, header h3{letter-spacing:normal;}
+</style>
 </head>
 <body>
+{% include site-header.html %}
 <script src="libs/jquery/jquery-3.1.1.min.js"></script>
 <script src="libs/spectrum/spectrum.js"></script>
 <script src="libs/jquery-ui/jquery-ui.min.js"></script>
@@ -165,6 +240,7 @@
 <script src="libs/plasio/js/laslaz.js"></script>
 <script src="data/markers.js"></script>
 
+<div id="fumin-stage">
 <div id="potree_render_area"></div>
 <div id="lang" role="group" aria-label="語言">
   <button type="button" id="langZh" aria-pressed="true">中文</button>
@@ -174,7 +250,6 @@
 <div id="title">
   <h1>民生社區 富民生態公園施工前</h1>
   <p>LiDAR POINT CLOUD</p>
-  <a class="home" href="/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 7.1 8 2.4l5.8 4.7"/><path d="M3.6 6.6V13.4h8.8V6.6"/><path d="M6.6 13.4V9.3h2.8v4.1"/></svg><span id="homeLabel">回到首頁</span></a>
 </div>
 
 <div id="panel">
@@ -292,7 +367,7 @@
     if(el.textContent !== next) el.textContent = next;
   }
   const zhText = {};
-  for(const id of TEXT_IDS) zhText[id] = $(id).textContent;
+  for(const id of TEXT_IDS) zhText[id] = $(id) ? $(id).textContent : "";
   zhText.h1 = document.querySelector("#title h1").textContent;
   zhText.docTitle = document.title;
   zhText.description = document.querySelector('meta[name="description"]').getAttribute("content");
@@ -345,7 +420,7 @@
     };
     for(const id of TEXT_IDS){
       if(id === "loading"){ paintLoadEl($("loading")); continue; }
-      $(id).textContent = en ? EN[map[id]] : zhText[id];
+      if($(id)) $(id).textContent = en ? EN[map[id]] : zhText[id];
     }
     checkTextNode($("edl")).textContent = en ? " " + EN.edl : zhText.edl;
     checkTextNode($("floor")).textContent = en ? " " + EN.floor : zhText.floor;
@@ -1076,7 +1151,7 @@
   if(new URLSearchParams(location.search).get("pick") === "1"){
     const pickStyle = document.createElement("style");
     pickStyle.textContent = `
-      #pickPanel{position:fixed;right:16px;top:64px;z-index:30;width:min(400px,calc(100vw - 24px));
+      #pickPanel{position:absolute;right:16px;top:64px;z-index:30;width:min(400px,calc(100vw - 24px));
         box-sizing:border-box;background:rgba(12,11,10,.85);backdrop-filter:blur(6px);
         border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
       #pickPanel .head{display:flex;justify-content:space-between;align-items:center;color:var(--accent);
@@ -1088,7 +1163,7 @@
         background:#16140f;border:1px solid var(--line);border-radius:4px;padding:8px;
         font:12px/1.6 Consolas,Menlo,monospace;max-height:180px;overflow:auto;}
       #pickPanel .st{margin-top:6px;color:var(--dim);font-size:12px;line-height:1.5;}
-      #pickDot{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+      #pickDot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
         background:var(--accent);border:1px solid rgba(0,0,0,.6);z-index:29;pointer-events:none;display:none;}
       @media (max-width:640px){#pickPanel{right:10px;top:275px;}}`;
     document.head.appendChild(pickStyle);
@@ -1123,7 +1198,7 @@
         try{
           const ta = document.createElement("textarea");
           ta.value = pickSnippet;
-          ta.style.cssText = "position:fixed;left:-9999px;top:0";
+          ta.style.cssText = "position:absolute;left:-9999px;top:0";
           document.body.appendChild(ta);
           ta.select();
           const ok = document.execCommand("copy");
@@ -1175,5 +1250,6 @@
     }, true);
   }
 </script>
+</div>
 </body>
 </html>
