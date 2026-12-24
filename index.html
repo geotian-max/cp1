@@ -75,16 +75,14 @@ footer_flush: true
     <!-- 自我介紹與經歷 (About & Experience) -->
     <section id="about" class="py-16 lg:py-24 bg-paper-2 border-y border-rule">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <div>
-                    <div class="flex flex-col md:flex-row gap-8 lg:gap-10 md:items-start">
-                    <figure class="w-full max-w-[360px] md:max-w-none md:w-[54%] flex-none bg-night">
-                        <picture>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-10 lg:gap-y-12 gap-y-8">
+                    <figure class="w-full max-w-[360px] lg:max-w-none bg-night lg:self-start">
+                    
                             <source type="image/webp" srcset="/images/about-portrait-bw.webp" />
                             <img src="/images/about-portrait-bw.jpg" alt="林柏勛黑白形象照" width="1000" height="885" loading="lazy" decoding="async" class="w-full h-auto" />
                         </picture>
                     </figure>
-                    <div class="flex-1 min-w-0">
+                    <div class="min-w-0">
                     <header class="mb-12">
                         <h2 class="font-display text-4xl mb-4">自我介紹</h2>
                     </header>
@@ -94,15 +92,13 @@ footer_flush: true
                         <p class="text-lg text-ink-2 leading-relaxed">公共事務之外，柏勛早年以筆名素樸勛撰寫影評，經營部落格《流浪漢電影協會》逾十年，文章散見金馬影展、關鍵評論網、想想論壇等媒體。現以本名林柏勛從事人本交通倡議與城市監督寫作。</p>
                     </div>
                     </div>
-                    </div>
-                </div>
-                <div>
+                <div class="contents">
                     <details id="bio-details" class="group border border-rule bg-paper lg:border-0 lg:bg-transparent">
                         <summary class="cursor-pointer px-6 py-4 lg:px-0 lg:pt-0 lg:cursor-default lg:pointer-events-none font-display text-xl flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
                             學經歷
                             <svg aria-hidden="true" class="w-5 h-5 flex-none transition-transform group-open:rotate-180 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
-                        <div class="px-6 pb-6 pt-2 lg:px-0 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="px-6 pb-6 pt-2 lg:px-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
                             <div class="flex flex-col gap-2">
                                 <h3 class="font-bold text-ink">學歷</h3>
                                 <ul class="text-muted space-y-1 list-disc list-inside ml-4">
@@ -144,7 +140,7 @@ footer_flush: true
                         d.addEventListener('toggle', function () { if (mq.matches && !d.open) d.open = true; });
                     })();
                     </script>
-                    <figure class="mt-8">
+                    <figure class="mt-8 lg:mt-0 lg:col-start-2 lg:col-span-2">
                         <img src="/images/about-talk.jpg" alt="林柏勛於座談會分享" width="1600" height="1067" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover object-center border border-rule" />
                     </figure>
                 </div>
