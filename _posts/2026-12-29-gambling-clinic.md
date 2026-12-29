@@ -3,7 +3,7 @@ title: 希望你永遠用不到的門診：博弈門診
 slug: gambling-clinic
 date: 2026-12-29
 summary: 全台首創博弈門診開辦五年，1,439 人、4,203 人次就診。賭博成癮不是意志力問題，是疾病，有門診可以看。
-cover_image: /assets/posts/2026-12-29-賭癮是病-專欄首圖-canva.jpg
+cover_image: /assets/posts/2026-12-29-賭癮是病-專欄首圖-canva-v2.jpg
 tags:
   - 博弈門診
   - 賭博成癮
