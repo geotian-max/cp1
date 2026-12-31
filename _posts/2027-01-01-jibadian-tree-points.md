@@ -3,7 +3,7 @@ title: 集八點換一棵倒下的樹：台北市的修剪制度，鼓勵善後�
 slug: jibadian-tree-points
 date: 2027-01-01
 summary: 台北市行道樹修剪制度：處理一棵出問題的樹最高八點，日常照顧樹穴零點二點，相差四十倍。制度獎勵善後，不鼓勵預防。
-cover_image: /assets/posts/2026-12-31-集八點專欄首圖.jpg
+cover_image: /assets/posts/2027-01-01-集八點專欄首圖-canva.jpg
 tags:
   - 行道樹
   - 公園處
