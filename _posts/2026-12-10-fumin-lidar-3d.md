@@ -64,3 +64,5 @@ popular: false
 影片版在 YouTube：[用鍵盤逛一座公園：富民生態公園施工前，我把整座公園掃下來了](https://youtu.be/746MSBLD4aY)，看完記得[訂閱頻道](https://www.youtube.com/@geotian?sub_confirmation=1)。
 
 延伸閱讀：[富民生態公園捲動敘事（長故事）](https://www.teddy4tpe.tw/fumin/story/)，滑著慢慢走一遍施工前的公園。
+
+富民這座公園，就是我用這台 3DMakerpro Raven 掃的。購買（分潤連結，我可能獲得佣金）：<a href="https://s.shopee.tw/9Kkpx1gFuM" rel="sponsored noopener" target="_blank">蝦皮賣場</a>。
