@@ -66,3 +66,7 @@ popular: false
 延伸閱讀：[富民生態公園捲動敘事（長故事）](https://www.teddy4tpe.tw/fumin/story/)，滑著慢慢走一遍施工前的公園。
 
 富民這座公園，就是我用這台 3DMakerpro Raven 掃的。購買（分潤連結，我可能獲得佣金）：<a href="https://s.shopee.tw/9Kkpx1gFuM" rel="sponsored noopener" target="_blank">蝦皮賣場</a>。
+
+拍攝收音用的是 RODE VideoMicro。購買（分潤連結，我可能獲得佣金）：<a href="https://s.shopee.tw/9ARPoFsRzM" rel="sponsored noopener" target="_blank">蝦皮賣場</a>。
+
+我用的鍵盤是羅技 K980，太陽能充電，不用換電池。購買（分潤連結，我可能獲得佣金）：<a href="https://s.shopee.tw/115i5LDPvb" rel="sponsored noopener" target="_blank">蝦皮賣場</a>。
